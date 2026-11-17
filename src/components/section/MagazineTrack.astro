@@ -1,20 +1,10 @@
 ---
-type Props = {
-  /** Number of spreads, shown in the folio counter. */
-  total: number;
-};
 
-const { total } = Astro.props;
 ---
 
 <div class="mag_wrap" data-mag>
   <div class="mag_track" data-mag-track>
     <slot />
-  </div>
-  <div class="mag_folio" aria-hidden="true">
-    <span class="mag_folio-count" data-mag-current>01</span>
-    <span class="mag_folio-bar"><span data-mag-bar></span></span>
-    <span class="mag_folio-count">{String(total).padStart(2, "0")}</span>
   </div>
   <p class="mag_hint" data-mag-hint aria-hidden="true">
     Scroll <span class="mag_hint-arrow">&rarr;</span>
@@ -129,45 +119,6 @@ const { total } = Astro.props;
       }
     }
 
-    /* Folio */
-    .mag_folio {
-      position: fixed;
-      left: 50%;
-      bottom: 1rem;
-      translate: -50% 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.4rem 0.75rem;
-      border-radius: 100vw;
-      background-color: rgb(28 26 25 / 0.82);
-      backdrop-filter: blur(0.5rem);
-      color: var(--mag-paper);
-      font-family: var(--mag-mono);
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
-    }
-
-    .mag_folio-count {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .mag_folio-bar {
-      position: relative;
-      width: 6rem;
-      height: 0.0625rem;
-      background-color: rgb(244 239 231 / 0.25);
-      overflow: hidden;
-      & > span {
-        position: absolute;
-        inset: 0;
-        background-color: var(--mag-lime);
-        transform-origin: left;
-        transform: scaleX(0);
-      }
-    }
-
     .mag_hint {
       display: none;
     }
@@ -254,8 +205,6 @@ const { total } = Astro.props;
 
   if (root && track) {
     const spreads = gsap.utils.toArray<HTMLElement>(".spread", track);
-    const current = root.querySelector<HTMLElement>("[data-mag-current]");
-    const bar = root.querySelector<HTMLElement>("[data-mag-bar]");
     const hint = root.querySelector<HTMLElement>("[data-mag-hint]");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -271,14 +220,20 @@ const { total } = Astro.props;
     gsap.ticker.lagSmoothing(0);
 
     const setCurrent = (i: number) => {
-      if (current) current.textContent = String(i + 1).padStart(2, "0");
+      document.dispatchEvent(
+        new CustomEvent("mag:spread", {
+          detail: { index: i, total: spreads.length, id: spreads[i].id },
+        }),
+      );
     };
 
     ScrollTrigger.create({
       start: 0,
       end: "max",
       onUpdate: (self) => {
-        if (bar) bar.style.transform = `scaleX(${self.progress})`;
+        document.dispatchEvent(
+          new CustomEvent("mag:progress", { detail: { progress: self.progress } }),
+        );
         hint?.classList.toggle("is-hidden", self.progress > 0.01);
       },
     });
