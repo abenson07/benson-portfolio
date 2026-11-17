@@ -1,0 +1,281 @@
+---
+import MagImg from "@/components/media/MagImg.astro";
+
+const body =
+  "Placeholder project summary. The studio came with a sharp brief and an open mind, and the work grew from there. Whatever the story may be, real or imagined, big or small, the reader gets to decide what the story is for themselves.";
+const body2 =
+  "When the team is out in the field, they are drawn to people that embody a unique personal style with an edge and a mix of current trends and timeless pieces. Placeholder copy keeps the column honest until the case study is written.";
+---
+
+<section
+  id="spread-work"
+  class="spread mag-profiles_wrap"
+  style="--spread-w: 165"
+  data-fold
+  aria-label="Selected work"
+>
+  <article class="mag-profiles_item mag-profiles_item--a">
+    <MagImg
+      seed="profile-north"
+      width={1100}
+      height={1300}
+      class="mag-profiles_media"
+      drift
+    />
+    <h3 class="mag-profiles_name" data-reveal>
+      <span class="mag-line"><span>Northwind</span></span>
+      <span class="mag-line"><span>Studio</span></span>
+    </h3>
+    <div class="mag-profiles_text">
+      <p>{body}</p>
+      <p data-mobile="hide">{body2} {body}</p>
+    </div>
+    <blockquote class="mag-profiles_quote" data-speed="0.18">
+      &ldquo;Don&rsquo;t be afraid to step away from the boundaries&rdquo;
+    </blockquote>
+  </article>
+
+  <article class="mag-profiles_item mag-profiles_item--b">
+    <h3 class="mag-profiles_name" data-reveal>
+      <span class="mag-line"><span>Field</span></span>
+      <span class="mag-line"><span>Notes</span></span>
+    </h3>
+    <div class="mag-profiles_text">
+      <p>{body2} {body}</p>
+    </div>
+    <MagImg
+      seed="profile-field"
+      width={900}
+      height={1100}
+      class="mag-profiles_media"
+      drift
+    />
+  </article>
+
+  <p class="mag-profiles_running" data-mobile="hide">Selected work &mdash; vol. 01</p>
+
+  <article class="mag-profiles_item mag-profiles_item--c">
+    <h3 class="mag-profiles_name" data-reveal>
+      <span class="mag-line"><span>Atlas</span></span>
+      <span class="mag-line"><span>Health</span></span>
+    </h3>
+    <svg class="mag-profiles_squiggle" viewBox="0 0 60 14" aria-hidden="true">
+      <path
+        d="M3 9c6-8 12-8 18 0s12 8 18 0 12-8 18 0"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"></path>
+    </svg>
+    <div class="mag-profiles_text">
+      <p>{body}</p>
+      <p data-mobile="hide">{body2}</p>
+    </div>
+    <blockquote class="mag-profiles_quote mag-profiles_quote--dark" data-speed="-0.1">
+      &ldquo;Systems are my favourite kind of design because people are the
+      hardest part to get right.&rdquo;
+    </blockquote>
+    <MagImg
+      seed="profile-atlas"
+      width={1600}
+      height={1100}
+      class="mag-profiles_media"
+      drift
+    />
+  </article>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-profiles_wrap {
+      --_bg: #f5f4f1;
+      --_fg: #151515;
+      display: grid;
+      gap: 16cqw;
+      padding: 0 0 18cqw;
+    }
+
+    .mag-profiles_item {
+      display: grid;
+      gap: 5cqw;
+      padding-inline: 6cqw;
+    }
+
+    .mag-profiles_media {
+      aspect-ratio: 4 / 5;
+      margin-inline: -6cqw;
+    }
+
+    .mag-profiles_item--b .mag-profiles_media {
+      aspect-ratio: 1;
+      margin-inline: 30cqw -6cqw;
+    }
+
+    .mag-profiles_name {
+      margin: 0;
+      font-family: var(--mag-sans);
+      font-weight: 800;
+      font-size: 9cqw;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .mag-profiles_text {
+      font-family: var(--mag-serif);
+      font-size: 3.6cqw;
+      line-height: 1.45;
+      text-align: justify;
+      hyphens: auto;
+      & p + p {
+        margin-top: 1em;
+      }
+    }
+
+    .mag-profiles_quote {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 7cqw;
+      line-height: 1.12;
+      letter-spacing: 0.03em;
+      text-align: center;
+      color: var(--mag-salmon);
+    }
+
+    .mag-profiles_quote--dark {
+      color: #222;
+    }
+
+    .mag-profiles_squiggle {
+      width: 14cqw;
+      color: var(--mag-salmon);
+    }
+
+    @media (min-width: 48em) {
+      .mag-profiles_wrap {
+        display: block;
+        padding: 0;
+      }
+
+      .mag-profiles_item {
+        display: block;
+        padding: 0;
+      }
+
+      .mag-profiles_item > *,
+      .mag-profiles_running {
+        position: absolute;
+        margin: 0;
+      }
+
+      .mag-profiles_name {
+        font-size: 3.3cqh;
+        letter-spacing: 0.03em;
+      }
+
+      .mag-profiles_text {
+        font-size: 1.02cqh;
+        line-height: 1.5;
+      }
+
+      .mag-profiles_quote {
+        font-size: 2.35cqh;
+      }
+
+      /* Northwind: photo bleeds top-left, text column beside it */
+      .mag-profiles_item--a {
+        & .mag-profiles_media {
+          left: 0;
+          top: 0;
+          width: 47cqh;
+          height: 61cqh;
+          aspect-ratio: auto;
+        }
+        & .mag-profiles_name {
+          left: 53cqh;
+          top: 13cqh;
+        }
+        & .mag-profiles_text {
+          left: 53cqh;
+          top: 22.5cqh;
+          width: 21.5cqh;
+        }
+        & .mag-profiles_quote {
+          left: 53cqh;
+          top: 57cqh;
+          width: 21.5cqh;
+        }
+      }
+
+      /* Field Notes: name right-aligned against its column, photo bleeds bottom */
+      .mag-profiles_item--b {
+        & .mag-profiles_name {
+          right: calc(100% - 22.5cqh);
+          top: 73cqh;
+          text-align: right;
+          font-size: 2.9cqh;
+        }
+        & .mag-profiles_text {
+          left: 24.5cqh;
+          top: 73cqh;
+          width: 20cqh;
+        }
+        & .mag-profiles_media {
+          left: 53cqh;
+          top: 73cqh;
+          bottom: 0;
+          width: 26cqh;
+          height: auto;
+          margin: 0;
+          aspect-ratio: auto;
+        }
+      }
+
+      .mag-profiles_running {
+        right: 4.5cqh;
+        top: 7cqh;
+        font-size: 0.75cqh;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      /* Atlas: name and squiggle hang off the column, wide photo bleeds bottom-right */
+      .mag-profiles_item--c {
+        & .mag-profiles_name {
+          right: calc(100% - 120cqh);
+          top: 9cqh;
+          text-align: right;
+        }
+        & .mag-profiles_squiggle {
+          left: 112cqh;
+          top: 17.5cqh;
+          width: 6.5cqh;
+        }
+        & .mag-profiles_text {
+          left: 122cqh;
+          top: 9.4cqh;
+          width: 21.5cqh;
+          & p + p {
+            margin-top: 1.4em;
+          }
+        }
+        & .mag-profiles_quote {
+          left: 127cqh;
+          top: 29.5cqh;
+          width: 32cqh;
+        }
+        & .mag-profiles_media {
+          left: 82.5cqh;
+          right: 0;
+          top: 47cqh;
+          bottom: 0;
+          margin: 0;
+          aspect-ratio: auto;
+        }
+      }
+    }
+  }
+</style>

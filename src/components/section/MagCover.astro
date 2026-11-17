@@ -1,0 +1,147 @@
+---
+import MagImg from "@/components/media/MagImg.astro";
+---
+
+<section
+  id="spread-cover"
+  class="spread mag-cover_wrap"
+  style="--spread-w: 172"
+  data-fold
+  aria-label="Cover"
+>
+  <h1 class="mag-cover_title" data-reveal>
+    <span class="mag-line"><span>Alex</span></span>
+    <span class="mag-line"><span>Benson</span></span>
+  </h1>
+
+  <p class="mag-cover_text">
+    Design is a long run, speed and simplicity at its finest. It's you against
+    the problem, you against the brief, and you against the blank page. At the
+    same time it's being at one with the people you build for. Placeholder copy
+    sits here until the real story is written, a short paragraph that sets the
+    tone for everything that follows in the issue.
+  </p>
+
+  <p class="mag-cover_credits">
+    Issue 01: Selected work<br />
+    Design by: Alex Benson
+  </p>
+
+  <MagImg
+    seed="cover-run"
+    width={1600}
+    height={1000}
+    class="mag-cover_media"
+    drift
+    grain
+  />
+
+  <p class="mag-cover_kicker" data-mobile="hide">
+    Portfolio &mdash; 2026 / Product &amp; brand design
+  </p>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-cover_wrap {
+      --_bg: var(--mag-slate);
+      --_fg: #ecebe6;
+      display: grid;
+      padding: 18cqw 5cqw 14cqw;
+      gap: 6cqw;
+    }
+
+    .mag-cover_title {
+      position: relative;
+      z-index: 4;
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 700;
+      font-size: 27cqw;
+      line-height: 0.84;
+      letter-spacing: -0.005em;
+      text-transform: uppercase;
+      color: var(--mag-lime);
+    }
+
+    .mag-cover_media {
+      aspect-ratio: 4 / 3;
+      margin-top: -14cqw;
+      --_grain: 0.55;
+    }
+
+    .mag-cover_text {
+      font-family: var(--mag-mono);
+      font-size: 3.4cqw;
+      line-height: 1.3;
+      max-width: 42ch;
+      margin: 0;
+      order: 1;
+    }
+
+    .mag-cover_credits {
+      order: -1;
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 2.8cqw;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    @media (min-width: 48em) {
+      .mag-cover_wrap {
+        display: block;
+        padding: 0;
+      }
+
+      .mag-cover_title {
+        position: absolute;
+        left: 7cqh;
+        top: 10cqh;
+        font-size: 37cqh;
+      }
+
+      .mag-cover_media {
+        position: absolute;
+        left: 70cqh;
+        right: 10cqh;
+        top: 21cqh;
+        height: 56cqh;
+        margin: 0;
+        aspect-ratio: auto;
+      }
+
+      .mag-cover_text {
+        position: absolute;
+        left: 7.5cqh;
+        top: 72cqh;
+        width: 44cqh;
+        font-size: 1.5cqh;
+        line-height: 1.28;
+        order: 0;
+      }
+
+      .mag-cover_credits {
+        position: absolute;
+        right: 10cqh;
+        top: 14.5cqh;
+        font-size: 1.3cqh;
+        line-height: 1.5;
+      }
+
+      .mag-cover_kicker {
+        position: absolute;
+        right: 10cqh;
+        bottom: 9cqh;
+        margin: 0;
+        font-family: var(--mag-mono);
+        font-size: 1.1cqh;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mag-lime);
+      }
+    }
+  }
+</style>

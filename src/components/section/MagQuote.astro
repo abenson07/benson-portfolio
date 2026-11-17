@@ -1,0 +1,128 @@
+---
+
+---
+
+<section
+  id="spread-note"
+  class="spread mag-quote_wrap"
+  style="--spread-w: 80"
+  aria-label="A note on craft"
+>
+  <p class="mag-quote_running"><span>03</span> portfolio</p>
+
+  <figure class="mag-quote_figure" data-reveal>
+    <blockquote class="mag-quote_text">
+      &ldquo;To know what we know, and to know what we do not yet know. Placeholder
+      quote that earns its whitespace.&rdquo;
+    </blockquote>
+    <figcaption class="mag-quote_cite">Placeholder attribution</figcaption>
+  </figure>
+
+  <div class="mag-quote_body">
+    <p>
+      A designer once asked a deceptively simple question: &ldquo;Do you need
+      a theory to ride a bike?&rdquo; The same can be said of craft. Good work
+      gets made without anyone consulting the textbook first, right?
+    </p>
+    <p data-mobile="hide">
+      Look closer and you notice that teams, products and companies are all
+      calling for more systematic ways to make good things. Placeholder text
+      continues the thought here, holding the column until the real essay
+      arrives and the paragraph finds its proper ending.
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-quote_wrap {
+      --_bg: #efeeeb;
+      --_fg: #3b3b3b;
+      display: grid;
+      gap: 8cqw;
+      padding: 10cqw 6cqw 18cqw;
+    }
+
+    .mag-quote_running {
+      margin: 0 0 14cqw;
+      padding-bottom: 2cqw;
+      border-bottom: 0.0625rem solid currentcolor;
+      font-size: 2.8cqw;
+      font-weight: 700;
+      & span {
+        font-weight: 400;
+      }
+    }
+
+    .mag-quote_figure {
+      margin: 0;
+    }
+
+    .mag-quote_text {
+      margin: 0;
+      font-family: var(--mag-sans);
+      font-weight: 800;
+      font-size: 8cqw;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+
+    .mag-quote_cite {
+      margin-top: 1.5cqw;
+      font-size: 3.2cqw;
+    }
+
+    .mag-quote_body {
+      font-size: 3.8cqw;
+      line-height: 1.45;
+      color: #4a4a4a;
+      hyphens: auto;
+      & p + p {
+        margin-top: 1.2em;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .mag-quote_wrap {
+        display: block;
+        padding: 0;
+      }
+
+      .mag-quote_running {
+        position: absolute;
+        left: 9cqh;
+        right: 6cqh;
+        top: 4.5cqh;
+        margin: 0;
+        padding-bottom: 0.9cqh;
+        font-size: 1.1cqh;
+        border-color: #6d6d6d;
+      }
+
+      .mag-quote_figure {
+        position: absolute;
+        left: 9cqh;
+        top: 58.5cqh;
+        width: 30cqh;
+      }
+
+      .mag-quote_text {
+        font-size: 3.15cqh;
+      }
+
+      .mag-quote_cite {
+        margin-top: 0.4cqh;
+        font-size: 1.3cqh;
+      }
+
+      .mag-quote_body {
+        position: absolute;
+        left: 44cqh;
+        top: 58.5cqh;
+        width: 30cqh;
+        font-size: 1.45cqh;
+        line-height: 1.5;
+      }
+    }
+  }
+</style>

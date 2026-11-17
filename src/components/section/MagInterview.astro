@@ -1,0 +1,316 @@
+---
+import MagImg from "@/components/media/MagImg.astro";
+
+const lorem =
+  "Placeholder answer text runs here to hold the shape of the column. The real response will talk through the decision, the trade-offs behind it and what the team learned along the way. It keeps going for a few more lines so the measure reads like a real interview.";
+---
+
+<section
+  id="spread-interview"
+  class="spread mag-interview_wrap"
+  style="--spread-w: 150"
+  data-fold
+  aria-label="In conversation"
+>
+  <div class="mag-interview_left">
+    <p class="mag-interview_section">In conversation</p>
+
+    <h2 class="mag-interview_title" data-reveal>
+      <span class="mag-line"><span>Designing</span></span>
+      <span class="mag-line"><span>through constant</span></span>
+      <span class="mag-line"><span>change</span></span>
+    </h2>
+    <p class="mag-interview_dek">Q&amp;A with Alex Benson, Product Designer</p>
+
+    <div class="mag-interview_cols">
+      <div class="mag-interview_col">
+        <p class="mag-interview_lead">
+          <span class="mag-interview_drop">I</span>t&rsquo;s been a busy year.
+          {lorem}
+        </p>
+        <div data-mobile="hide">
+          <p class="mag-interview_q">Will this mean a change in approach?</p>
+          <p>{lorem}</p>
+        </div>
+      </div>
+      <div class="mag-interview_col" data-mobile="hide">
+        <p class="mag-interview_q">
+          As a designer working across product and brand, how do you see today&rsquo;s
+          landscape?
+        </p>
+        <p>{lorem}</p>
+        <p class="mag-interview_q">How is that shifting the work?</p>
+        <p>{lorem} {lorem}</p>
+      </div>
+      <blockquote class="mag-interview_pull" data-speed="0.15">
+        &ldquo;We are in the midst of a shift. Barriers to making things are
+        coming down. New skills and talent that are flexible are key to how we
+        build products now.&rdquo;
+      </blockquote>
+    </div>
+
+    <p class="mag-interview_folio" data-mobile="hide">4 &nbsp;Portfolio 2026</p>
+  </div>
+
+  <div class="mag-interview_right">
+    <p class="mag-interview_tab" data-mobile="hide">In conversation</p>
+
+    <div class="mag-interview_col mag-interview_col--right" data-mobile="hide">
+      <p class="mag-interview_q">Craft is facing a period of real change, isn&rsquo;t it?</p>
+      <p>{lorem} {lorem}</p>
+      <p class="mag-interview_q">Does the studio embody that approach?</p>
+      <p>{lorem}</p>
+      <p class="mag-interview_sign">A. Benson</p>
+      <p class="mag-interview_name">
+        Alex Benson<br /><span>Product Designer</span>
+      </p>
+    </div>
+
+    <blockquote class="mag-interview_pull mag-interview_pull--small" data-mobile="hide">
+      &ldquo;The work continued to make progress, but the path there was
+      mixed&rdquo;
+    </blockquote>
+
+    <MagImg
+      seed="interview-portrait"
+      width={1000}
+      height={1300}
+      class="mag-interview_portrait"
+      data-speed="-0.12"
+    />
+
+    <p class="mag-interview_folio mag-interview_folio--right" data-mobile="hide">
+      Portfolio 2026 &nbsp;5
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-interview_wrap {
+      --_bg: #f3f3f1;
+      --_fg: #1a1a1a;
+      padding: 12cqw 6cqw 16cqw;
+      font-family: var(--mag-sans);
+    }
+
+    .mag-interview_section {
+      margin: 0 0 6cqw;
+      padding-bottom: 2cqw;
+      border-bottom: 0.0625rem solid #bdbdbd;
+      font-size: 3cqw;
+      font-weight: 600;
+    }
+
+    .mag-interview_title {
+      margin: 0;
+      font-weight: 600;
+      font-size: 13cqw;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .mag-interview_dek {
+      margin: 3cqw 0 8cqw;
+      font-size: 4.4cqw;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+
+    .mag-interview_cols {
+      display: grid;
+      gap: 6cqw;
+    }
+
+    .mag-interview_col {
+      font-size: 3.8cqw;
+      line-height: 1.4;
+      & p {
+        margin: 0 0 0.9em;
+      }
+    }
+
+    .mag-interview_drop {
+      float: left;
+      display: grid;
+      place-items: center;
+      width: 2.6em;
+      height: 2.6em;
+      margin: 0.15em 0.6em 0 0;
+      border-radius: 50%;
+      background-color: var(--mag-orange);
+      color: #fff;
+      font-weight: 300;
+    }
+
+    .mag-interview_q {
+      font-weight: 700;
+      &::before {
+        content: "Q";
+        display: inline-grid;
+        place-items: center;
+        width: 1.35em;
+        height: 1.35em;
+        margin-right: 0.4em;
+        border-radius: 50%;
+        background-color: var(--mag-orange);
+        color: #fff;
+        font-size: 0.8em;
+        vertical-align: 0.1em;
+      }
+    }
+
+    .mag-interview_pull {
+      margin: 0;
+      font-size: 5.6cqw;
+      line-height: 1.12;
+      font-weight: 500;
+      color: var(--mag-orange);
+    }
+
+    .mag-interview_portrait {
+      aspect-ratio: 4 / 5;
+      margin-top: 10cqw;
+      mask-image: radial-gradient(
+        ellipse 62% 70% at 55% 58%,
+        #000 58%,
+        transparent 82%
+      );
+      background-color: transparent;
+    }
+
+    .mag-interview_sign {
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: 1.9em;
+      color: #555;
+      margin-top: 1.2em !important;
+    }
+
+    .mag-interview_name {
+      font-weight: 700;
+      & span {
+        color: var(--mag-orange);
+      }
+    }
+
+    @media (min-width: 48em) {
+      .mag-interview_wrap {
+        padding: 0;
+      }
+
+      .mag-interview_left,
+      .mag-interview_right {
+        position: absolute;
+        inset-block: 0;
+        width: 50%;
+      }
+
+      .mag-interview_right {
+        left: 50%;
+      }
+
+      .mag-interview_section {
+        position: absolute;
+        left: 7cqh;
+        right: 4cqh;
+        top: 6cqh;
+        margin: 0;
+        padding-bottom: 0.8cqh;
+        font-size: 1cqh;
+      }
+
+      .mag-interview_title {
+        position: absolute;
+        left: 6.5cqh;
+        top: 11cqh;
+        font-size: 9cqh;
+        white-space: nowrap;
+      }
+
+      .mag-interview_dek {
+        position: absolute;
+        left: 7cqh;
+        top: 42cqh;
+        margin: 0;
+        font-size: 2.1cqh;
+      }
+
+      .mag-interview_cols {
+        position: absolute;
+        left: 7cqh;
+        right: 4cqh;
+        top: 50cqh;
+        grid-template-columns: 1fr 1fr 0.86fr;
+        gap: 2.2cqh;
+      }
+
+      .mag-interview_col {
+        font-size: 1.08cqh;
+        line-height: 1.32;
+        & p {
+          margin-bottom: 0.7em;
+        }
+      }
+
+      .mag-interview_col--right {
+        position: absolute;
+        left: 2.5cqh;
+        top: 11cqh;
+        width: 21cqh;
+      }
+
+      .mag-interview_pull {
+        font-size: 1.55cqh;
+        line-height: 1.15;
+      }
+
+      .mag-interview_pull--small {
+        position: absolute;
+        left: 26cqh;
+        top: 11cqh;
+        width: 13cqh;
+      }
+
+      .mag-interview_tab {
+        position: absolute;
+        left: 2.5cqh;
+        top: 0;
+        margin: 0;
+        padding: 3.6cqh 3cqh 0.5cqh 0.8cqh;
+        background-color: var(--mag-orange);
+        color: #fff;
+        font-size: 0.9cqh;
+        font-weight: 600;
+      }
+
+      .mag-interview_portrait {
+        position: absolute;
+        right: -4cqh;
+        bottom: 0;
+        width: 50cqh;
+        height: 84cqh;
+        margin: 0;
+        aspect-ratio: auto;
+        mask-image: radial-gradient(
+          ellipse 58% 64% at 58% 62%,
+          #000 60%,
+          transparent 86%
+        );
+      }
+
+      .mag-interview_folio {
+        position: absolute;
+        left: 7cqh;
+        bottom: 4cqh;
+        margin: 0;
+        font-size: 0.9cqh;
+      }
+
+      .mag-interview_folio--right {
+        left: auto;
+        right: 5cqh;
+      }
+    }
+  }
+</style>

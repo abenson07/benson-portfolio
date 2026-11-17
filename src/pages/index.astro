@@ -1,41 +1,36 @@
 ---
-import Layout from "@/layouts/BaseLayout.astro";
-import Section from "@/components/wrapper/Section.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Eyebrow from "@/components/typography/Eyebrow.astro";
-import Img from "@/components/media/Img.astro";
-import lumos_background from "@/assets/graphics/lumos-background.svg";
-import Icon from "@/components/media/Icon.astro";
-import logo_icon from "@/assets/logo/logo-icon.svg";
-import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Layout from "@/layouts/MagazineLayout.astro";
+import MagazineTrack from "@/components/section/MagazineTrack.astro";
+import MagCover from "@/components/section/MagCover.astro";
+import MagContents from "@/components/section/MagContents.astro";
+import MagQuote from "@/components/section/MagQuote.astro";
+import MagInterview from "@/components/section/MagInterview.astro";
+import MagPortrait from "@/components/section/MagPortrait.astro";
+import MagProfiles from "@/components/section/MagProfiles.astro";
+import MagTimeline from "@/components/section/MagTimeline.astro";
+import MagProcess from "@/components/section/MagProcess.astro";
+import MagClosing from "@/components/section/MagClosing.astro";
 ---
 
-<Layout theme="dark">
-  <Section
-    paddingBottom="even"
-    containerClass="flex-grow"
-    paddingTop="even"
-    class="flex-grow"
-    style="min-height: calc(100svh - var(--nav-height));"
-  >
-    <ContentWrapper
-      class="flex-grow theme-brand"
-      variant="card"
-      mediaOpacity={100}
-    >
-      <Icon src={logo_icon} variant="large" />
-      <Heading variant="display" tag="h1" class="margin-block-8">
-        Style Guide
-      </Heading>
-      <Eyebrow variant="tag">v1.0.4</Eyebrow>
-      <Img
-        slot="column2"
-        src={lumos_background}
-        width={1920}
-        height={1080}
-        loading="eager"
-        fetchPriority="high"
-      />
-    </ContentWrapper>
-  </Section>
+<Layout title="Issue 01">
+  <MagazineTrack total={9}>
+    <!-- Cover -->
+    <MagCover />
+    <!-- Contents -->
+    <MagContents />
+    <!-- Note -->
+    <MagQuote />
+    <!-- Interview -->
+    <MagInterview />
+    <!-- Feature -->
+    <MagPortrait />
+    <!-- Selected work -->
+    <MagProfiles />
+    <!-- Career line -->
+    <MagTimeline />
+    <!-- Process -->
+    <MagProcess />
+    <!-- Closing -->
+    <MagClosing />
+  </MagazineTrack>
 </Layout>

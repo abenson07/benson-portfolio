@@ -26,6 +26,34 @@ export default defineConfig({
         ],
       },
     },
+    {
+      name: "Geist",
+      cssVariable: "--font-geist",
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            weight: "100 900",
+            style: "normal",
+            src: ["./src/assets/fonts/geist-variable.woff2"],
+          },
+        ],
+      },
+    },
+    {
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            weight: "100 900",
+            style: "normal",
+            src: ["./src/assets/fonts/geist-mono-variable.woff2"],
+          },
+        ],
+      },
+    },
   ],
   vite: { build: { cssTarget: "safari15.4" } },
 });

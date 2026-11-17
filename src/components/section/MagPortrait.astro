@@ -1,0 +1,203 @@
+---
+import MagImg from "@/components/media/MagImg.astro";
+---
+
+<section
+  id="spread-portrait"
+  class="spread mag-portrait_wrap"
+  style="--spread-w: 148"
+  data-fold
+  aria-label="The work behind the work"
+>
+  <MagImg
+    seed="portrait-feature"
+    width={1200}
+    height={1600}
+    class="mag-portrait_media"
+    drift
+  />
+
+  <div class="mag-portrait_page">
+    <p class="mag-portrait_kicker">Class of 2026</p>
+
+    <h2 class="mag-portrait_title" data-reveal>
+      <span class="mag-line"><span>The work</span></span>
+      <span class="mag-line"><span>behind the</span></span>
+      <span class="mag-line"><span>work</span></span>
+    </h2>
+
+    <p class="mag-portrait_dek">
+      Designer <strong>Alex Benson</strong> has spent a decade shaping
+      products people use every day. But behind the pixels, what drives the work?
+    </p>
+
+    <div class="mag-portrait_body">
+      <p>
+        <span class="mag-portrait_lead">Designers generally</span> shouldn&rsquo;t
+        promise more than they can ship, but that hasn&rsquo;t stopped this one.
+        Placeholder copy describes the craft, the long nights, the precise
+        obsession with the grid. Nothing about it is supposed to be easy, and
+        that is rather the point. When a project lands it lands quietly, the
+        kind of quality that is felt before it is noticed.
+      </p>
+      <p data-mobile="hide">
+        The story continues in a second column. It covers the small town, the
+        first job, the moment the work clicked and everything since. A few more
+        lines settle the layout so that both columns end on roughly the same
+        baseline, which is how a real feature would close out the page.
+        <span class="mag-portrait_end" aria-hidden="true"></span>
+      </p>
+    </div>
+
+    <p class="mag-portrait_folio" data-mobile="hide"><span>06</span><span>07</span></p>
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-portrait_wrap {
+      --_bg: #f1f0ed;
+      --_fg: #151515;
+    }
+
+    .mag-portrait_media {
+      aspect-ratio: 4 / 5;
+      & .mag-img_media {
+        filter: grayscale(1) contrast(1.25) brightness(0.95);
+      }
+    }
+
+    .mag-portrait_page {
+      padding: 10cqw 6cqw 18cqw;
+      text-align: center;
+    }
+
+    .mag-portrait_kicker {
+      margin: 0 0 8cqw;
+      font-size: 2.6cqw;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .mag-portrait_title {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 900;
+      font-size: 18cqw;
+      line-height: 0.84;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .mag-portrait_dek {
+      margin: 5cqw auto 8cqw;
+      max-width: 30ch;
+      font-weight: 300;
+      font-size: 5.4cqw;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #9b9b9b;
+      & strong {
+        font-weight: 800;
+        color: #151515;
+      }
+    }
+
+    .mag-portrait_body {
+      text-align: justify;
+      hyphens: auto;
+      font-family: var(--mag-serif);
+      font-size: 3.6cqw;
+      line-height: 1.4;
+      & p + p {
+        margin-top: 1em;
+      }
+    }
+
+    .mag-portrait_lead {
+      font-family: var(--mag-sans);
+      font-weight: 700;
+      font-size: 0.82em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mag-portrait_end {
+      display: inline-block;
+      width: 0.7em;
+      height: 0.7em;
+      margin-left: 0.3em;
+      background-color: currentcolor;
+    }
+
+    @media (min-width: 48em) {
+      .mag-portrait_media {
+        position: absolute;
+        inset: 0 50% 0 0;
+        aspect-ratio: auto;
+      }
+
+      .mag-portrait_page {
+        position: absolute;
+        inset: 0 0 0 50%;
+        padding: 0;
+      }
+
+      .mag-portrait_kicker {
+        position: absolute;
+        top: 4.5cqh;
+        inset-inline: 0;
+        margin: 0;
+        font-size: 1cqh;
+      }
+
+      .mag-portrait_title {
+        position: absolute;
+        top: 24cqh;
+        inset-inline: 4cqh;
+        font-size: 11.4cqh;
+      }
+
+      .mag-portrait_dek {
+        position: absolute;
+        top: 54cqh;
+        inset-inline: 10cqh;
+        margin: 0 auto;
+        max-width: none;
+        font-size: 2.55cqh;
+      }
+
+      .mag-portrait_body {
+        position: absolute;
+        top: 69cqh;
+        inset-inline: 12cqh;
+        columns: 2;
+        column-gap: 2.6cqh;
+        font-size: 1.05cqh;
+        line-height: 1.38;
+        & p + p {
+          margin-top: 0;
+          text-indent: 1.5em;
+        }
+      }
+
+      .mag-portrait_folio {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 2.6cqh;
+        display: flex;
+        justify-content: space-between;
+        margin: 0;
+        padding-inline: 3cqh;
+        font-family: var(--mag-mono);
+        font-size: 0.9cqh;
+        & span:first-child {
+          translate: -77cqh 0;
+          color: #fff;
+        }
+      }
+    }
+  }
+</style>

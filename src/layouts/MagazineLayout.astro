@@ -1,0 +1,26 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import BaseHead from "@/components/utility/BaseHead.astro";
+import SkipLink from "@/components/global/SkipLink.astro";
+import type { SeoProps } from "@/types.ts";
+
+type Props = SeoProps;
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="mag-html">
+  <head>
+    <BaseHead {...seo} />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" preload />
+  </head>
+  <body>
+    <SkipLink />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>
