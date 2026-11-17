@@ -2,7 +2,7 @@
 import Layout from "@/layouts/MagazineLayout.astro";
 import MagazineTrack from "@/components/section/MagazineTrack.astro";
 import MagCover from "@/components/section/MagCover.astro";
-import MagQuote from "@/components/section/MagQuote.astro";
+import MagThesisScroll from "@/components/section/MagThesisScroll.astro";
 import MagProfiles from "@/components/section/MagProfiles.astro";
 import MagGallery from "@/components/section/MagGallery.astro";
 import MagPortrait from "@/components/section/MagPortrait.astro";
@@ -14,23 +14,18 @@ import MagInterview from "@/components/section/MagInterview.astro";
 import ContentsMenu from "@/components/content/ContentsMenu.astro";
 import WhyHire from "@/components/content/WhyHire.astro";
 import Signature from "@/components/content/Signature.astro";
-import { pillars, projects } from "@/data/callouts.ts";
+import { projects } from "@/data/callouts.ts";
 ---
 
-<Layout title="The generalist issue (all horizontal)" noindex>
+<Layout title="The generalist issue (hybrid scroll)" noindex>
+  <!-- Cover, scrolled sideways to its edge -->
   <MagazineTrack>
-    <!-- Cover -->
     <MagCover />
-    <!-- Thesis -->
-    <MagQuote />
-    <!-- Thesis, continued: the three pillars -->
-    <MagProfiles
-      id="spread-work"
-      label="Why me"
-      running="The thesis, continued"
-      items={pillars}
-    />
-    <!-- Project callouts -->
+  </MagazineTrack>
+  <!-- Thesis and pillars, scrolled down -->
+  <MagThesisScroll />
+  <!-- The rest, sideways again -->
+  <MagazineTrack hint={false}>
     <MagProfiles
       id="spread-projects"
       label="Projects"
@@ -38,19 +33,12 @@ import { pillars, projects } from "@/data/callouts.ts";
       theme="dark"
       items={projects}
     />
-    <!-- Work gallery -->
     <MagGallery />
-    <!-- Why hire this guy -->
     <MagPortrait />
-    <!-- Career line -->
     <MagTimeline />
-    <!-- Testimonials -->
     <MagPraise />
-    <!-- Process -->
     <MagProcess />
-    <!-- Closing -->
     <MagClosing />
-    <!-- Bonus Q&A -->
     <MagInterview />
   </MagazineTrack>
   <!-- Signature -->
