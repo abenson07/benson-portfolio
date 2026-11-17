@@ -2,18 +2,24 @@
 type Props = {
   /** Draw the centre fold shadow on two-page spreads. */
   folds?: boolean;
+  /** Show the "Scroll" hint in the corner. */
+  hint?: boolean;
 };
 
-const { folds = false } = Astro.props;
+const { folds = false, hint = true } = Astro.props;
 ---
 
 <div class="mag_wrap" data-mag>
   <div class="mag_track" data-mag-track data-folds={folds ? "" : undefined}>
     <slot />
   </div>
-  <p class="mag_hint" data-mag-hint aria-hidden="true">
-    Scroll <span class="mag_hint-arrow">&rarr;</span>
-  </p>
+  {
+    hint && (
+      <p class="mag_hint" data-mag-hint aria-hidden="true">
+        Scroll <span class="mag_hint-arrow">&rarr;</span>
+      </p>
+    )
+  }
 </div>
 
 <style is:global>
@@ -100,7 +106,7 @@ const { folds = false } = Astro.props;
       }
     }
 
-    .spread :is(p, h1, h2, h3) {
+    :is(.spread, .mag-vsection) :is(p, h1, h2, h3) {
       text-box: normal;
     }
 
@@ -213,12 +219,14 @@ const { folds = false } = Astro.props;
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const root = document.querySelector<HTMLElement>("[data-mag]");
-  const track = root?.querySelector<HTMLElement>("[data-mag-track]");
+  // A page is a run of horizontal tracks ([data-mag]) and ordinary vertical
+  // sections (.mag-vsection). Pages are counted across both, in order.
+  const roots = gsap.utils.toArray<HTMLElement>("[data-mag]");
 
-  if (root && track) {
-    const spreads = gsap.utils.toArray<HTMLElement>(".spread", track);
-    const hint = root.querySelector<HTMLElement>("[data-mag-hint]");
+  if (roots.length && !document.documentElement.dataset.magInit) {
+    document.documentElement.dataset.magInit = "";
+    const pages = gsap.utils.toArray<HTMLElement>(".spread, .mag-vsection");
+    const hints = gsap.utils.toArray<HTMLElement>("[data-mag-hint]");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const lenis = new Lenis({
@@ -243,7 +251,7 @@ const { folds = false } = Astro.props;
     const setCurrent = (i: number) => {
       document.dispatchEvent(
         new CustomEvent("mag:spread", {
-          detail: { index: i, total: spreads.length, id: spreads[i].id },
+          detail: { index: i, total: pages.length, id: pages[i].id },
         }),
       );
     };
@@ -255,11 +263,18 @@ const { folds = false } = Astro.props;
         document.dispatchEvent(
           new CustomEvent("mag:progress", { detail: { progress: self.progress } }),
         );
-        hint?.classList.toggle("is-hidden", self.progress > 0.01);
+        hints.forEach((hint) => hint.classList.toggle("is-hidden", self.progress > 0.01));
       },
     });
 
-    let horizontal: gsap.core.Tween | null = null;
+    // Horizontal tween for each track, set while the desktop layout is active
+    const tweens = new Map<HTMLElement, gsap.core.Tween>();
+    const tweenFor = (el: Element) => {
+      const track = el.closest<HTMLElement>("[data-mag-track]");
+      return track ? tweens.get(track) ?? null : null;
+    };
+
+    const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector);
 
     const mm = gsap.matchMedia();
     mm.add(
@@ -270,52 +285,65 @@ const { folds = false } = Astro.props;
       },
       (ctx) => {
         const { desktop, motion } = ctx.conditions as Record<string, boolean>;
+        tweens.clear();
 
         if (desktop) {
-          const distance = () => track.scrollWidth - window.innerWidth;
-          horizontal = gsap.to(track, {
-            x: () => -distance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              pin: true,
-              pinSpacing: true,
-              scrub: true,
-              start: "top top",
-              end: () => `+=${distance()}`,
-              invalidateOnRefresh: true,
-            },
+          roots.forEach((root) => {
+            const track = root.querySelector<HTMLElement>("[data-mag-track]")!;
+            const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+            tweens.set(
+              track,
+              gsap.to(track, {
+                x: () => -distance(),
+                ease: "none",
+                scrollTrigger: {
+                  trigger: root,
+                  pin: true,
+                  pinSpacing: true,
+                  scrub: true,
+                  start: "top top",
+                  end: () => `+=${distance()}`,
+                  invalidateOnRefresh: true,
+                },
+              }),
+            );
           });
+        }
 
-          spreads.forEach((spread, i) => {
-            ScrollTrigger.create({
-              trigger: spread,
-              containerAnimation: horizontal!,
-              start: "left center",
-              end: "right center",
-              onToggle: (self) => self.isActive && setCurrent(i),
-            });
+        // Range an element spends crossing the screen, in its own direction
+        const crossing = (el: Element, from: string, to: string) => {
+          const tween = desktop ? tweenFor(el) : null;
+          return tween
+            ? { trigger: el, containerAnimation: tween, start: `left ${from}`, end: `right ${to}` }
+            : { trigger: el, start: `top ${from}`, end: `bottom ${to}` };
+        };
+
+        pages.forEach((page, i) => {
+          ScrollTrigger.create({
+            ...crossing(page, "center", "center"),
+            onToggle: (self) => self.isActive && setCurrent(i),
           });
+        });
 
-          gsap.utils.toArray<HTMLElement>("[data-tone]", track).forEach((el) => {
-            ScrollTrigger.create({
-              trigger: el,
-              containerAnimation: horizontal!,
-              start: "left 4%",
-              end: "right 4%",
-              onToggle: (self) => self.isActive && setTone(el),
-            });
+        all("[data-tone]").forEach((el) => {
+          ScrollTrigger.create({
+            ...crossing(el, "4%", "4%"),
+            onToggle: (self) => self.isActive && setTone(el),
           });
+        });
 
+        if (desktop) {
           // Elements that travel the width of their spread as it scrolls past
-          gsap.utils.toArray<HTMLElement>("[data-slide]", track).forEach((el) => {
+          all("[data-slide]").forEach((el) => {
+            const tween = tweenFor(el);
+            if (!tween) return;
             const spread = el.closest<HTMLElement>(".spread")!;
             gsap.to(el, {
               x: () => spread.offsetWidth - el.offsetWidth - el.offsetLeft * 2,
               ease: "none",
               scrollTrigger: {
                 trigger: spread,
-                containerAnimation: horizontal!,
+                containerAnimation: tween,
                 start: "left left",
                 end: "right right",
                 scrub: true,
@@ -323,187 +351,131 @@ const { folds = false } = Astro.props;
               },
             });
           });
-        } else {
-          horizontal = null;
-          spreads.forEach((spread, i) => {
-            ScrollTrigger.create({
-              trigger: spread,
-              start: "top center",
-              end: "bottom center",
-              onToggle: (self) => self.isActive && setCurrent(i),
-            });
-          });
-
-          gsap.utils.toArray<HTMLElement>("[data-tone]", track).forEach((el) => {
-            ScrollTrigger.create({
-              trigger: el,
-              start: "top 4%",
-              end: "bottom 4%",
-              onToggle: (self) => self.isActive && setTone(el),
-            });
-          });
         }
 
         if (!motion) return;
 
-        const along = (el: Element, extra: ScrollTrigger.Vars = {}) =>
-          desktop
-            ? {
-                trigger: el,
-                containerAnimation: horizontal!,
-                start: "left right",
-                end: "right left",
-                scrub: true,
-                ...extra,
-              }
-            : {
-                trigger: el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-                ...extra,
-              };
+        const along = (el: Element) => {
+          const tween = desktop ? tweenFor(el) : null;
+          return tween
+            ? { trigger: el, containerAnimation: tween, start: "left right", end: "right left", scrub: true }
+            : { trigger: el, start: "top bottom", end: "bottom top", scrub: true };
+        };
 
         // Layer parallax: positive speeds drift against the scroll, negative with it
-        gsap.utils.toArray<HTMLElement>("[data-speed]", track).forEach((el) => {
+        all("[data-speed]").forEach((el) => {
           const speed = parseFloat(el.dataset.speed ?? "0");
-          const spread = el.closest(".spread") ?? el;
+          const sideways = desktop && !!tweenFor(el);
+          const anchor = el.closest(".spread, .mag-vsection") ?? el;
           const amount = () =>
-            speed * (desktop ? window.innerWidth : window.innerHeight) * 0.12;
-          const axis = desktop ? "x" : "y";
+            speed * (sideways ? window.innerWidth : window.innerHeight) * 0.12;
+          const axis = sideways ? "x" : "y";
           gsap.fromTo(
             el,
             { [axis]: () => amount() },
             {
               [axis]: () => -amount(),
               ease: "none",
-              scrollTrigger: { ...along(spread), invalidateOnRefresh: true },
+              scrollTrigger: { ...along(anchor), invalidateOnRefresh: true },
             },
           );
         });
 
         // Image drift inside its frame
-        gsap.utils
-          .toArray<HTMLElement>("[data-drift] img", track)
-          .forEach((img) => {
-            const frame = img.parentElement!;
-            gsap.fromTo(
-              img,
-              desktop ? { xPercent: -7 } : { yPercent: -7 },
-              {
-                ...(desktop ? { xPercent: 7 } : { yPercent: 7 }),
-                ease: "none",
-                scrollTrigger: along(frame),
-              },
-            );
-          });
+        all("[data-drift] img").forEach((img) => {
+          const frame = img.parentElement!;
+          const sideways = desktop && !!tweenFor(frame);
+          gsap.fromTo(
+            img,
+            sideways ? { xPercent: -7 } : { yPercent: -7 },
+            {
+              ...(sideways ? { xPercent: 7 } : { yPercent: 7 }),
+              ease: "none",
+              scrollTrigger: along(frame),
+            },
+          );
+        });
 
         // Rise from behind (used by the process numerals)
-        gsap.utils.toArray<HTMLElement>("[data-rise]", track).forEach((el) => {
+        all("[data-rise]").forEach((el) => {
           gsap.fromTo(
             el,
             { yPercent: 45 },
             {
               yPercent: 0,
               ease: "none",
-              scrollTrigger: desktop
-                ? {
-                    trigger: el,
-                    containerAnimation: horizontal!,
-                    start: "left right",
-                    end: "center 55%",
-                    scrub: true,
-                  }
-                : {
-                    trigger: el,
-                    start: "top bottom",
-                    end: "top 45%",
-                    scrub: true,
-                  },
+              scrollTrigger: (() => {
+                const tween = desktop ? tweenFor(el) : null;
+                return tween
+                  ? { trigger: el, containerAnimation: tween, start: "left right", end: "center 55%", scrub: true }
+                  : { trigger: el, start: "top bottom", end: "top 45%", scrub: true };
+              })(),
             },
           );
         });
 
         // Line reveals
-        gsap.utils
-          .toArray<HTMLElement>("[data-reveal]", track)
-          .forEach((block) => {
-            const lines = block.querySelectorAll<HTMLElement>(
-              ":scope > .mag-line > span",
-            );
-            const targets = lines.length ? lines : [block];
-            const from = {
-              yPercent: lines.length ? 105 : 0,
-              y: lines.length ? 0 : 30,
-              autoAlpha: lines.length ? 1 : 0,
-              duration: 1.1,
-              ease: "expo.out",
-              stagger: 0.08,
-            };
-            const box = block.getBoundingClientRect();
-            const inView = desktop
-              ? box.left < window.innerWidth * 0.88
-              : box.top < window.innerHeight * 0.88;
-            if (inView) {
-              gsap.from(targets, { ...from, delay: 0.25 });
-              return;
-            }
-            gsap.from(targets, {
-              ...from,
-              scrollTrigger: desktop
-                ? {
-                    trigger: block,
-                    containerAnimation: horizontal!,
-                    start: "left 88%",
-                    toggleActions: "play none none reverse",
-                  }
-                : {
-                    trigger: block,
-                    start: "top 88%",
-                    toggleActions: "play none none reverse",
-                  },
-            });
+        all("[data-reveal]").forEach((block) => {
+          const lines = block.querySelectorAll<HTMLElement>(":scope > .mag-line > span");
+          const targets = lines.length ? lines : [block];
+          const from = {
+            yPercent: lines.length ? 105 : 0,
+            y: lines.length ? 0 : 30,
+            autoAlpha: lines.length ? 1 : 0,
+            duration: 1.1,
+            ease: "expo.out",
+            stagger: 0.08,
+          };
+          let tween = desktop ? tweenFor(block) : null;
+          const box = block.getBoundingClientRect();
+          // On the first screen of a track: it arrives vertically, so reveal on the way up
+          if (tween && box.left < window.innerWidth * 0.88) tween = null;
+          if (box.top < window.innerHeight * 0.88 && box.left < window.innerWidth) {
+            gsap.from(targets, { ...from, delay: 0.25 });
+            return;
+          }
+          gsap.from(targets, {
+            ...from,
+            scrollTrigger: tween
+              ? { trigger: block, containerAnimation: tween, start: "left 88%", toggleActions: "play none none reverse" }
+              : { trigger: block, start: "top 88%", toggleActions: "play none none reverse" },
           });
+        });
       },
     );
 
-    // In-page links (contents) travel along the track
-    const goTo = (target: HTMLElement) => {
-      if (horizontal?.scrollTrigger) {
-        const st = horizontal.scrollTrigger;
-        const pos = Math.min(st.start + target.offsetLeft, st.end);
-        lenis.scrollTo(pos);
-      } else {
-        lenis.scrollTo(target);
-      }
+    // Scroll position that brings a page to the left edge (or top)
+    const positionOf = (page: HTMLElement) => {
+      const tween = tweenFor(page);
+      const st = tween?.scrollTrigger;
+      if (st) return Math.min(st.start + page.offsetLeft, st.end);
+      return page.getBoundingClientRect().top + window.scrollY;
     };
 
+    const goTo = (page: HTMLElement) => lenis.scrollTo(positionOf(page));
+
     document.addEventListener("click", (event) => {
-      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
-        'a[href^="#spread-"]',
-      );
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#spread-"]');
       if (!link) return;
-      const target = document.querySelector<HTMLElement>(
-        link.getAttribute("href")!,
-      );
+      const target = document.querySelector<HTMLElement>(link.getAttribute("href")!);
       if (!target) return;
       event.preventDefault();
       goTo(target);
     });
 
-    // Arrow keys step spread to spread on desktop
+    // Arrow keys step page to page
     document.addEventListener("keydown", (event) => {
-      if (!horizontal?.scrollTrigger) return;
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      const st = horizontal.scrollTrigger;
-      const x = window.scrollY - st.start;
+      if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+      if (!tweens.size) return;
+      const y = window.scrollY;
+      const stops = pages.map(positionOf);
       const index =
         event.key === "ArrowRight"
-          ? spreads.findIndex((s) => s.offsetLeft > x + 4)
-          : spreads.findLastIndex((s) => s.offsetLeft < x - 4);
+          ? stops.findIndex((p) => p > y + 4)
+          : stops.findLastIndex((p) => p < y - 4);
       if (index < 0) return;
       event.preventDefault();
-      goTo(spreads[index]);
+      goTo(pages[index]);
     });
 
     document.fonts?.ready.then(() => ScrollTrigger.refresh());

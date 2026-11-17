@@ -1,0 +1,62 @@
+---
+import Layout from "@/layouts/MagazineLayout.astro";
+import MagazineTrack from "@/components/section/MagazineTrack.astro";
+import MagCover from "@/components/section/MagCover.astro";
+import MagQuote from "@/components/section/MagQuote.astro";
+import MagProfiles from "@/components/section/MagProfiles.astro";
+import MagGallery from "@/components/section/MagGallery.astro";
+import MagPortrait from "@/components/section/MagPortrait.astro";
+import MagTimeline from "@/components/section/MagTimeline.astro";
+import MagPraise from "@/components/section/MagPraise.astro";
+import MagProcess from "@/components/section/MagProcess.astro";
+import MagClosing from "@/components/section/MagClosing.astro";
+import MagInterview from "@/components/section/MagInterview.astro";
+import ContentsMenu from "@/components/content/ContentsMenu.astro";
+import WhyHire from "@/components/content/WhyHire.astro";
+import Signature from "@/components/content/Signature.astro";
+import { pillars, projects } from "@/data/callouts.ts";
+---
+
+<Layout title="The generalist issue (all horizontal)" noindex>
+  <MagazineTrack>
+    <!-- Cover -->
+    <MagCover />
+    <!-- Thesis -->
+    <MagQuote />
+    <!-- Thesis, continued: the three pillars -->
+    <MagProfiles
+      id="spread-work"
+      label="Why me"
+      running="The thesis, continued"
+      items={pillars}
+    />
+    <!-- Project callouts -->
+    <MagProfiles
+      id="spread-projects"
+      label="Projects"
+      running="Selected projects"
+      theme="dark"
+      items={projects}
+    />
+    <!-- Work gallery -->
+    <MagGallery />
+    <!-- Why hire this guy -->
+    <MagPortrait />
+    <!-- Career line -->
+    <MagTimeline />
+    <!-- Testimonials -->
+    <MagPraise />
+    <!-- Process -->
+    <MagProcess />
+    <!-- Closing -->
+    <MagClosing />
+    <!-- Bonus Q&A -->
+    <MagInterview />
+  </MagazineTrack>
+  <!-- Signature -->
+  <Signature />
+  <!-- Contents menu -->
+  <ContentsMenu />
+  <!-- Why hire this guy -->
+  <WhyHire />
+</Layout>

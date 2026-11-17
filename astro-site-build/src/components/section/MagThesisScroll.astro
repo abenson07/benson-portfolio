@@ -1,0 +1,310 @@
+---
+import MagImg from "@/components/media/MagImg.astro";
+import { pillars } from "@/data/callouts.ts";
+---
+
+<section
+  id="spread-note"
+  class="mag-vsection mag-vthesis_wrap"
+  data-tone="light"
+  aria-label="Uniquely suited"
+>
+  <p class="mag-vthesis_running"><span>02</span> the thesis</p>
+
+  <h2 class="mag-vthesis_title">
+    <span class="mag-vthesis_line" data-speed="-0.1">Uniquely suited</span>
+    <span class="mag-vthesis_line is-indent" data-speed="0.15">for this age of</span>
+    <span class="mag-vthesis_line" data-speed="0.4">product and design</span>
+  </h2>
+
+  <p class="mag-vthesis_scribble" aria-hidden="true" data-speed="0.7">Since 2012</p>
+
+  <div class="mag-vthesis_cols">
+    <p class="mag-vthesis_cite" data-speed="0.25">
+      15 years working at the intersection of design, strategy, research and code.
+    </p>
+    <div class="mag-vthesis_body" data-speed="-0.15">
+      <h3 class="mag-vthesis_headline">The age of the generalist has arrived.</h3>
+      <p>
+        AI collapsed the distance between an idea and a working thing. Research,
+        prototype, build, ship: the lines between those jobs are blurring, fast.
+        The person who has done a bit of each is suddenly the person who can do
+        all of it.
+      </p>
+      <p>
+        Breadth isn&rsquo;t the opposite of depth. It&rsquo;s where good
+        assumptions come from. When you&rsquo;ve seen a problem in a dozen
+        shapes, you don&rsquo;t start from zero. You start from a reasonable bet,
+        and you move.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section
+  id="spread-work"
+  class="mag-vsection mag-vthesis_wrap is-pillars"
+  data-tone="light"
+  aria-label="Why me"
+>
+  <p class="mag-vthesis_running"><span>03</span> the thesis, continued</p>
+
+  <ol class="mag-vthesis_pillars">
+    {
+      pillars.map((item, i) => (
+        <li class:list={["mag-vthesis_pillar", i % 2 && "is-flip"]}>
+          <span class="mag-vthesis_num">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="mag-vthesis_name" data-reveal>
+            <span class="mag-line"><span>{item.title[0]}</span></span>
+            <span class="mag-line"><span>{item.title[1]}</span></span>
+          </h3>
+          <MagImg src={item.image} color width={1400} height={1050} class="mag-vthesis_media" drift />
+          <div class="mag-vthesis_text" data-speed="-0.12">
+            {item.body.map((p) => <p>{p}</p>)}
+            {item.link && (
+              <a
+                class="mag-vthesis_callout"
+                href={item.link.href}
+                {...(item.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+              >
+                <span>{item.link.label}</span> {item.link.text}
+              </a>
+            )}
+          </div>
+          {item.quote && (
+            <blockquote class="mag-vthesis_quote" data-speed="0.35">
+              {item.quote}
+            </blockquote>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-vthesis_wrap {
+      position: relative;
+      overflow: clip;
+      padding: 7rem 1.25rem 6rem;
+      background-color: var(--mag-paper);
+      color: #1c1a19;
+    }
+
+    .mag-vthesis_running {
+      margin: 0 0 4rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 0.0625rem solid rgb(28 26 25 / 0.5);
+      font-size: 0.8rem;
+      font-weight: 700;
+      & span {
+        font-weight: 400;
+      }
+    }
+
+    .mag-vthesis_title {
+      display: grid;
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: clamp(3.25rem, 11vw, 12.5rem);
+      line-height: 0.86;
+      text-transform: uppercase;
+      color: var(--mag-taupe);
+    }
+
+    .mag-vthesis_line {
+      display: block;
+      &.is-indent {
+        padding-left: 12vw;
+      }
+    }
+
+    .mag-vthesis_scribble {
+      margin: 1rem 0 0 auto;
+      width: fit-content;
+      font-family: var(--mag-script);
+      font-size: clamp(1.5rem, 3.4vw, 3.5rem);
+      color: var(--mag-accent);
+      rotate: -8deg;
+    }
+
+    .mag-vthesis_cols {
+      display: grid;
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .mag-vthesis_cite {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .mag-vthesis_body {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 36rem;
+      & p + p {
+        margin-top: 1em;
+      }
+    }
+
+    .mag-vthesis_headline {
+      margin: 0 0 1rem;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.6vw, 3.5rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    /* Pillars */
+    .mag-vthesis_wrap.is-pillars {
+      padding-top: 4rem;
+    }
+
+    .mag-vthesis_pillars {
+      display: grid;
+      gap: 6rem;
+    }
+
+    .mag-vthesis_pillar {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .mag-vthesis_num {
+      font-family: var(--mag-mono);
+      font-size: 0.85rem;
+      color: var(--mag-accent);
+    }
+
+    .mag-vthesis_name {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 8.5rem);
+      line-height: 0.86;
+      text-transform: uppercase;
+    }
+
+    .mag-vthesis_media {
+      aspect-ratio: 4 / 3;
+      border-radius: 0.3rem;
+    }
+
+    .mag-vthesis_text {
+      font-family: var(--mag-serif);
+      font-size: 1.15rem;
+      line-height: 1.5;
+      max-width: 34rem;
+      & p + p {
+        margin-top: 1em;
+      }
+    }
+
+    .mag-vthesis_callout {
+      display: block;
+      margin-top: 1.4rem;
+      padding-top: 0.8rem;
+      border-top: 0.0625rem solid currentcolor;
+      font-family: var(--mag-sans);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color var(--hover-duration) var(--hover-ease);
+      & span {
+        display: block;
+        margin-bottom: 0.3em;
+        font-family: var(--mag-mono);
+        font-weight: 400;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mag-accent);
+      }
+      &:hover {
+        color: var(--mag-accent);
+      }
+    }
+
+    .mag-vthesis_quote {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.75rem);
+      line-height: 1.12;
+      color: var(--mag-accent);
+    }
+
+    @media (min-width: 48em) {
+      .mag-vthesis_wrap {
+        min-height: 100vh;
+        padding: 9rem 6vw 8rem;
+      }
+
+      .mag-vthesis_running {
+        margin-bottom: 5rem;
+        margin-left: 7rem;
+      }
+
+      .mag-vthesis_cols {
+        grid-template-columns: 1fr 1fr;
+        gap: 6vw;
+        margin-top: 6rem;
+        align-items: start;
+      }
+
+      .mag-vthesis_body {
+        margin-top: 4rem;
+      }
+
+      .mag-vthesis_pillars {
+        gap: 12rem;
+      }
+
+      .mag-vthesis_pillar {
+        grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-areas:
+          "num name media"
+          ". text media"
+          ". quote media";
+        grid-template-rows: auto auto 1fr;
+        column-gap: 3vw;
+        row-gap: 2.5rem;
+        align-items: start;
+        &.is-flip {
+          grid-template-columns: minmax(0, 7fr) 4rem minmax(0, 5fr);
+          grid-template-areas:
+            "media num name"
+            "media . text"
+            "media . quote";
+        }
+      }
+
+      .mag-vthesis_num {
+        grid-area: num;
+        padding-top: 0.6rem;
+      }
+
+      .mag-vthesis_name {
+        grid-area: name;
+      }
+
+      .mag-vthesis_media {
+        grid-area: media;
+        aspect-ratio: 4 / 3.4;
+      }
+
+      .mag-vthesis_text {
+        grid-area: text;
+      }
+
+      .mag-vthesis_quote {
+        grid-area: quote;
+        align-self: end;
+      }
+    }
+  }
+</style>
