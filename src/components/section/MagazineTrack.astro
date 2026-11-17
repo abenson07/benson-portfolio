@@ -265,6 +265,8 @@ const { total } = Astro.props;
       gestureOrientation: "both",
     });
     lenis.on("scroll", ScrollTrigger.update);
+    document.addEventListener("mag:lock", () => lenis.stop());
+    document.addEventListener("mag:unlock", () => lenis.start());
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 

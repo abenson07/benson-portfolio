@@ -1,0 +1,633 @@
+---
+type Claim = { text: string; proof: string };
+type Reason = { title: string; parts: (string | Claim)[] };
+
+const reasons: Reason[] = [
+  {
+    title: "Curious, so AI-native",
+    parts: [
+      "AI-native isn't an age, it's an appetite. ",
+      { text: "I build at work", proof: "Did this. AI features shipped in-house (placeholder)." },
+      ", ",
+      { text: "I build on the weekends", proof: "Did this. Last Sunday, in fact (placeholder)." },
+      ", and ",
+      { text: "I've built it for clients", proof: "Did this. Agent tooling for a client (placeholder)." },
+      ". I'm not designing for this stuff from a distance. I'm in it, breaking it, finding out what it's actually good for.",
+    ],
+  },
+  {
+    title: "Reps become intuition",
+    parts: [
+      "Nobody is a good designer at the gate. You get there by ",
+      { text: "trying and failing", proof: "Done plenty of this. Ask me about the one that didn't ship." },
+      ", over and over, across ",
+      { text: "agency and in-house", proof: "Did both. A decade of it (placeholder)." },
+      ". Those reps become intuition, and intuition is what lets you move fast without guessing. No amount of research, human or AI, replaces it.",
+    ],
+  },
+  {
+    title: "Breadth becomes fast expertise",
+    parts: [
+      "I don't need to already know your industry. ",
+      { text: "Fintech", proof: "Did this. A bank rebuild (placeholder)." },
+      " or ",
+      { text: "nuclear plumbing", proof: "Did this. Genuinely (placeholder)." },
+      ", it all boils down to a few shared patterns. I connect the dots, start from reasonable assumptions instead of from zero, and become useful in weeks, not quarters.",
+    ],
+  },
+  {
+    title: "Opinions over options",
+    parts: [
+      "The old way: explore nine options, test, iterate, present. My way: sit with the problem for a minute, form a view, and ",
+      { text: "ship the best bet", proof: "Did this. Twelve weeks, start to launch (placeholder)." },
+      ". Then learn from it. Confidence comes from the reps; the humility comes from having been wrong enough to expect it.",
+    ],
+  },
+  {
+    title: "Innovate, don't copy",
+    parts: [
+      "Because I've seen what everyone else is doing, I can ",
+      { text: "see past it", proof: "Did this. The pattern nobody else tried (placeholder)." },
+      ". The job isn't to paste in the industry's latest pattern. It's to work out what's actually right, and go build that quickly.",
+    ],
+  },
+];
+
+const head = `<svg viewBox="0 0 200 240" aria-hidden="true" class="why_head">
+  <path class="why_head-body" d="M18 240c4-46 34-70 82-70s78 24 82 70z"/>
+  <path class="why_head-body" d="M84 150h32v32H84z"/>
+  <g class="why_head-face">
+    <ellipse class="why_head-body" cx="100" cy="96" rx="52" ry="62"/>
+    <path class="why_head-hair" d="M48 92c-4-44 22-66 54-66 34 0 56 22 52 62-8-20-26-30-52-30-28 0-46 12-54 34z"/>
+    <g class="why_head-eyes">
+      <ellipse cx="80" cy="100" rx="5" ry="6"/>
+      <ellipse cx="120" cy="100" rx="5" ry="6"/>
+      <path class="why_head-brow" d="M70 86q10-7 20-1M110 85q10-6 20 1"/>
+    </g>
+    <path class="why_head-mouth" d="M84 128q14 8 30-2"/>
+  </g>
+</svg>`;
+---
+
+<button class="why_trigger" type="button" data-why-open>
+  Why hire this guy?
+</button>
+
+<dialog class="why_wrap" data-why data-lenis-prevent aria-labelledby="why-title">
+  <button class="why_close" type="button" data-why-close aria-label="Close">
+    Back to the issue &times;
+  </button>
+
+  <section class="why_intro">
+    <p class="why_eyebrow">The long answer</p>
+    <h2 class="why_statement" id="why-title">
+      <span>This is why</span>
+      <span>you hire me.</span>
+    </h2>
+    <figure class="why_me">
+      <Fragment set:html={head} />
+      <figcaption class="why_bubble">Yeah. I said it.</figcaption>
+    </figure>
+    <p class="why_down">Scroll for the receipts &darr;</p>
+  </section>
+
+  <section class="why_short">
+    <p class="why_label">The short answer</p>
+    <p class="why_answer">
+      An AI-native designer who&rsquo;s been around long enough to know
+      what&rsquo;s worth building, and moves fast enough to build it.
+    </p>
+  </section>
+
+  <ol class="why_reasons">
+    {
+      reasons.map((reason, i) => (
+        <li class="why_reason">
+          <span class="why_num">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="why_reason-title">{reason.title}</h3>
+          <p class="why_reason-text">
+            {reason.parts.map((part) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <button class="why_claim" type="button" data-proof={part.proof}>
+                  {part.text}
+                </button>
+              ),
+            )}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <section class="why_close-out">
+    <p class="why_label">So, why me?</p>
+    <p class="why_final">
+      Because I&rsquo;m an AI-native designer who&rsquo;s been around enough to
+      know the right thing to build, can move quickly, and has the skills and
+      temperament to innovate where others copy.
+    </p>
+    <div class="why_actions">
+      <a class="why_cta" href="mailto:hello@example.com">Let&rsquo;s talk &rarr;</a>
+      <button class="why_cta is-ghost" type="button" data-why-close>Back to the issue</button>
+    </div>
+  </section>
+
+  <div class="why_peek" data-why-peek aria-live="polite">
+    <p class="why_peek-bubble" data-why-peek-text></p>
+    <Fragment set:html={head} />
+  </div>
+</dialog>
+
+<style is:global>
+  @layer components {
+    .why_trigger {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 60;
+      padding: 0.6rem 1rem;
+      border-radius: 100vw;
+      background-color: var(--mag-lime);
+      color: var(--mag-ink);
+      font-family: var(--mag-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+      transition: translate var(--hover-duration) var(--hover-ease);
+      &:hover {
+        translate: 0 -0.125rem;
+      }
+    }
+
+    .why_wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background-color: var(--mag-slate);
+      color: #ecebe6;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      opacity: 0;
+      transition:
+        opacity 400ms ease,
+        overlay 400ms allow-discrete,
+        display 400ms allow-discrete;
+      &[open] {
+        opacity: 1;
+        @starting-style {
+          opacity: 0;
+        }
+      }
+      &::backdrop {
+        background: transparent;
+      }
+    }
+
+    .why_close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 5;
+      padding: 0.6rem 1rem;
+      border-radius: 100vw;
+      background-color: rgb(28 26 25 / 0.85);
+      color: #f4efe7;
+      font-family: var(--mag-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(0.5rem);
+      &:hover {
+        background-color: var(--mag-red);
+      }
+    }
+
+    /* Intro */
+    .why_intro {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding: 6rem 1.25rem 10rem;
+      overflow: hidden;
+    }
+
+    .why_eyebrow,
+    .why_label {
+      margin: 0 0 1.25rem;
+      font-family: var(--mag-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mag-lime);
+    }
+
+    .why_statement {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 700;
+      font-size: clamp(4.5rem, 17vw, 16rem);
+      line-height: 0.84;
+      text-transform: uppercase;
+      color: var(--mag-lime);
+      & span {
+        display: block;
+      }
+    }
+
+    .why_wrap.is-open .why_statement span {
+      animation: why-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      &:nth-child(2) {
+        animation-delay: 120ms;
+      }
+    }
+
+    .why_me {
+      position: absolute;
+      right: 4vw;
+      bottom: 0;
+      width: clamp(9rem, 22vw, 20rem);
+      margin: 0;
+    }
+
+    .why_wrap.is-open .why_me {
+      animation: why-pop 700ms cubic-bezier(0.3, 1.4, 0.5, 1) 500ms both;
+      & .why_head-face {
+        animation: why-glance 3.2s ease-in-out 900ms both;
+      }
+      & .why_head-eyes {
+        animation: why-eyes 3.2s ease-in-out 900ms both;
+      }
+      & .why_bubble {
+        animation: why-bubble 400ms cubic-bezier(0.3, 1.4, 0.5, 1) 2.6s both;
+      }
+    }
+
+    .why_head {
+      width: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 0.15rem #fff) drop-shadow(0 0 0.15rem #fff)
+        drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.35));
+    }
+
+    .why_head-body {
+      fill: #8d8780;
+    }
+
+    .why_head-hair {
+      fill: #3a3633;
+    }
+
+    .why_head-eyes {
+      fill: #1c1a19;
+    }
+
+    .why_head-brow,
+    .why_head-mouth {
+      fill: none;
+      stroke: #1c1a19;
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .why_head-face {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+    }
+
+    .why_bubble {
+      position: absolute;
+      right: 70%;
+      top: 0;
+      padding: 0.7rem 1rem;
+      border-radius: 1rem 1rem 0.2rem 1rem;
+      background-color: #fff;
+      color: var(--mag-ink);
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    .why_down {
+      position: absolute;
+      left: 1.25rem;
+      bottom: 2rem;
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* Short answer */
+    .why_short,
+    .why_close-out {
+      padding: 6rem 1.25rem;
+      background-color: var(--mag-paper);
+      color: var(--mag-ink);
+      & .why_label {
+        color: var(--mag-red);
+      }
+    }
+
+    .why_answer,
+    .why_final {
+      max-width: 22ch;
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: clamp(2rem, 5.2vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .why_final {
+      max-width: 28ch;
+      font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+    }
+
+    /* Reasons */
+    .why_reasons {
+      padding: 2rem 1.25rem 6rem;
+      background-color: var(--mag-paper);
+      color: var(--mag-ink);
+    }
+
+    .why_reason {
+      display: grid;
+      gap: 0.75rem;
+      padding-block: 2.5rem;
+      border-top: 0.0625rem solid rgb(28 26 25 / 0.35);
+    }
+
+    .why_num {
+      font-family: var(--mag-mono);
+      font-size: 0.85rem;
+      color: var(--mag-red);
+    }
+
+    .why_reason-title {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 700;
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .why_reason-text {
+      max-width: 52ch;
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    .why_claim {
+      display: inline;
+      font: inherit;
+      color: inherit;
+      text-align: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--mag-red);
+      text-decoration-thickness: 0.12em;
+      text-underline-offset: 0.18em;
+      cursor: help;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      &:hover,
+      &:focus-visible,
+      &.is-active {
+        background-color: rgb(212 37 28 / 0.12);
+      }
+    }
+
+    .why_actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .why_cta {
+      display: inline-flex;
+      padding: 0.9rem 1.4rem;
+      background-color: var(--mag-ink);
+      color: var(--mag-paper);
+      font-family: var(--mag-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      &:hover {
+        background-color: var(--mag-red);
+      }
+      &.is-ghost {
+        background-color: transparent;
+        color: var(--mag-ink);
+        box-shadow: inset 0 0 0 0.0625rem var(--mag-ink);
+        &:hover {
+          background-color: var(--mag-ink);
+          color: var(--mag-paper);
+        }
+      }
+    }
+
+    /* Peek */
+    .why_peek {
+      position: fixed;
+      right: 0;
+      bottom: 12vh;
+      z-index: 6;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      pointer-events: none;
+      translate: 110% 0;
+      rotate: 12deg;
+      transform-origin: 100% 100%;
+      transition:
+        translate 450ms cubic-bezier(0.3, 1.3, 0.5, 1),
+        rotate 450ms cubic-bezier(0.3, 1.3, 0.5, 1);
+      & .why_head {
+        width: clamp(6rem, 11vw, 9rem);
+        margin-right: -1.5rem;
+        rotate: -14deg;
+      }
+      &.is-shown {
+        translate: 0 0;
+        rotate: 0deg;
+      }
+    }
+
+    .why_peek-bubble {
+      max-width: 16rem;
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem 1rem 0.2rem 1rem;
+      background-color: var(--mag-ink);
+      color: #fff;
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.3;
+      box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.25);
+    }
+
+    @keyframes why-rise {
+      from {
+        opacity: 0;
+        translate: 0 30%;
+      }
+    }
+
+    @keyframes why-pop {
+      from {
+        translate: 0 110%;
+      }
+    }
+
+    @keyframes why-glance {
+      0%,
+      15% {
+        rotate: -10deg;
+      }
+      45%,
+      60% {
+        rotate: -8deg;
+      }
+      85%,
+      100% {
+        rotate: 4deg;
+      }
+    }
+
+    @keyframes why-eyes {
+      0%,
+      55% {
+        translate: 2px -9px;
+      }
+      80%,
+      100% {
+        translate: -6px 1px;
+      }
+    }
+
+    @keyframes why-bubble {
+      from {
+        opacity: 0;
+        scale: 0.6;
+      }
+      to {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .why_trigger {
+        top: 1.5rem;
+        right: 1.5rem;
+      }
+
+      .why_close {
+        top: 1.5rem;
+        right: 1.5rem;
+      }
+
+      .why_intro,
+      .why_short,
+      .why_reasons,
+      .why_close-out {
+        padding-inline: 8vw;
+      }
+
+      .why_reason {
+        grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .why_peek {
+        bottom: 18vh;
+      }
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-why]");
+
+  if (dialog) {
+    const peek = dialog.querySelector<HTMLElement>("[data-why-peek]")!;
+    const peekText = dialog.querySelector<HTMLElement>("[data-why-peek-text]")!;
+    let hideTimer = 0;
+    let pinned: HTMLElement | null = null;
+
+    const open = () => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      requestAnimationFrame(() => dialog.classList.add("is-open"));
+      document.dispatchEvent(new CustomEvent("mag:lock"));
+    };
+
+    const close = () => dialog.close();
+
+    dialog.addEventListener("close", () => {
+      dialog.classList.remove("is-open");
+      peek.classList.remove("is-shown");
+      pinned?.classList.remove("is-active");
+      pinned = null;
+      document.dispatchEvent(new CustomEvent("mag:unlock"));
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest("[data-why-open]")) open();
+      if (target.closest("[data-why-close]")) close();
+    });
+
+    const show = (claim: HTMLElement) => {
+      window.clearTimeout(hideTimer);
+      peekText.textContent = claim.dataset.proof ?? "";
+      peek.classList.add("is-shown");
+    };
+
+    const hide = (delay = 900) => {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        if (!pinned) peek.classList.remove("is-shown");
+      }, delay);
+    };
+
+    dialog.querySelectorAll<HTMLElement>(".why_claim").forEach((claim) => {
+      claim.addEventListener("mouseenter", () => show(claim));
+      claim.addEventListener("focus", () => show(claim));
+      claim.addEventListener("mouseleave", () => hide());
+      claim.addEventListener("blur", () => hide());
+      claim.addEventListener("click", () => {
+        if (pinned === claim) {
+          claim.classList.remove("is-active");
+          pinned = null;
+          hide(0);
+          return;
+        }
+        pinned?.classList.remove("is-active");
+        pinned = claim;
+        claim.classList.add("is-active");
+        show(claim);
+      });
+    });
+  }
+</script>

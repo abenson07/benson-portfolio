@@ -1,5 +1,11 @@
 ---
 import MagImg from "@/components/media/MagImg.astro";
+
+const promos = [
+  { page: "08", target: "work", kicker: "Case study", title: "Rebuilding a bank in twelve weeks" },
+  { page: "09", target: "work", kicker: "Case study", title: "An agent workbench, from napkin to launch" },
+  { page: "10", target: "work", kicker: "Side project", title: "What I built last weekend" },
+];
 ---
 
 <section
@@ -9,22 +15,26 @@ import MagImg from "@/components/media/MagImg.astro";
   data-fold
   aria-label="Cover"
 >
-  <h1 class="mag-cover_title" data-reveal>
-    <span class="mag-line"><span>Alex</span></span>
-    <span class="mag-line"><span>Benson</span></span>
+  <h1 class="mag-cover_title">
+    <span class="mag-cover_head" data-reveal>
+      <span class="mag-line"><span>A jack of</span></span>
+      <span class="mag-line"><span>all trades,</span></span>
+      <span class="mag-line"><span>a master</span></span>
+      <span class="mag-line"><span>of none</span></span>
+    </span>
+    <span class="mag-cover_turn">&hellip;is often better than a master of one.</span>
   </h1>
 
   <p class="mag-cover_text">
-    Design is a long run, speed and simplicity at its finest. It's you against
-    the problem, you against the brief, and you against the blank page. At the
-    same time it's being at one with the people you build for. Placeholder copy
-    sits here until the real story is written, a short paragraph that sets the
-    tone for everything that follows in the issue.
+    For years, &ldquo;generalist&rdquo; was the polite word for unfocused. Then
+    the tools changed. Now the designer who has done a bit of everything, and
+    builds on the weekend for fun, is the one who can keep up. This issue makes
+    the case. Loudly.
   </p>
 
   <p class="mag-cover_credits">
-    Issue 01: Selected work<br />
-    Design by: Alex Benson
+    Alex Benson<br />
+    Issue 01: The generalist issue
   </p>
 
   <MagImg
@@ -36,9 +46,20 @@ import MagImg from "@/components/media/MagImg.astro";
     grain
   />
 
-  <p class="mag-cover_kicker" data-mobile="hide">
-    Portfolio &mdash; 2026 / Product &amp; brand design
-  </p>
+  <ul class="mag-cover_promos">
+    {
+      promos.map((promo) => (
+        <li>
+          <a class="mag-cover_promo" href={`#spread-${promo.target}`}>
+            <span class="mag-cover_promo-meta">
+              {promo.kicker} / p.{promo.page}
+            </span>
+            <span class="mag-cover_promo-title">{promo.title} &rarr;</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </section>
 
 <style is:global>
@@ -47,7 +68,7 @@ import MagImg from "@/components/media/MagImg.astro";
       --_bg: var(--mag-slate);
       --_fg: #ecebe6;
       display: grid;
-      padding: 18cqw 5cqw 14cqw;
+      padding: 16cqw 5cqw 18cqw;
       gap: 6cqw;
     }
 
@@ -55,18 +76,32 @@ import MagImg from "@/components/media/MagImg.astro";
       position: relative;
       z-index: 4;
       margin: 0;
+    }
+
+    .mag-cover_head {
+      display: block;
       font-family: var(--mag-condensed);
       font-weight: 700;
-      font-size: 27cqw;
-      line-height: 0.84;
-      letter-spacing: -0.005em;
+      font-size: 19cqw;
+      line-height: 0.86;
       text-transform: uppercase;
       color: var(--mag-lime);
     }
 
+    .mag-cover_turn {
+      display: block;
+      margin-top: 0.5em;
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 6.4cqw;
+      line-height: 1.1;
+      color: #fff;
+      animation: mag-cover-turn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
+    }
+
     .mag-cover_media {
       aspect-ratio: 4 / 3;
-      margin-top: -14cqw;
       --_grain: 0.55;
     }
 
@@ -76,7 +111,6 @@ import MagImg from "@/components/media/MagImg.astro";
       line-height: 1.3;
       max-width: 42ch;
       margin: 0;
-      order: 1;
     }
 
     .mag-cover_credits {
@@ -90,6 +124,45 @@ import MagImg from "@/components/media/MagImg.astro";
       text-align: right;
     }
 
+    .mag-cover_promos {
+      display: grid;
+      gap: 4cqw;
+      border-top: 0.0625rem solid rgb(236 235 230 / 0.3);
+      padding-top: 4cqw;
+    }
+
+    .mag-cover_promo {
+      display: grid;
+      gap: 1cqw;
+      &:hover .mag-cover_promo-title {
+        color: var(--mag-lime);
+      }
+    }
+
+    .mag-cover_promo-meta {
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mag-lime);
+    }
+
+    .mag-cover_promo-title {
+      font-weight: 600;
+      font-size: 4.6cqw;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      transition: color var(--hover-duration) var(--hover-ease);
+    }
+
+    @keyframes mag-cover-turn {
+      from {
+        opacity: 0;
+        translate: 0 -0.6em;
+        filter: blur(0.3rem);
+      }
+    }
+
     @media (min-width: 48em) {
       .mag-cover_wrap {
         display: block;
@@ -99,48 +172,64 @@ import MagImg from "@/components/media/MagImg.astro";
       .mag-cover_title {
         position: absolute;
         left: 7cqh;
-        top: 10cqh;
-        font-size: 37cqh;
+        top: 8cqh;
+      }
+
+      .mag-cover_head {
+        font-size: 16cqh;
+      }
+
+      .mag-cover_turn {
+        margin-top: 2.6cqh;
+        font-size: 3.6cqh;
       }
 
       .mag-cover_media {
         position: absolute;
-        left: 70cqh;
+        left: 76cqh;
         right: 10cqh;
         top: 21cqh;
-        height: 56cqh;
-        margin: 0;
+        height: 54cqh;
         aspect-ratio: auto;
       }
 
       .mag-cover_text {
         position: absolute;
         left: 7.5cqh;
-        top: 72cqh;
-        width: 44cqh;
-        font-size: 1.5cqh;
-        line-height: 1.28;
-        order: 0;
+        top: 80cqh;
+        width: 46cqh;
+        font-size: 1.45cqh;
+        line-height: 1.3;
       }
 
       .mag-cover_credits {
         position: absolute;
         right: 10cqh;
-        top: 14.5cqh;
+        top: 14cqh;
         font-size: 1.3cqh;
         line-height: 1.5;
       }
 
-      .mag-cover_kicker {
+      .mag-cover_promos {
         position: absolute;
+        left: 76cqh;
         right: 10cqh;
-        bottom: 9cqh;
-        margin: 0;
-        font-family: var(--mag-mono);
-        font-size: 1.1cqh;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--mag-lime);
+        top: 79cqh;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3cqh;
+        padding-top: 1.6cqh;
+      }
+
+      .mag-cover_promo {
+        gap: 0.6cqh;
+      }
+
+      .mag-cover_promo-meta {
+        font-size: 1.05cqh;
+      }
+
+      .mag-cover_promo-title {
+        font-size: 1.9cqh;
       }
     }
   }

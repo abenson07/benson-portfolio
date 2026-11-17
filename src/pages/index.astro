@@ -10,9 +10,10 @@ import MagProfiles from "@/components/section/MagProfiles.astro";
 import MagTimeline from "@/components/section/MagTimeline.astro";
 import MagProcess from "@/components/section/MagProcess.astro";
 import MagClosing from "@/components/section/MagClosing.astro";
+import WhyHire from "@/components/content/WhyHire.astro";
 ---
 
-<Layout title="Issue 01">
+<Layout title="The generalist issue">
   <MagazineTrack total={9}>
     <!-- Cover -->
     <MagCover />
@@ -33,4 +34,6 @@ import MagClosing from "@/components/section/MagClosing.astro";
     <!-- Closing -->
     <MagClosing />
   </MagazineTrack>
+  <!-- Why hire this guy -->
+  <WhyHire />
 </Layout>

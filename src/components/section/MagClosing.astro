@@ -1,55 +1,229 @@
 ---
-const p1 =
-  "Does it matter whether the next project exists yet? Placeholder text opens the essay with a question about what good work is for. There is more of it than ever, coming from every direction, but what about work in the particular sense of something that carries meaning and is judged to have real value?";
-const p2 =
-  "The situation has been muddled for years and grows more tangled with each passing release. To show the difficulty, try to write a short and clear definition of craft that would convince anyone who heard it. The task is all but impossible, yet we proceed as though agreement exists.";
-const p3 =
-  "Most of us have heard the story of the urinal in the gallery. The industry is less good at explaining how certain people get to decide what counts. Placeholder copy keeps going so the column fills to the bottom of the page in a convincing way.";
-const p4 =
-  "I am not part of any one world, but I studied it and share some of its assumptions. I believe the higher kind of work exists. It grips and fascinates me, and there are few things I enjoy more than making it with good people.";
+type Story = {
+  kicker: string;
+  headline: string;
+  lead: string;
+  more: string[];
+  page: string;
+};
+type Edition = { keys: string[]; stories: Story[] };
+
+const editions: Edition[] = [
+  {
+    keys: [],
+    stories: [
+      {
+        kicker: "Lead story",
+        headline: "Local designer insists he is the best hire you will make this year",
+        lead: "In a statement nobody asked for, Alex Benson claimed he is both AI-native and seasoned, a combination hiring managers had assumed was impossible.",
+        more: [
+          "The argument goes like this. Young designers bring curiosity and fluency with new tools, but they make the mistakes everyone makes first. Senior designers bring product sense, but too often bring a process from another decade with them.",
+          "Benson says he is both: someone who builds on the weekend because he can't help it, and who has shipped enough, across agency and in-house, to know what is worth building. Every claim, he adds, comes with a receipt.",
+        ],
+        page: "A6",
+      },
+      {
+        kicker: "Analysis",
+        headline: "Reps, not theory",
+        lead: "Intuition is what lets a designer move fast without guessing. Sources confirm it only comes one way.",
+        more: [
+          "Nobody is a good designer at the gate. You get there by trying, failing and trying again across enough products that patterns start to show. That pattern library is what makes quick, confident calls possible.",
+        ],
+        page: "A4",
+      },
+      {
+        kicker: "Opinion",
+        headline: "Stop exploring nine options",
+        lead: "Form a view, ship the best bet, learn. A modest proposal for how products get built now.",
+        more: [
+          "The traditional loop of explore, test, iterate and present was built for a slower world. Benson's approach is to sit with the problem, come to an opinion, and get something real in front of people quickly.",
+        ],
+        page: "A9",
+      },
+    ],
+  },
+  {
+    keys: ["ai", "agent", "llm", "native", "tool", "build"],
+    stories: [
+      {
+        kicker: "Lead story",
+        headline: "AI-native is an appetite, not an age, says designer who builds on Sundays",
+        lead: "Benson builds with AI at work, explores it on the side and has shipped it for clients. He says that is the only way to know what it is actually good for.",
+        more: [
+          "Designing for AI from a distance produces slideware. Building with it produces opinions. Benson's weekends are spent wiring up agents, breaking new tools and finding where they fall over.",
+          "That is the curious half of the pitch. The other half is knowing when not to use any of it, which, he notes, takes experience.",
+        ],
+        page: "A6",
+      },
+      {
+        kicker: "Field notes",
+        headline: "What he built last weekend",
+        lead: "A running list of side projects, prototypes and experiments. Placeholder until the real list is published.",
+        more: ["Placeholder for a list of real side projects, each with a link and one line on what it taught him."],
+        page: "A3",
+      },
+      {
+        kicker: "Opinion",
+        headline: "The tools change monthly. Judgment doesn't.",
+        lead: "Why the most AI-fluent designer on your team should also be the one who has seen the most products.",
+        more: ["Speed with new tools is table stakes. Knowing which fast idea is the right one is the scarce part."],
+        page: "A8",
+      },
+    ],
+  },
+  {
+    keys: ["specialist", "generalist", "depth", "deep", "focus", "jack"],
+    stories: [
+      {
+        kicker: "Lead story",
+        headline: "Breadth is not the opposite of depth, generalist argues",
+        lead: "A jack of all trades, the full saying goes, is often better than a master of one. Benson says the second half is the part that matters now.",
+        more: [
+          "Fintech or nuclear plumbing, most problems boil down to the same handful of patterns. A designer who has seen many of them starts from reasonable assumptions instead of from zero.",
+          "That is how you become a subject matter expert in weeks: not by already knowing the industry, but by connecting the dots between ones you have worked in before.",
+        ],
+        page: "A6",
+      },
+      {
+        kicker: "Explainer",
+        headline: "How to get up to speed in a week",
+        lead: "Agency years meant a new industry every quarter. The method that came out of it.",
+        more: ["Placeholder for a short breakdown of the onboarding method: listen, map, form a view, test it."],
+        page: "A5",
+      },
+      {
+        kicker: "Letters",
+        headline: "“But we need someone deep in our domain”",
+        lead: "You need someone who can get deep in your domain fast. Different thing.",
+        more: ["Placeholder reply to the most common objection, with a real example."],
+        page: "A10",
+      },
+    ],
+  },
+  {
+    keys: ["fast", "speed", "quick", "process", "how", "work"],
+    stories: [
+      {
+        kicker: "Lead story",
+        headline: "Designer skips eight of nine options, ships the right one anyway",
+        lead: "Sit with the problem, form an opinion, build around it, learn. Benson says that is not reckless, it's what intuition buys you.",
+        more: [
+          "The classic loop of explore, test, iterate and present has its place. Most of the time, though, the team needs a confident first move and the humility to change it.",
+          "That confidence comes from reps. The humility comes from having been wrong enough times to know it happens.",
+        ],
+        page: "A6",
+      },
+      {
+        kicker: "Diagram",
+        headline: "Spin up, find the root, team up, deliver",
+        lead: "The four things a senior hire should give you, explained with large red numbers.",
+        more: ["See the process spread earlier in this issue for the full breakdown."],
+        page: "A12",
+      },
+      {
+        kicker: "Opinion",
+        headline: "Innovate, don't copy",
+        lead: "Seeing what everyone else is doing is useful mostly so you can do something better.",
+        more: ["Placeholder for a short piece on a project where the obvious pattern was the wrong one."],
+        page: "A7",
+      },
+    ],
+  },
+];
+
+const suggestions = [
+  "Why hire you over a specialist?",
+  "How AI-native are you, really?",
+  "How do you move so fast?",
+];
+const first = editions[0].stories;
 ---
 
 <section
   id="spread-closing"
   class="spread mag-closing_wrap"
-  style="--spread-w: 164"
+  style="--spread-w: 168"
   data-fold
-  aria-label="What's next"
+  aria-label="Ask me anything"
+  data-ask
 >
   <div class="mag-closing_cover">
     <h2 class="mag-closing_title" data-reveal>
-      <span class="mag-line"><span>&lsquo;What&rsquo;s</span></span>
-      <span class="mag-line"><span>next</span></span>
-      <span class="mag-line"><span>for us?&rsquo;</span></span>
+      <span class="mag-line"><span>&lsquo;Ask me</span></span>
+      <span class="mag-line"><span>anything.&rsquo;</span></span>
     </h2>
-    <p class="mag-closing_byline">&mdash; Let&rsquo;s talk &mdash;</p>
+
+    <form class="mag-closing_form" data-ask-form>
+      <label class="mag-closing_label" for="ask-input">Letters to the editor</label>
+      <div class="mag-closing_field">
+        <input
+          id="ask-input"
+          name="q"
+          type="text"
+          autocomplete="off"
+          placeholder="Why should we hire you?"
+        />
+        <button type="submit">Print it &rarr;</button>
+      </div>
+      <ul class="mag-closing_chips">
+        {
+          suggestions.map((q) => (
+            <li>
+              <button type="button" data-ask-suggest={q}>
+                {q}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </form>
+
+    <p class="mag-closing_byline">&mdash; Answers printed on the facing page &mdash;</p>
   </div>
 
   <div class="mag-closing_page">
-    <p class="mag-closing_dek">
-      Alex Benson may be better known for product work, but the background was,
-      in fact, in brand and editorial design. In this closing note, which we hope
-      will be the start of a conversation, the designer looks ahead, questioning
-      the very nature of this thing we call &lsquo;the work&rsquo;.
+    <header class="mag-closing_masthead">
+      <p class="mag-closing_paper">The Generalist Times</p>
+      <p class="mag-closing_meta">
+        <span>Edition A</span><span>Answers to your question</span><span>Price: one interview</span>
+      </p>
+    </header>
+
+    <p class="mag-closing_question" data-ask-question>
+      Your question: <em>Why should we hire you?</em>
     </p>
 
-    <div class="mag-closing_body">
-      <div class="mag-closing_col"><p>{p1}</p><p>{p2}</p></div>
-      <div class="mag-closing_col" data-mobile="hide"><p>{p3}</p><p>{p4}</p><p>{p1}</p></div>
-      <div class="mag-closing_col mag-closing_col--pair" data-mobile="hide">
-        <p>{p4} {p2}</p>
-      </div>
-      <aside class="mag-closing_pull">
-        <p>
-          &lsquo;Good work starts with a conversation, so let&rsquo;s have one
-          about yours.&rsquo;
-        </p>
-        <a class="mag-closing_link" href="mailto:hello@example.com">hello@example.com &rarr;</a>
-      </aside>
+    <div class="mag-closing_stories" data-ask-stories aria-live="polite">
+      {
+        first.map((story, i) => (
+          <article class:list={["mag-closing_story", i === 0 && "is-lead"]}>
+            <p class="mag-closing_kicker">{story.kicker}</p>
+            <h3 class="mag-closing_headline">{story.headline}</h3>
+            <p class="mag-closing_lead">{story.lead}</p>
+            <button class="mag-closing_more" type="button" data-ask-more={i}>
+              Continued on {story.page} &rarr;
+            </button>
+          </article>
+        ))
+      }
     </div>
 
+    <p class="mag-closing_note" data-mobile="hide">
+      Answers are pre-written for now. A live version is coming.
+    </p>
     <p class="mag-closing_folio" data-mobile="hide">15</p>
   </div>
+
+  <dialog class="mag-sheet_wrap" data-ask-sheet data-lenis-prevent aria-labelledby="ask-sheet-title">
+    <div class="mag-sheet_inner">
+      <button class="mag-sheet_close" type="button" data-ask-close aria-label="Close">&times;</button>
+      <p class="mag-sheet_page" data-ask-sheet-page>Page A6</p>
+      <h3 class="mag-sheet_title" id="ask-sheet-title" data-ask-sheet-title></h3>
+      <div class="mag-sheet_body" data-ask-sheet-body></div>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-ask-data set:html={JSON.stringify(editions)} />
 </section>
 
 <style is:global>
@@ -59,11 +233,12 @@ const p4 =
       --_fg: #1c1a1a;
     }
 
+    /* Prompt page */
     .mag-closing_cover {
       display: grid;
-      place-items: center;
+      justify-items: center;
       gap: 10cqw;
-      padding: 24cqw 6cqw;
+      padding: 22cqw 6cqw;
       background-color: #1d1b1b;
       color: var(--mag-blush);
       text-align: center;
@@ -73,84 +248,276 @@ const p4 =
       margin: 0;
       font-family: var(--mag-condensed);
       font-weight: 700;
-      font-size: 24cqw;
+      font-size: 22cqw;
       line-height: 0.95;
       text-transform: uppercase;
+    }
+
+    .mag-closing_form {
+      width: 100%;
+      display: grid;
+      gap: 3cqw;
+      text-align: left;
+    }
+
+    .mag-closing_label {
+      font-family: var(--mag-mono);
+      font-size: 2.8cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .mag-closing_field {
+      display: flex;
+      border-bottom: 0.125rem solid var(--mag-blush);
+      & input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.4em 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-family: var(--mag-serif);
+        font-style: italic;
+        font-size: 5.4cqw;
+        outline: none;
+        &::placeholder {
+          color: rgb(246 220 208 / 0.45);
+        }
+      }
+      & button {
+        font-family: var(--mag-mono);
+        font-size: 3cqw;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mag-blush);
+        white-space: nowrap;
+        &:hover {
+          color: var(--mag-lime);
+        }
+      }
+    }
+
+    .mag-closing_chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2cqw;
+      & button {
+        padding: 0.5em 0.9em;
+        border: 0.0625rem solid rgb(246 220 208 / 0.4);
+        border-radius: 100vw;
+        color: var(--mag-blush);
+        font-size: 3cqw;
+        transition:
+          background-color var(--hover-duration) var(--hover-ease),
+          color var(--hover-duration) var(--hover-ease);
+        &:hover {
+          background-color: var(--mag-blush);
+          color: #1d1b1b;
+        }
+      }
     }
 
     .mag-closing_byline {
       margin: 0;
       font-family: var(--mag-condensed);
       font-weight: 700;
-      font-size: 5cqw;
+      font-size: 4cqw;
       letter-spacing: 0.02em;
       text-transform: uppercase;
     }
 
+    /* Newspaper page */
     .mag-closing_page {
-      padding: 12cqw 6cqw 20cqw;
+      padding: 10cqw 6cqw 20cqw;
       background: linear-gradient(100deg, #f3d3c5, #f8e3d9 60%, #f6dbcf);
     }
 
-    .mag-closing_dek {
-      margin: 0 0 10cqw;
-      font-family: var(--mag-serif);
-      font-style: italic;
-      font-size: 5cqw;
-      line-height: 1.3;
+    .mag-closing_masthead {
+      border-block: 0.3rem double #1c1a1a;
+      padding-block: 2cqw;
       text-align: center;
-      &::before,
-      &::after {
-        content: "";
-        display: block;
-        width: 1.2em;
-        height: 0.14em;
-        margin: 0 auto 0.6em;
-        background-color: currentcolor;
-      }
-      &::after {
-        margin: 0.6em auto 0;
-      }
     }
 
-    .mag-closing_body {
-      display: grid;
-      gap: 8cqw;
+    .mag-closing_paper {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 900;
+      font-size: 11cqw;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
 
-    .mag-closing_col {
+    .mag-closing_meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 2cqw;
+      margin: 1.5cqw 0 0;
+      font-family: var(--mag-mono);
+      font-size: 2.2cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mag-closing_question {
+      margin: 5cqw 0;
       font-family: var(--mag-serif);
-      font-size: 3.6cqw;
+      font-size: 4cqw;
+      text-align: center;
+    }
+
+    .mag-closing_stories {
+      display: grid;
+      gap: 6cqw;
+      transition: opacity 300ms ease, translate 300ms ease;
+      &.is-printing {
+        opacity: 0;
+        translate: 0 0.6rem;
+      }
+    }
+
+    .mag-closing_story {
+      display: grid;
+      align-content: start;
+      gap: 2cqw;
+      & + .mag-closing_story {
+        border-top: 0.0625rem solid rgb(0 0 0 / 0.5);
+        padding-top: 5cqw;
+      }
+    }
+
+    .mag-closing_kicker {
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 2.4cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-red);
+    }
+
+    .mag-closing_headline {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 700;
+      font-size: 7cqw;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .mag-closing_story.is-lead .mag-closing_headline {
+      font-size: 10cqw;
+    }
+
+    .mag-closing_lead {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 3.7cqw;
       line-height: 1.4;
       text-align: justify;
       hyphens: auto;
-      & p + p {
-        text-indent: 1.4em;
-      }
     }
 
-    .mag-closing_pull {
-      padding-block: 3cqw;
-      border-block: 1.6cqw solid #1c1a1a;
-      & p {
-        margin: 0;
-        font-family: var(--mag-condensed);
-        font-weight: 700;
-        font-size: 9cqw;
-        line-height: 1.02;
-        text-transform: uppercase;
-      }
-    }
-
-    .mag-closing_link {
-      display: inline-block;
-      margin-top: 3cqw;
+    .mag-closing_more {
+      justify-self: start;
       font-family: var(--mag-mono);
-      font-size: 3.2cqw;
-      letter-spacing: 0.04em;
+      font-size: 2.6cqw;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      border-bottom: 0.0625rem solid currentcolor;
       &:hover {
         color: var(--mag-red);
+      }
+    }
+
+    .mag-closing_note {
+      margin: 0;
+    }
+
+    /* Bottom sheet */
+    .mag-sheet_wrap {
+      position: fixed;
+      inset: auto 0 0;
+      width: 100%;
+      max-width: 48rem;
+      max-height: 80vh;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      border-radius: 1rem 1rem 0 0;
+      background: #fbf3ee;
+      color: #1c1a1a;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      translate: 0 100%;
+      transition:
+        translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        overlay 450ms allow-discrete,
+        display 450ms allow-discrete;
+      &[open] {
+        translate: 0 0;
+        @starting-style {
+          translate: 0 100%;
+        }
+      }
+      &::backdrop {
+        background: rgb(20 18 18 / 0.5);
+        backdrop-filter: blur(0.15rem);
+      }
+    }
+
+    .mag-sheet_inner {
+      position: relative;
+      padding: 2.5rem 1.5rem 3rem;
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.75rem;
+        left: 50%;
+        translate: -50% 0;
+        width: 2.5rem;
+        height: 0.25rem;
+        border-radius: 1rem;
+        background: rgb(0 0 0 / 0.2);
+      }
+    }
+
+    .mag-sheet_close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .mag-sheet_page {
+      margin: 0 0 0.75rem;
+      font-family: var(--mag-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-red);
+    }
+
+    .mag-sheet_title {
+      margin: 0 0 1.25rem;
+      font-family: var(--mag-condensed);
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .mag-sheet_body {
+      font-family: var(--mag-serif);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      columns: 2 18rem;
+      column-gap: 2rem;
+      column-rule: 0.0625rem solid rgb(0 0 0 / 0.25);
+      & p + p {
+        text-indent: 1.4em;
       }
     }
 
@@ -166,105 +533,143 @@ const p4 =
       .mag-closing_cover {
         left: 0;
         align-content: center;
-        gap: 0;
+        gap: 6cqh;
+        padding-inline: 12cqh;
       }
 
       .mag-closing_title {
-        font-size: 17.5cqh;
-        line-height: 1;
+        font-size: 16cqh;
+      }
+
+      .mag-closing_form {
+        gap: 1.6cqh;
+      }
+
+      .mag-closing_label {
+        font-size: 1.1cqh;
+      }
+
+      .mag-closing_field {
+        & input {
+          font-size: 2.8cqh;
+        }
+        & button {
+          font-size: 1.2cqh;
+        }
+      }
+
+      .mag-closing_chips {
+        gap: 1cqh;
+        & button {
+          font-size: 1.25cqh;
+        }
       }
 
       .mag-closing_byline {
         position: absolute;
         inset-inline: 0;
-        top: 80cqh;
-        font-size: 2.3cqh;
+        bottom: 8cqh;
+        font-size: 1.8cqh;
       }
 
       .mag-closing_page {
         left: 50%;
-        &::before,
-        &::after {
-          content: "";
-          position: absolute;
-          top: 5.5cqh;
-          bottom: 3.5cqh;
-          width: 0.0625rem;
-          background-color: rgb(0 0 0 / 0.55);
-        }
-        &::before {
-          left: 7cqh;
-        }
-        &::after {
-          right: 4cqh;
-        }
       }
 
-      .mag-closing_dek {
+      .mag-closing_masthead {
         position: absolute;
-        left: 16cqh;
-        right: 13cqh;
-        top: 13.5cqh;
+        left: 7cqh;
+        right: 5cqh;
+        top: 5cqh;
+        padding-block: 1.2cqh;
+        border-block-width: 0.55cqh;
+      }
+
+      .mag-closing_paper {
+        font-size: 6cqh;
+        white-space: nowrap;
+      }
+
+      .mag-closing_meta {
+        margin-top: 0.8cqh;
+        font-size: 0.95cqh;
+      }
+
+      .mag-closing_question {
+        position: absolute;
+        left: 7cqh;
+        right: 5cqh;
+        top: 20cqh;
         margin: 0;
-        font-size: 2.15cqh;
-        line-height: 1.3;
-        text-align: justify;
-        text-align-last: center;
+        font-size: 1.8cqh;
       }
 
-      .mag-closing_body {
+      .mag-closing_stories {
         position: absolute;
-        left: 8.5cqh;
-        right: 5.5cqh;
-        top: 38cqh;
-        bottom: 6cqh;
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: auto 1fr;
+        left: 7cqh;
+        right: 5cqh;
+        top: 28cqh;
+        bottom: 8cqh;
+        grid-template-columns: 1.7fr 1fr 1fr;
         gap: 0;
-        overflow: hidden;
       }
 
-      .mag-closing_col {
-        grid-row: 1 / 3;
-        padding-inline: 1cqh;
-        font-size: 1.07cqh;
-        line-height: 1.33;
-        overflow: hidden;
-        & + .mag-closing_col {
+      .mag-closing_story {
+        gap: 1.4cqh;
+        padding-inline: 1.4cqh;
+        &:first-child {
+          padding-left: 0;
+        }
+        &:last-child {
+          padding-right: 0;
+        }
+        & + .mag-closing_story {
+          border-top: 0;
           border-left: 0.0625rem solid rgb(0 0 0 / 0.5);
+          padding-top: 0;
         }
       }
 
-      .mag-closing_col--pair {
-        grid-column: 3 / 5;
-        grid-row: 1;
-        columns: 2;
-        column-gap: 2cqh;
-        column-rule: 0.0625rem solid rgb(0 0 0 / 0.5);
-        height: 22cqh;
+      .mag-closing_kicker {
+        font-size: 0.95cqh;
       }
 
-      .mag-closing_pull {
-        grid-column: 3 / 5;
-        grid-row: 2;
-        align-self: start;
-        margin: 1.6cqh 0 0 1cqh;
-        padding-block: 1.6cqh;
-        border-block-width: 0.75cqh;
-        & p {
-          font-size: 4.3cqh;
-        }
+      .mag-closing_headline {
+        font-size: 3.4cqh;
       }
 
-      .mag-closing_link {
-        margin-top: 1.6cqh;
-        font-size: 1.1cqh;
+      .mag-closing_story.is-lead .mag-closing_headline {
+        font-size: 4.4cqh;
+      }
+
+      .mag-closing_lead {
+        font-size: 1.2cqh;
+        line-height: 1.4;
+      }
+
+      .mag-closing_story.is-lead .mag-closing_lead {
+        font-size: 1.45cqh;
+      }
+
+      .mag-closing_more {
+        font-size: 1cqh;
+      }
+
+      .mag-closing_note {
+        position: absolute;
+        left: 7cqh;
+        bottom: 3cqh;
+        font-family: var(--mag-mono);
+        font-size: 0.9cqh;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        opacity: 0.6;
       }
 
       .mag-closing_folio {
         position: absolute;
         right: 5cqh;
-        bottom: 1.3cqh;
+        bottom: 3cqh;
         margin: 0;
         font-size: 0.9cqh;
         font-weight: 700;
@@ -272,3 +677,97 @@ const p4 =
     }
   }
 </style>
+
+<script>
+  type Story = { kicker: string; headline: string; lead: string; more: string[]; page: string };
+  type Edition = { keys: string[]; stories: Story[] };
+
+  const root = document.querySelector<HTMLElement>("[data-ask]");
+  const data = root?.querySelector<HTMLScriptElement>("[data-ask-data]");
+
+  if (root && data) {
+    const editions: Edition[] = JSON.parse(data.textContent || "[]");
+    const form = root.querySelector<HTMLFormElement>("[data-ask-form]")!;
+    const input = form.querySelector<HTMLInputElement>("input")!;
+    const stories = root.querySelector<HTMLElement>("[data-ask-stories]")!;
+    const question = root.querySelector<HTMLElement>("[data-ask-question]")!;
+    const sheet = root.querySelector<HTMLDialogElement>("[data-ask-sheet]")!;
+    const sheetTitle = sheet.querySelector<HTMLElement>("[data-ask-sheet-title]")!;
+    const sheetBody = sheet.querySelector<HTMLElement>("[data-ask-sheet-body]")!;
+    const sheetPage = sheet.querySelector<HTMLElement>("[data-ask-sheet-page]")!;
+    let current = editions[0];
+
+    const pick = (q: string) => {
+      const words = q.toLowerCase();
+      return (
+        editions.find((e) => e.keys.some((k) => words.includes(k))) ?? editions[0]
+      );
+    };
+
+    const el = (tag: string, cls: string, text: string) => {
+      const node = document.createElement(tag);
+      node.className = cls;
+      node.textContent = text;
+      return node;
+    };
+
+    const render = (edition: Edition) => {
+      stories.replaceChildren(
+        ...edition.stories.map((story, i) => {
+          const article = el("article", `mag-closing_story${i === 0 ? " is-lead" : ""}`, "");
+          const more = el("button", "mag-closing_more", `Continued on ${story.page} →`) as HTMLButtonElement;
+          more.type = "button";
+          more.dataset.askMore = String(i);
+          article.append(
+            el("p", "mag-closing_kicker", story.kicker),
+            el("h3", "mag-closing_headline", story.headline),
+            el("p", "mag-closing_lead", story.lead),
+            more,
+          );
+          return article;
+        }),
+      );
+    };
+
+    const ask = (q: string) => {
+      const text = q.trim() || input.placeholder;
+      current = pick(text);
+      stories.classList.add("is-printing");
+      window.setTimeout(() => {
+        question.replaceChildren("Your question: ", el("em", "", text));
+        render(current);
+        stories.classList.remove("is-printing");
+      }, 320);
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      ask(input.value);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-ask-suggest]").forEach((button) => {
+      button.addEventListener("click", () => {
+        input.value = button.dataset.askSuggest ?? "";
+        ask(input.value);
+      });
+    });
+
+    stories.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-ask-more]");
+      if (!button) return;
+      const story = current.stories[Number(button.dataset.askMore)];
+      sheetPage.textContent = `Page ${story.page}`;
+      sheetTitle.textContent = story.headline;
+      sheetBody.replaceChildren(...[story.lead, ...story.more].map((t) => el("p", "", t)));
+      sheet.showModal();
+      document.dispatchEvent(new CustomEvent("mag:lock"));
+    });
+
+    const close = () => sheet.close();
+    sheet.querySelector("[data-ask-close]")?.addEventListener("click", close);
+    sheet.addEventListener("click", (event) => {
+      if (event.target === sheet) close();
+    });
+    sheet.addEventListener("close", () => document.dispatchEvent(new CustomEvent("mag:unlock")));
+  }
+</script>

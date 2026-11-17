@@ -7,7 +7,7 @@ import MagImg from "@/components/media/MagImg.astro";
   class="spread mag-portrait_wrap"
   style="--spread-w: 148"
   data-fold
-  aria-label="The work behind the work"
+  aria-label="Why hire this guy?"
 >
   <MagImg
     seed="portrait-feature"
@@ -18,36 +18,38 @@ import MagImg from "@/components/media/MagImg.astro";
   />
 
   <div class="mag-portrait_page">
-    <p class="mag-portrait_kicker">Class of 2026</p>
+    <p class="mag-portrait_kicker">The cover story</p>
 
     <h2 class="mag-portrait_title" data-reveal>
-      <span class="mag-line"><span>The work</span></span>
-      <span class="mag-line"><span>behind the</span></span>
-      <span class="mag-line"><span>work</span></span>
+      <span class="mag-line"><span>Why hire</span></span>
+      <span class="mag-line"><span>this</span></span>
+      <span class="mag-line"><span>guy?</span></span>
     </h2>
 
     <p class="mag-portrait_dek">
-      Designer <strong>Alex Benson</strong> has spent a decade shaping
-      products people use every day. But behind the pixels, what drives the work?
+      The short answer: <strong>an AI-native designer</strong> who&rsquo;s been
+      around long enough to know what&rsquo;s worth building.
     </p>
 
     <div class="mag-portrait_body">
       <p>
-        <span class="mag-portrait_lead">Designers generally</span> shouldn&rsquo;t
-        promise more than they can ship, but that hasn&rsquo;t stopped this one.
-        Placeholder copy describes the craft, the long nights, the precise
-        obsession with the grid. Nothing about it is supposed to be easy, and
-        that is rather the point. When a project lands it lands quietly, the
-        kind of quality that is felt before it is noticed.
+        <span class="mag-portrait_lead">Most portfolios</span> politely list
+        skills and hope you connect the dots. This one is going to tell you
+        straight: if you need a senior designer who can spin up quickly, get to
+        the root of the problem, work with a team and deliver, you should hire
+        Alex Benson.
       </p>
       <p data-mobile="hide">
-        The story continues in a second column. It covers the small town, the
-        first job, the moment the work clicked and everything since. A few more
-        lines settle the layout so that both columns end on roughly the same
-        baseline, which is how a real feature would close out the page.
+        That is a big claim, so it comes with a long answer. It covers
+        curiosity, reps, breadth and speed, and every claim in it links to the
+        thing that proves it. Fair warning: it is not modest.
         <span class="mag-portrait_end" aria-hidden="true"></span>
       </p>
     </div>
+
+    <button class="mag-portrait_cta" type="button" data-why-open>
+      Read the long answer <span aria-hidden="true">&rarr;</span>
+    </button>
 
     <p class="mag-portrait_folio" data-mobile="hide"><span>06</span><span>07</span></p>
   </div>
@@ -124,6 +126,23 @@ import MagImg from "@/components/media/MagImg.astro";
       text-transform: uppercase;
     }
 
+    .mag-portrait_cta {
+      display: inline-flex;
+      gap: 0.6em;
+      margin-top: 8cqw;
+      padding: 0.9em 1.4em;
+      background-color: #151515;
+      color: #f1f0ed;
+      font-family: var(--mag-mono);
+      font-size: 3cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      &:hover {
+        background-color: var(--mag-red);
+      }
+    }
+
     .mag-portrait_end {
       display: inline-block;
       width: 0.7em;
@@ -155,14 +174,14 @@ import MagImg from "@/components/media/MagImg.astro";
 
       .mag-portrait_title {
         position: absolute;
-        top: 24cqh;
+        top: 18cqh;
         inset-inline: 4cqh;
-        font-size: 11.4cqh;
+        font-size: 12.5cqh;
       }
 
       .mag-portrait_dek {
         position: absolute;
-        top: 54cqh;
+        top: 53cqh;
         inset-inline: 10cqh;
         margin: 0 auto;
         max-width: none;
@@ -171,7 +190,7 @@ import MagImg from "@/components/media/MagImg.astro";
 
       .mag-portrait_body {
         position: absolute;
-        top: 69cqh;
+        top: 66cqh;
         inset-inline: 12cqh;
         columns: 2;
         column-gap: 2.6cqh;
@@ -181,6 +200,16 @@ import MagImg from "@/components/media/MagImg.astro";
           margin-top: 0;
           text-indent: 1.5em;
         }
+      }
+
+      .mag-portrait_cta {
+        position: absolute;
+        left: 50%;
+        top: 86cqh;
+        translate: -50% 0;
+        margin: 0;
+        font-size: 1.15cqh;
+        white-space: nowrap;
       }
 
       .mag-portrait_folio {

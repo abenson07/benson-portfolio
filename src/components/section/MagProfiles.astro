@@ -1,10 +1,5 @@
 ---
 import MagImg from "@/components/media/MagImg.astro";
-
-const body =
-  "Placeholder project summary. The studio came with a sharp brief and an open mind, and the work grew from there. Whatever the story may be, real or imagined, big or small, the reader gets to decide what the story is for themselves.";
-const body2 =
-  "When the team is out in the field, they are drawn to people that embody a unique personal style with an edge and a mix of current trends and timeless pieces. Placeholder copy keeps the column honest until the case study is written.";
 ---
 
 <section
@@ -12,9 +7,9 @@ const body2 =
   class="spread mag-profiles_wrap"
   style="--spread-w: 165"
   data-fold
-  aria-label="Selected work"
+  aria-label="The evidence"
 >
-  <article class="mag-profiles_item mag-profiles_item--a">
+<article class="mag-profiles_item mag-profiles_item--a">
     <MagImg
       seed="profile-north"
       width={1100}
@@ -23,25 +18,48 @@ const body2 =
       drift
     />
     <h3 class="mag-profiles_name" data-reveal>
-      <span class="mag-line"><span>Northwind</span></span>
-      <span class="mag-line"><span>Studio</span></span>
+      <span class="mag-line"><span>Curious</span></span>
+      <span class="mag-line"><span>by default</span></span>
     </h3>
     <div class="mag-profiles_text">
-      <p>{body}</p>
-      <p data-mobile="hide">{body2} {body}</p>
+      <p>
+        AI-native isn&rsquo;t an age, it&rsquo;s an appetite. I build at work,
+        I explore on the side, and I&rsquo;ve shipped it for clients. When a
+        new tool lands I&rsquo;ve usually broken it by Sunday night, which is
+        exactly why I can tell you what it&rsquo;s actually good for.
+      </p>
+      <p data-mobile="hide">
+        That curiosity is the young-hire half of the pitch: no attachment to
+        how things used to be done, and a habit of asking &ldquo;what
+        if&rdquo; out loud. The difference is that it&rsquo;s applied, not
+        theoretical.
+      </p>
+      <a class="mag-profiles_callout" href="#spread-closing">
+        <span>Case study</span> An agent workbench, from napkin to launch &rarr;
+      </a>
     </div>
     <blockquote class="mag-profiles_quote" data-speed="0.18">
-      &ldquo;Don&rsquo;t be afraid to step away from the boundaries&rdquo;
+      &ldquo;I don&rsquo;t design for AI from a distance. I build with it on
+      weekends.&rdquo;
     </blockquote>
   </article>
 
   <article class="mag-profiles_item mag-profiles_item--b">
     <h3 class="mag-profiles_name" data-reveal>
-      <span class="mag-line"><span>Field</span></span>
-      <span class="mag-line"><span>Notes</span></span>
+      <span class="mag-line"><span>Reps, not</span></span>
+      <span class="mag-line"><span>theory</span></span>
     </h3>
     <div class="mag-profiles_text">
-      <p>{body2} {body}</p>
+      <p>
+        You are never a good designer at the gate. You get there by trying,
+        failing and trying again, across enough products that the patterns
+        start to show. That&rsquo;s intuition, and intuition is what lets you
+        move fast without guessing. No amount of research, human or AI,
+        replaces it.
+      </p>
+      <a class="mag-profiles_callout" href="#spread-timeline">
+        <span>The reps</span> A decade across agency and in-house &rarr;
+      </a>
     </div>
     <MagImg
       seed="profile-field"
@@ -52,12 +70,12 @@ const body2 =
     />
   </article>
 
-  <p class="mag-profiles_running" data-mobile="hide">Selected work &mdash; vol. 01</p>
+  <p class="mag-profiles_running" data-mobile="hide">The evidence &mdash; issue 01</p>
 
   <article class="mag-profiles_item mag-profiles_item--c">
     <h3 class="mag-profiles_name" data-reveal>
-      <span class="mag-line"><span>Atlas</span></span>
-      <span class="mag-line"><span>Health</span></span>
+      <span class="mag-line"><span>Opinions</span></span>
+      <span class="mag-line"><span>over options</span></span>
     </h3>
     <svg class="mag-profiles_squiggle" viewBox="0 0 60 14" aria-hidden="true">
       <path
@@ -68,12 +86,19 @@ const body2 =
         stroke-linecap="round"></path>
     </svg>
     <div class="mag-profiles_text">
-      <p>{body}</p>
-      <p data-mobile="hide">{body2}</p>
+      <p>
+        I sit with a problem for a minute, come to some opinions, and build
+        around them. Then I learn. Because I&rsquo;ve seen what everyone else
+        is doing, I can see past it, and go after what&rsquo;s actually right
+        instead of what&rsquo;s already been copied twice.
+      </p>
+      <a class="mag-profiles_callout" href="#spread-process">
+        <span>Case study</span> Rebuilding a bank in twelve weeks &rarr;
+      </a>
     </div>
     <blockquote class="mag-profiles_quote mag-profiles_quote--dark" data-speed="-0.1">
-      &ldquo;Systems are my favourite kind of design because people are the
-      hardest part to get right.&rdquo;
+      &ldquo;Not nine options, test, iterate. The best bet, shipped, then
+      learned from.&rdquo;
     </blockquote>
     <MagImg
       seed="profile-atlas"
@@ -146,6 +171,32 @@ const body2 =
 
     .mag-profiles_quote--dark {
       color: #222;
+    }
+
+    .mag-profiles_callout {
+      display: block;
+      margin-top: 1.2em;
+      padding-top: 0.8em;
+      border-top: 0.0625rem solid currentcolor;
+      font-family: var(--mag-sans);
+      font-weight: 600;
+      font-size: 1.05em;
+      line-height: 1.3;
+      text-align: left;
+      transition: color var(--hover-duration) var(--hover-ease);
+      & span {
+        display: block;
+        margin-bottom: 0.3em;
+        font-family: var(--mag-mono);
+        font-weight: 400;
+        font-size: 0.8em;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mag-salmon);
+      }
+      &:hover {
+        color: var(--mag-salmon);
+      }
     }
 
     .mag-profiles_squiggle {

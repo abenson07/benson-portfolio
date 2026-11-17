@@ -3,42 +3,42 @@ import MagImg from "@/components/media/MagImg.astro";
 
 const steps = [
   {
-    tag: "step one",
+    tag: "need one",
     n: "1",
-    label: "listen",
+    label: "spin up",
     groups: [
-      ["Input", "kickoff with the team, goals and constraints"],
-      ["Activities", "interviews, audit of what exists, first look at the data"],
-      ["Output", "a shared brief"],
+      ["The need", "someone useful in week one, not month three"],
+      ["How I do it", "years of agency onboarding: new industry, new team, new brief, every few months"],
+      ["Proof", "fintech to healthcare in a single quarter (placeholder)"],
     ],
   },
   {
-    tag: "step two",
+    tag: "need two",
     n: "2",
-    label: "frame",
+    label: "find the root",
     groups: [
-      ["Input", "research notes and the brief (signed off)"],
-      ["Activities", "journeys, principles, the riskiest assumptions"],
-      ["Output", "a direction worth testing"],
+      ["The need", "the real problem, not the one in the ticket"],
+      ["How I do it", "fintech or nuclear plumbing, it all boils down to the same few patterns"],
+      ["Proof", "the brief we rewrote before we redesigned (placeholder)"],
     ],
   },
   {
-    tag: "step three",
+    tag: "need three",
     n: "3",
-    label: "make",
+    label: "team up",
     groups: [
-      ["Input", "prototypes, critique, more prototypes"],
-      ["Activities", "testing with real people, system work"],
-      ["Output", "a design that holds up"],
+      ["The need", "a designer engineers and PMs actually want in the room"],
+      ["How I do it", "I build too, so I speak build: prototypes, code, agents"],
+      ["Proof", "the design system three teams adopted (placeholder)"],
     ],
   },
   {
-    tag: "step four",
+    tag: "need four",
     n: "4",
-    label: "ship",
+    label: "deliver",
     groups: [
-      ["Input", "build partnership, QA, launch"],
-      ["Output", "measure and iterate"],
+      ["The need", "results, shipped, measured"],
+      ["How I do it", "the best bet, shipped fast, then learned from"],
     ],
   },
 ];
@@ -59,9 +59,9 @@ const clip = `polygon(${ridge.map(([x, y]) => `${x}% ${y}%`).join(", ")}, 100% 1
   class="spread mag-process_wrap"
   style={`--spread-w: 158; --ridge: ${clip}`}
   data-fold
-  aria-label="Process"
+  aria-label="What you actually need"
 >
-  <h2 class="mag-process_title">Process</h2>
+  <h2 class="mag-process_title">What you actually need</h2>
 
   <ol class="mag-process_list">
     {
