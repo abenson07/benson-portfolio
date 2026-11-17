@@ -1,0 +1,455 @@
+---
+
+---
+
+<div class="mag_wrap" data-mag>
+  <div class="mag_track" data-mag-track>
+    <slot />
+  </div>
+  <p class="mag_hint" data-mag-hint aria-hidden="true">
+    Scroll <span class="mag_hint-arrow">&rarr;</span>
+  </p>
+</div>
+
+<style is:global>
+  @font-face {
+    font-family: "Mag Condensed";
+    font-weight: 700;
+    src:
+      local("HelveticaNeue-CondensedBold"),
+      local("Helvetica Neue Condensed Bold"),
+      local("ArialNarrow-Bold"),
+      local("Arial Narrow Bold");
+  }
+  @font-face {
+    font-family: "Mag Condensed";
+    font-weight: 900;
+    src:
+      local("HelveticaNeue-CondensedBlack"),
+      local("Helvetica Neue Condensed Black"),
+      local("HelveticaNeue-CondensedBold"),
+      local("ArialNarrow-Bold");
+  }
+
+  @layer components {
+    /* Tokens */
+    :root {
+      --mag-paper: #f4efe7;
+      --mag-white: #f6f5f2;
+      --mag-ink: #1c1a19;
+      --mag-dark: #2a2624;
+      --mag-slate: #26262c;
+      --mag-grey: #8f8a85;
+      --mag-lime: #dcef4a;
+      --mag-red: #d4251c;
+      --mag-crimson: #a3161a;
+      --mag-orange: #ee6a1c;
+      --mag-salmon: #df7d68;
+      --mag-blush: #f6dcd0;
+      --mag-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+      --mag-mono: var(--font-geist-mono), ui-monospace, monospace;
+      --mag-condensed: "Mag Condensed", "Helvetica Neue", "Arial Narrow",
+        var(--font-geist), sans-serif;
+      --mag-serif: Georgia, "Times New Roman", serif;
+      --mag-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    html.mag-html,
+    html.mag-html body {
+      background-color: var(--mag-dark);
+      color: var(--mag-ink);
+      font-family: var(--mag-sans);
+    }
+
+    /* Track */
+    .mag_wrap {
+      position: relative;
+    }
+
+    .mag_track {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Spread base */
+    .spread {
+      position: relative;
+      flex: none;
+      container-type: inline-size;
+      overflow: clip;
+      background-color: var(--_bg, var(--mag-white));
+      color: var(--_fg, var(--mag-ink));
+    }
+
+    @media (max-width: 47.99em) {
+      .spread [data-mobile="hide"] {
+        display: none;
+      }
+    }
+
+    .spread :is(p, h1, h2, h3) {
+      text-box: normal;
+    }
+
+    /* Reveal lines */
+    .mag-line {
+      display: block;
+      overflow: clip;
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+      & > span {
+        display: block;
+      }
+    }
+
+    /* Grain */
+    .mag-grain {
+      position: relative;
+      isolation: isolate;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--mag-grain);
+        background-size: 15rem;
+        mix-blend-mode: multiply;
+        opacity: var(--_grain, 0.35);
+        pointer-events: none;
+        z-index: 3;
+      }
+    }
+
+    .mag_hint {
+      display: none;
+    }
+
+    @media (min-width: 48em) {
+      .mag_wrap {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .mag_track {
+        flex-direction: row;
+        width: max-content;
+        height: 100vh;
+        will-change: transform;
+      }
+
+      .spread {
+        container-type: size;
+        width: calc(var(--spread-w, 150) * 1vh);
+        height: 100vh;
+      }
+
+      .spread[data-fold]::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: calc(var(--fold, 50) * 1%);
+        width: 8cqh;
+        translate: -50% 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgb(0 0 0 / 0.06) 40%,
+          rgb(0 0 0 / 0.16) 50%,
+          rgb(255 255 255 / 0.05) 53%,
+          transparent
+        );
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      .mag_hint {
+        display: flex;
+        gap: 0.5rem;
+        position: fixed;
+        right: 2rem;
+        bottom: 1.1rem;
+        z-index: 50;
+        font-family: var(--mag-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mag-lime);
+        mix-blend-mode: difference;
+        transition: opacity 400ms ease;
+        &.is-hidden {
+          opacity: 0;
+        }
+      }
+
+      .mag_hint-arrow {
+        animation: mag-nudge 1.4s ease-in-out infinite;
+      }
+    }
+
+    @keyframes mag-nudge {
+      50% {
+        translate: 0.4rem 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import Lenis from "lenis";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>("[data-mag]");
+  const track = root?.querySelector<HTMLElement>("[data-mag-track]");
+
+  if (root && track) {
+    const spreads = gsap.utils.toArray<HTMLElement>(".spread", track);
+    const hint = root.querySelector<HTMLElement>("[data-mag-hint]");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const lenis = new Lenis({
+      lerp: reduced ? 1 : 0.09,
+      smoothWheel: !reduced,
+      gestureOrientation: "both",
+    });
+    lenis.on("scroll", ScrollTrigger.update);
+    document.addEventListener("mag:lock", () => lenis.stop());
+    document.addEventListener("mag:unlock", () => lenis.start());
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    const setCurrent = (i: number) => {
+      document.dispatchEvent(
+        new CustomEvent("mag:spread", {
+          detail: { index: i, total: spreads.length, id: spreads[i].id },
+        }),
+      );
+    };
+
+    ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => {
+        document.dispatchEvent(
+          new CustomEvent("mag:progress", { detail: { progress: self.progress } }),
+        );
+        hint?.classList.toggle("is-hidden", self.progress > 0.01);
+      },
+    });
+
+    let horizontal: gsap.core.Tween | null = null;
+
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        desktop: "(min-width: 48em)",
+        mobile: "(max-width: 47.99em)",
+        motion: "(prefers-reduced-motion: no-preference)",
+      },
+      (ctx) => {
+        const { desktop, motion } = ctx.conditions as Record<string, boolean>;
+
+        if (desktop) {
+          const distance = () => track.scrollWidth - window.innerWidth;
+          horizontal = gsap.to(track, {
+            x: () => -distance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              pin: true,
+              pinSpacing: true,
+              scrub: true,
+              start: "top top",
+              end: () => `+=${distance()}`,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          spreads.forEach((spread, i) => {
+            ScrollTrigger.create({
+              trigger: spread,
+              containerAnimation: horizontal!,
+              start: "left center",
+              end: "right center",
+              onToggle: (self) => self.isActive && setCurrent(i),
+            });
+          });
+        } else {
+          horizontal = null;
+          spreads.forEach((spread, i) => {
+            ScrollTrigger.create({
+              trigger: spread,
+              start: "top center",
+              end: "bottom center",
+              onToggle: (self) => self.isActive && setCurrent(i),
+            });
+          });
+        }
+
+        if (!motion) return;
+
+        const along = (el: Element, extra: ScrollTrigger.Vars = {}) =>
+          desktop
+            ? {
+                trigger: el,
+                containerAnimation: horizontal!,
+                start: "left right",
+                end: "right left",
+                scrub: true,
+                ...extra,
+              }
+            : {
+                trigger: el,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+                ...extra,
+              };
+
+        // Layer parallax: positive speeds drift against the scroll, negative with it
+        gsap.utils.toArray<HTMLElement>("[data-speed]", track).forEach((el) => {
+          const speed = parseFloat(el.dataset.speed ?? "0");
+          const spread = el.closest(".spread") ?? el;
+          const amount = () =>
+            speed * (desktop ? window.innerWidth : window.innerHeight) * 0.12;
+          const axis = desktop ? "x" : "y";
+          gsap.fromTo(
+            el,
+            { [axis]: () => amount() },
+            {
+              [axis]: () => -amount(),
+              ease: "none",
+              scrollTrigger: { ...along(spread), invalidateOnRefresh: true },
+            },
+          );
+        });
+
+        // Image drift inside its frame
+        gsap.utils
+          .toArray<HTMLElement>("[data-drift] img", track)
+          .forEach((img) => {
+            const frame = img.parentElement!;
+            gsap.fromTo(
+              img,
+              desktop ? { xPercent: -7 } : { yPercent: -7 },
+              {
+                ...(desktop ? { xPercent: 7 } : { yPercent: 7 }),
+                ease: "none",
+                scrollTrigger: along(frame),
+              },
+            );
+          });
+
+        // Rise from behind (used by the process numerals)
+        gsap.utils.toArray<HTMLElement>("[data-rise]", track).forEach((el) => {
+          gsap.fromTo(
+            el,
+            { yPercent: 45 },
+            {
+              yPercent: 0,
+              ease: "none",
+              scrollTrigger: desktop
+                ? {
+                    trigger: el,
+                    containerAnimation: horizontal!,
+                    start: "left right",
+                    end: "center 55%",
+                    scrub: true,
+                  }
+                : {
+                    trigger: el,
+                    start: "top bottom",
+                    end: "top 45%",
+                    scrub: true,
+                  },
+            },
+          );
+        });
+
+        // Line reveals
+        gsap.utils
+          .toArray<HTMLElement>("[data-reveal]", track)
+          .forEach((block) => {
+            const lines = block.querySelectorAll<HTMLElement>(
+              ":scope > .mag-line > span",
+            );
+            const targets = lines.length ? lines : [block];
+            const from = {
+              yPercent: lines.length ? 105 : 0,
+              y: lines.length ? 0 : 30,
+              autoAlpha: lines.length ? 1 : 0,
+              duration: 1.1,
+              ease: "expo.out",
+              stagger: 0.08,
+            };
+            const box = block.getBoundingClientRect();
+            const inView = desktop
+              ? box.left < window.innerWidth * 0.88
+              : box.top < window.innerHeight * 0.88;
+            if (inView) {
+              gsap.from(targets, { ...from, delay: 0.25 });
+              return;
+            }
+            gsap.from(targets, {
+              ...from,
+              scrollTrigger: desktop
+                ? {
+                    trigger: block,
+                    containerAnimation: horizontal!,
+                    start: "left 88%",
+                    toggleActions: "play none none reverse",
+                  }
+                : {
+                    trigger: block,
+                    start: "top 88%",
+                    toggleActions: "play none none reverse",
+                  },
+            });
+          });
+      },
+    );
+
+    // In-page links (contents) travel along the track
+    const goTo = (target: HTMLElement) => {
+      if (horizontal?.scrollTrigger) {
+        const st = horizontal.scrollTrigger;
+        const pos = Math.min(st.start + target.offsetLeft, st.end);
+        lenis.scrollTo(pos);
+      } else {
+        lenis.scrollTo(target);
+      }
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+        'a[href^="#spread-"]',
+      );
+      if (!link) return;
+      const target = document.querySelector<HTMLElement>(
+        link.getAttribute("href")!,
+      );
+      if (!target) return;
+      event.preventDefault();
+      goTo(target);
+    });
+
+    // Arrow keys step spread to spread on desktop
+    document.addEventListener("keydown", (event) => {
+      if (!horizontal?.scrollTrigger) return;
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      const st = horizontal.scrollTrigger;
+      const x = window.scrollY - st.start;
+      const index =
+        event.key === "ArrowRight"
+          ? spreads.findIndex((s) => s.offsetLeft > x + 4)
+          : spreads.findLastIndex((s) => s.offsetLeft < x - 4);
+      if (index < 0) return;
+      event.preventDefault();
+      goTo(spreads[index]);
+    });
+
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  }
+</script>

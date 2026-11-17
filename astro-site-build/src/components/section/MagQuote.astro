@@ -1,0 +1,128 @@
+---
+
+---
+
+<section
+  id="spread-note"
+  class="spread mag-quote_wrap"
+  style="--spread-w: 80"
+  aria-label="The age of the generalist"
+>
+  <p class="mag-quote_running"><span>03</span> the thesis</p>
+
+  <figure class="mag-quote_figure" data-reveal>
+    <blockquote class="mag-quote_text">
+      &ldquo;The age of the generalist has arrived.&rdquo;
+    </blockquote>
+    <figcaption class="mag-quote_cite">Alex Benson, cover story</figcaption>
+  </figure>
+
+  <div class="mag-quote_body">
+    <p>
+      AI collapsed the distance between an idea and a working thing. Research,
+      prototype, build, ship: the lines between those jobs are blurring, fast.
+      The person who has done a bit of each is suddenly the person who can do
+      all of it.
+    </p>
+    <p data-mobile="hide">
+      Breadth isn&rsquo;t the opposite of depth. It&rsquo;s where good
+      assumptions come from. When you&rsquo;ve seen a problem in a dozen
+      shapes, you don&rsquo;t start from zero. You start from a reasonable bet,
+      and you move.
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-quote_wrap {
+      --_bg: #efeeeb;
+      --_fg: #3b3b3b;
+      display: grid;
+      gap: 8cqw;
+      padding: 10cqw 6cqw 18cqw;
+    }
+
+    .mag-quote_running {
+      margin: 0 0 14cqw;
+      padding-bottom: 2cqw;
+      border-bottom: 0.0625rem solid currentcolor;
+      font-size: 2.8cqw;
+      font-weight: 700;
+      & span {
+        font-weight: 400;
+      }
+    }
+
+    .mag-quote_figure {
+      margin: 0;
+    }
+
+    .mag-quote_text {
+      margin: 0;
+      font-family: var(--mag-sans);
+      font-weight: 800;
+      font-size: 8cqw;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+
+    .mag-quote_cite {
+      margin-top: 1.5cqw;
+      font-size: 3.2cqw;
+    }
+
+    .mag-quote_body {
+      font-size: 3.8cqw;
+      line-height: 1.45;
+      color: #4a4a4a;
+      hyphens: auto;
+      & p + p {
+        margin-top: 1.2em;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .mag-quote_wrap {
+        display: block;
+        padding: 0;
+      }
+
+      .mag-quote_running {
+        position: absolute;
+        left: 9cqh;
+        right: 6cqh;
+        top: 4.5cqh;
+        margin: 0;
+        padding-bottom: 0.9cqh;
+        font-size: 1.1cqh;
+        border-color: #6d6d6d;
+      }
+
+      .mag-quote_figure {
+        position: absolute;
+        left: 9cqh;
+        top: 58.5cqh;
+        width: 30cqh;
+      }
+
+      .mag-quote_text {
+        font-size: 3.15cqh;
+      }
+
+      .mag-quote_cite {
+        margin-top: 0.4cqh;
+        font-size: 1.3cqh;
+      }
+
+      .mag-quote_body {
+        position: absolute;
+        left: 44cqh;
+        top: 58.5cqh;
+        width: 30cqh;
+        font-size: 1.45cqh;
+        line-height: 1.5;
+      }
+    }
+  }
+</style>

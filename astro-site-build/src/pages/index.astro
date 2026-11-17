@@ -1,0 +1,39 @@
+---
+import Layout from "@/layouts/MagazineLayout.astro";
+import MagazineTrack from "@/components/section/MagazineTrack.astro";
+import MagCover from "@/components/section/MagCover.astro";
+import MagQuote from "@/components/section/MagQuote.astro";
+import MagInterview from "@/components/section/MagInterview.astro";
+import MagPortrait from "@/components/section/MagPortrait.astro";
+import MagProfiles from "@/components/section/MagProfiles.astro";
+import MagTimeline from "@/components/section/MagTimeline.astro";
+import MagProcess from "@/components/section/MagProcess.astro";
+import MagClosing from "@/components/section/MagClosing.astro";
+import WhyHire from "@/components/content/WhyHire.astro";
+import ContentsMenu from "@/components/content/ContentsMenu.astro";
+---
+
+<Layout title="The generalist issue">
+  <MagazineTrack>
+    <!-- Cover -->
+    <MagCover />
+    <!-- Note -->
+    <MagQuote />
+    <!-- Interview -->
+    <MagInterview />
+    <!-- Feature -->
+    <MagPortrait />
+    <!-- Selected work -->
+    <MagProfiles />
+    <!-- Career line -->
+    <MagTimeline />
+    <!-- Process -->
+    <MagProcess />
+    <!-- Closing -->
+    <MagClosing />
+  </MagazineTrack>
+  <!-- Contents menu -->
+  <ContentsMenu />
+  <!-- Why hire this guy -->
+  <WhyHire />
+</Layout>

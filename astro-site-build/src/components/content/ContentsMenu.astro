@@ -1,0 +1,475 @@
+---
+const chapters = [
+  {
+    title: "The thesis",
+    items: [
+      { label: "A jack of all trades", target: "cover", page: "01" },
+      { label: "The age of the generalist", target: "note", page: "03" },
+    ],
+  },
+  {
+    title: "The argument",
+    items: [
+      { label: "Hire young, or hire seasoned?", target: "interview", page: "04" },
+      { label: "Why hire this guy?", target: "portrait", page: "06" },
+    ],
+  },
+  {
+    title: "The evidence",
+    items: [{ label: "Curious, reps, opinions", target: "work", page: "08" }],
+  },
+  {
+    title: "The record",
+    items: [
+      { label: "The reps", target: "timeline", page: "10" },
+      { label: "What you actually need", target: "process", page: "12" },
+    ],
+  },
+  {
+    title: "Letters",
+    items: [{ label: "Ask me anything", target: "closing", page: "14" }],
+  },
+];
+---
+
+<div class="mag-menu_wrap" data-menu>
+  <button
+    class="mag-menu_pill"
+    type="button"
+    data-menu-pill
+    data-flip-id="mag-menu"
+    aria-expanded="false"
+    aria-controls="mag-menu-panel"
+  >
+    <span class="mag-menu_sr">Open contents, spread</span>
+    <span class="mag-menu_count" data-menu-current>01</span>
+    <span class="mag-menu_bar" aria-hidden="true"><span data-menu-bar></span></span>
+    <span class="mag-menu_sr">of</span>
+    <span class="mag-menu_count" data-menu-total>08</span>
+  </button>
+
+  <div
+    class="mag-menu_panel"
+    id="mag-menu-panel"
+    data-menu-panel
+    data-flip-id="mag-menu"
+    data-lenis-prevent
+    role="dialog"
+    aria-modal="true"
+    aria-label="Contents"
+    hidden
+  >
+    <div class="mag-menu_scroll">
+      <div class="mag-menu_head" data-menu-fade>
+        <span>00.0</span>
+        <span>Contents</span>
+        <button class="mag-menu_close" type="button" data-menu-close>
+          Close <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <ol class="mag-menu_list">
+        {
+          chapters.map((chapter, i) => {
+            const n = String(i + 1).padStart(2, "0");
+            return (
+              <li class="mag-menu_chapter" data-menu-fade>
+                <span class="mag-menu_num">{n}</span>
+                <span class="mag-menu_title">{chapter.title}</span>
+                <ul class="mag-menu_items">
+                  {chapter.items.map((item, j) => (
+                    <li>
+                      <a class="mag-menu_link" href={`#spread-${item.target}`}>
+                        <span>
+                          {n}.{j + 1} /
+                        </span>
+                        <span>{item.label}</span>
+                        <span>{item.page}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })
+        }
+      </ol>
+
+      <p class="mag-menu_folio" data-menu-fade>
+        <span data-menu-current>01</span> / <span data-menu-total>08</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @layer components {
+    /* Pill */
+    .mag-menu_pill {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 1rem;
+      z-index: 55;
+      width: fit-content;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 1.25rem;
+      background-color: rgb(28 26 25 / 0.86);
+      backdrop-filter: blur(0.5rem);
+      color: var(--mag-paper);
+      font-family: var(--mag-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      &:hover {
+        background-color: rgb(28 26 25 / 1);
+      }
+      &:hover .mag-menu_bar {
+        width: 7.5rem;
+      }
+    }
+
+    .mag-menu_count {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mag-menu_bar {
+      position: relative;
+      width: 6rem;
+      height: 0.0625rem;
+      background-color: rgb(244 239 231 / 0.25);
+      overflow: hidden;
+      transition: width 300ms ease;
+      & > span {
+        position: absolute;
+        inset: 0;
+        background-color: var(--mag-lime);
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+    }
+
+    .mag-menu_sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Panel */
+    .mag-menu_panel {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      container-type: size;
+      overflow: hidden;
+      border-radius: 0;
+      background-color: #d8d3c9;
+      color: #1e1d1b;
+      font-family: var(--mag-mono);
+      &[hidden] {
+        display: none;
+      }
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--mag-grain);
+        background-size: 15rem;
+        mix-blend-mode: multiply;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+
+    .mag-menu_scroll {
+      position: relative;
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6cqw 6cqw 20cqw;
+    }
+
+    .mag-menu_head {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      align-items: center;
+      margin-bottom: 14cqw;
+      font-size: 2.8cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mag-menu_close {
+      padding: 0.5em 0.9em;
+      border-radius: 100vw;
+      background-color: #1e1d1b;
+      color: #d8d3c9;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      text-transform: uppercase;
+      &:hover {
+        background-color: var(--mag-red);
+      }
+    }
+
+    .mag-menu_chapter {
+      display: grid;
+      grid-template-columns: 9fr 20fr;
+      border-top: 0.0625rem solid rgb(0 0 0 / 0.45);
+      padding-top: 2.4cqw;
+      margin-bottom: 6cqw;
+    }
+
+    .mag-menu_num {
+      font-weight: 700;
+      font-size: 3.4cqw;
+    }
+
+    .mag-menu_title {
+      font-family: var(--mag-sans);
+      font-weight: 700;
+      font-size: 3.6cqw;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .mag-menu_items {
+      grid-column: 1 / -1;
+      margin-top: 3cqw;
+      & li + li {
+        border-top: 0.0625rem solid rgb(0 0 0 / 0.35);
+      }
+    }
+
+    .mag-menu_link {
+      display: grid;
+      grid-template-columns: 9fr 17fr 3fr;
+      padding-block: 2cqw 3.4cqw;
+      font-size: 2.7cqw;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color var(--hover-duration) var(--hover-ease);
+      & > span:last-child {
+        text-align: right;
+      }
+      &:hover,
+      &[aria-current="true"] {
+        color: var(--mag-red);
+      }
+      &[aria-current="true"] > span:nth-child(2)::after {
+        content: " \2190 you are here";
+        opacity: 0.7;
+      }
+    }
+
+    .mag-menu_folio {
+      margin: 0;
+      font-size: 2.6cqw;
+      text-align: right;
+    }
+
+    @media (min-width: 48em) {
+      .mag-menu_scroll {
+        padding: 0;
+        overflow: hidden;
+        &::after {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          left: 11.5cqh;
+          width: 0.0625rem;
+          background-color: rgb(0 0 0 / 0.18);
+          box-shadow: 0.0625rem 0 0 rgb(255 255 255 / 0.35);
+        }
+      }
+
+      .mag-menu_head {
+        position: absolute;
+        top: 3.6cqh;
+        left: max(25cqh, 26cqw);
+        right: 4.5cqh;
+        grid-template-columns: 1fr 1fr auto;
+        margin: 0;
+        font-size: 1.05cqh;
+      }
+
+      .mag-menu_close {
+        font-size: 1.05cqh;
+      }
+
+      .mag-menu_list {
+        position: absolute;
+        left: max(25cqh, 26cqw);
+        right: max(7cqh, 8cqw);
+        bottom: 8cqh;
+        margin: 0;
+      }
+
+      .mag-menu_chapter {
+        grid-template-columns: 5.5cqh 17cqh 1fr;
+        padding-top: 1.2cqh;
+        margin-bottom: 2.4cqh;
+      }
+
+      .mag-menu_num {
+        font-size: 1.35cqh;
+      }
+
+      .mag-menu_title {
+        font-size: 1.45cqh;
+        line-height: 1.2;
+        padding-right: 2cqh;
+      }
+
+      .mag-menu_items {
+        grid-column: auto;
+        margin-top: -1.2cqh;
+      }
+
+      .mag-menu_link {
+        grid-template-columns: 5.5cqh 1fr 4cqh;
+        padding-block: 1.2cqh 2.2cqh;
+        font-size: 1.1cqh;
+      }
+
+      .mag-menu_folio {
+        position: absolute;
+        right: 4.5cqh;
+        bottom: 3cqh;
+        font-size: 1.05cqh;
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { Flip } from "gsap/Flip";
+
+  gsap.registerPlugin(Flip);
+
+  const root = document.querySelector<HTMLElement>("[data-menu]");
+
+  if (root) {
+    const pill = root.querySelector<HTMLButtonElement>("[data-menu-pill]")!;
+    const panel = root.querySelector<HTMLElement>("[data-menu-panel]")!;
+    const bar = root.querySelector<HTMLElement>("[data-menu-bar]")!;
+    const fades = () => panel.querySelectorAll<HTMLElement>("[data-menu-fade]");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const props = "borderRadius,backgroundColor";
+    let isOpen = false;
+    let busy = false;
+
+    document.addEventListener("mag:progress", (event) => {
+      const { progress } = (event as CustomEvent<{ progress: number }>).detail;
+      bar.style.transform = `scaleX(${progress})`;
+    });
+
+    document.addEventListener("mag:spread", (event) => {
+      const { index, total, id } = (
+        event as CustomEvent<{ index: number; total: number; id: string }>
+      ).detail;
+      root.querySelectorAll("[data-menu-current]").forEach((el) => {
+        el.textContent = String(index + 1).padStart(2, "0");
+      });
+      root.querySelectorAll("[data-menu-total]").forEach((el) => {
+        el.textContent = String(total).padStart(2, "0");
+      });
+      root.querySelectorAll<HTMLAnchorElement>(".mag-menu_link").forEach((link) => {
+        link.setAttribute("aria-current", String(link.hash === `#${id}`));
+      });
+    });
+
+    const open = () => {
+      if (isOpen || busy) return;
+      busy = true;
+      isOpen = true;
+      document.dispatchEvent(new CustomEvent("mag:lock"));
+      pill.setAttribute("aria-expanded", "true");
+
+      const state = Flip.getState(pill, { props });
+      panel.hidden = false;
+      pill.style.visibility = "hidden";
+      gsap.set(fades(), { autoAlpha: 0, y: 12 });
+
+      Flip.from(state, {
+        targets: panel,
+        props,
+        duration: reduced ? 0 : 0.85,
+        ease: "expo.inOut",
+        scale: false,
+        onComplete: () => {
+          gsap.to(fades(), {
+            autoAlpha: 1,
+            y: 0,
+            duration: reduced ? 0 : 0.5,
+            stagger: reduced ? 0 : 0.05,
+            ease: "power2.out",
+          });
+          panel.querySelector<HTMLElement>("[data-menu-close]")?.focus();
+          busy = false;
+        },
+      });
+    };
+
+    const close = (instant = false) => {
+      if (!isOpen || busy) return;
+      busy = true;
+      isOpen = false;
+      pill.setAttribute("aria-expanded", "false");
+
+      const finish = () => {
+        document.dispatchEvent(new CustomEvent("mag:unlock"));
+        busy = false;
+      };
+
+      if (instant || reduced) {
+        panel.hidden = true;
+        pill.style.visibility = "";
+        finish();
+        return;
+      }
+
+      gsap.to(fades(), {
+        autoAlpha: 0,
+        duration: 0.2,
+        onComplete: () => {
+          const state = Flip.getState(panel, { props });
+          panel.hidden = true;
+          pill.style.visibility = "";
+          Flip.from(state, {
+            targets: pill,
+            props,
+            duration: 0.7,
+            ease: "expo.inOut",
+            scale: false,
+            onComplete: () => {
+              pill.focus({ preventScroll: true });
+              finish();
+            },
+          });
+        },
+      });
+    };
+
+    pill.addEventListener("click", open);
+    panel.querySelector("[data-menu-close]")?.addEventListener("click", () => close());
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close();
+    });
+
+    // A contents link closes the menu at once, then the track travels to the spread
+    panel.querySelectorAll<HTMLAnchorElement>(".mag-menu_link").forEach((link) => {
+      link.addEventListener("click", () => close(true));
+    });
+  }
+</script>

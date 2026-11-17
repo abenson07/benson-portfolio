@@ -1,0 +1,251 @@
+---
+import MagImg from "@/components/media/MagImg.astro";
+
+const steps = [
+  {
+    tag: "need one",
+    n: "1",
+    label: "spin up",
+    groups: [
+      ["The need", "someone useful in week one, not month three"],
+      ["How I do it", "years of agency onboarding: new industry, new team, new brief, every few months"],
+      ["Proof", "fintech to healthcare in a single quarter (placeholder)"],
+    ],
+  },
+  {
+    tag: "need two",
+    n: "2",
+    label: "find the root",
+    groups: [
+      ["The need", "the real problem, not the one in the ticket"],
+      ["How I do it", "fintech or nuclear plumbing, it all boils down to the same few patterns"],
+      ["Proof", "the brief we rewrote before we redesigned (placeholder)"],
+    ],
+  },
+  {
+    tag: "need three",
+    n: "3",
+    label: "team up",
+    groups: [
+      ["The need", "a designer engineers and PMs actually want in the room"],
+      ["How I do it", "I build too, so I speak build: prototypes, code, agents"],
+      ["Proof", "the design system three teams adopted (placeholder)"],
+    ],
+  },
+  {
+    tag: "need four",
+    n: "4",
+    label: "deliver",
+    groups: [
+      ["The need", "results, shipped, measured"],
+      ["How I do it", "the best bet, shipped fast, then learned from"],
+    ],
+  },
+];
+
+// Jagged ridge along the top edge of the photo
+const ridge = [
+  [0, 46], [3, 40], [5, 30], [8, 34], [11, 22], [14, 28], [17, 18], [20, 26],
+  [23, 12], [26, 20], [29, 30], [32, 24], [35, 10], [38, 16], [41, 6], [44, 18],
+  [47, 26], [50, 20], [53, 34], [56, 28], [59, 14], [62, 4], [65, 12], [68, 8],
+  [71, 22], [74, 30], [77, 24], [80, 36], [83, 26], [86, 32], [89, 18], [92, 28],
+  [95, 34], [98, 40], [100, 44],
+];
+const clip = `polygon(${ridge.map(([x, y]) => `${x}% ${y}%`).join(", ")}, 100% 100%, 0 100%)`;
+---
+
+<section
+  id="spread-process"
+  class="spread mag-process_wrap"
+  style={`--spread-w: 158; --ridge: ${clip}`}
+  data-fold
+  aria-label="What you actually need"
+>
+  <h2 class="mag-process_title">What you actually need</h2>
+
+  <ol class="mag-process_list">
+    {
+      steps.map((step) => (
+        <li class="mag-process_step">
+          <span class="mag-process_tag">{step.tag}</span>
+          <dl class="mag-process_groups">
+            {step.groups.map(([term, detail]) => (
+              <div>
+                <dt>{term}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mag-process_numeral" data-rise aria-hidden="true">
+            {step.n}
+            <span>{step.label}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <MagImg
+    seed="process-ridge"
+    width={2000}
+    height={900}
+    class="mag-process_media"
+    drift
+  />
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-process_wrap {
+      --_bg: #fbfbfa;
+      --_fg: #111;
+      padding: 14cqw 6cqw 0;
+    }
+
+    .mag-process_title {
+      margin: 0 0 8cqw;
+      font-family: var(--mag-sans);
+      font-weight: 700;
+      font-size: 10cqw;
+      letter-spacing: -0.02em;
+      color: var(--mag-red);
+    }
+
+    .mag-process_list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8cqw 5cqw;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mag-process_step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3cqw;
+      padding-left: 3cqw;
+      border-left: 0.0625rem dashed #9a9a9a;
+    }
+
+    .mag-process_tag {
+      align-self: start;
+      padding: 0.5cqw 1.6cqw;
+      background-color: var(--mag-red);
+      color: #fff;
+      font-size: 2.6cqw;
+      font-weight: 600;
+    }
+
+    .mag-process_groups {
+      margin: 0;
+      font-size: 3.3cqw;
+      line-height: 1.3;
+      & div + div {
+        margin-top: 2.6cqw;
+      }
+      & dt {
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      & dd {
+        margin: 0;
+      }
+    }
+
+    .mag-process_numeral {
+      position: relative;
+      align-self: start;
+      margin: 2cqw 0 0;
+      font-weight: 700;
+      font-size: 30cqw;
+      line-height: 0.74;
+      letter-spacing: -0.06em;
+      color: var(--mag-red);
+      & span {
+        position: absolute;
+        left: 100%;
+        top: 0;
+        margin-left: 0.6em;
+        font-size: 0.1em;
+        letter-spacing: 0;
+      }
+    }
+
+    .mag-process_media {
+      position: relative;
+      z-index: 2;
+      height: 50cqw;
+      margin: -16cqw -6cqw 0;
+      clip-path: var(--ridge);
+      background-color: transparent;
+      & .mag-img_media {
+        filter: grayscale(1) contrast(1.2);
+      }
+    }
+
+    @media (min-width: 48em) {
+      .mag-process_wrap {
+        padding: 0;
+      }
+
+      .mag-process_title {
+        position: absolute;
+        left: 8cqh;
+        top: 7cqh;
+        margin: 0;
+        font-size: 4.8cqh;
+      }
+
+      .mag-process_list {
+        position: absolute;
+        left: 8cqh;
+        right: 6cqh;
+        top: 19cqh;
+        bottom: 0;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0 3cqh;
+        z-index: 1;
+      }
+
+      .mag-process_step {
+        gap: 1.6cqh;
+        padding-left: 1.6cqh;
+        border: 0;
+        background-image: linear-gradient(#9a9a9a 50%, transparent 0);
+        background-size: 0.0625rem 0.7cqh;
+        background-repeat: repeat-y;
+      }
+
+      .mag-process_tag {
+        padding: 0.25cqh 0.7cqh;
+        font-size: 1cqh;
+      }
+
+      .mag-process_groups {
+        font-size: 1.2cqh;
+        line-height: 1.32;
+        & div + div {
+          margin-top: 1.4cqh;
+        }
+      }
+
+      .mag-process_numeral {
+        position: absolute;
+        left: 1.2cqh;
+        top: 25cqh;
+        margin: 0;
+        font-size: 31cqh;
+      }
+
+      .mag-process_media {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 50cqh;
+        margin: 0;
+      }
+    }
+  }
+</style>
