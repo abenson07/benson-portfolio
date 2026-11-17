@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate Astro build with its own tooling.
+    "astro-site-build/**",
   ]),
 ]);
 
