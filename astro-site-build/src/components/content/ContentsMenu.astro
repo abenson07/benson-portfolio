@@ -16,18 +16,22 @@ const chapters = [
   },
   {
     title: "The evidence",
-    items: [{ label: "Curious, reps, opinions", target: "work", page: "08" }],
+    items: [
+      { label: "Curious, reps, opinions", target: "work", page: "08" },
+      { label: "Selected work, since 2012", target: "gallery", page: "10" },
+    ],
   },
   {
     title: "The record",
     items: [
-      { label: "The reps", target: "timeline", page: "10" },
-      { label: "What you actually need", target: "process", page: "12" },
+      { label: "The reps", target: "timeline", page: "14" },
+      { label: "Don't take my word for it", target: "praise", page: "16" },
+      { label: "What you actually need", target: "process", page: "18" },
     ],
   },
   {
     title: "Letters",
-    items: [{ label: "Ask me anything", target: "closing", page: "14" }],
+    items: [{ label: "What can I help you build?", target: "closing", page: "20" }],
   },
 ];
 ---
@@ -45,7 +49,7 @@ const chapters = [
     <span class="mag-menu_count" data-menu-current>01</span>
     <span class="mag-menu_bar" aria-hidden="true"><span data-menu-bar></span></span>
     <span class="mag-menu_sr">of</span>
-    <span class="mag-menu_count" data-menu-total>08</span>
+    <span class="mag-menu_count" data-menu-total>10</span>
   </button>
 
   <div
@@ -96,7 +100,7 @@ const chapters = [
       </ol>
 
       <p class="mag-menu_folio" data-menu-fade>
-        <span data-menu-current>01</span> / <span data-menu-total>08</span>
+        <span data-menu-current>01</span> / <span data-menu-total>10</span>
       </p>
     </div>
   </div>
@@ -148,7 +152,7 @@ const chapters = [
       & > span {
         position: absolute;
         inset: 0;
-        background-color: var(--mag-lime);
+        background-color: var(--mag-accent);
         transform-origin: left;
         transform: scaleX(0);
       }

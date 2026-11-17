@@ -148,9 +148,9 @@ const first = editions[0].stories;
   data-ask
 >
   <div class="mag-closing_cover">
+    <p class="mag-closing_intro">What can I help you</p>
     <h2 class="mag-closing_title" data-reveal>
-      <span class="mag-line"><span>&lsquo;Ask me</span></span>
-      <span class="mag-line"><span>anything.&rsquo;</span></span>
+      <span class="mag-line"><span>Build?</span></span>
     </h2>
 
     <form class="mag-closing_form" data-ask-form>
@@ -161,7 +161,7 @@ const first = editions[0].stories;
           name="q"
           type="text"
           autocomplete="off"
-          placeholder="Why should we hire you?"
+          placeholder="Ask me anything. Why should we hire you?"
         />
         <button type="submit">Print it &rarr;</button>
       </div>
@@ -178,7 +178,13 @@ const first = editions[0].stories;
       </ul>
     </form>
 
-    <p class="mag-closing_byline">&mdash; Answers printed on the facing page &mdash;</p>
+    <nav class="mag-closing_nav" aria-label="More from Alex">
+      <a href="https://www.alex-benson.com/work" target="_blank" rel="noopener"><span>My</span> Work</a>
+      <a href="https://www.alex-benson.com/work" target="_blank" rel="noopener"><span>The</span> Vault</a>
+      <a href="https://www.alex-benson.com/experiences" target="_blank" rel="noopener"><span>Past</span> Experience</a>
+      <a href="https://www.alex-benson.com/skills" target="_blank" rel="noopener"><span>My</span> Manifesto</a>
+    </nav>
+    <p class="mag-closing_byline">Designed and built by me, Alex Benson</p>
   </div>
 
   <div class="mag-closing_page">
@@ -239,8 +245,8 @@ const first = editions[0].stories;
       justify-items: center;
       gap: 10cqw;
       padding: 22cqw 6cqw;
-      background-color: #1d1b1b;
-      color: var(--mag-blush);
+      background-color: var(--mag-night);
+      color: #f4efe7;
       text-align: center;
     }
 
@@ -294,7 +300,7 @@ const first = editions[0].stories;
         color: var(--mag-blush);
         white-space: nowrap;
         &:hover {
-          color: var(--mag-lime);
+          color: var(--mag-accent);
         }
       }
     }
@@ -319,13 +325,41 @@ const first = editions[0].stories;
       }
     }
 
+    .mag-closing_intro {
+      margin: 0 0 -2cqw;
+      font-family: var(--mag-serif);
+      font-size: 6cqw;
+    }
+
+    .mag-closing_nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2cqw 5cqw;
+      & a {
+        font-family: var(--mag-condensed);
+        font-weight: 800;
+        font-size: 6cqw;
+        text-transform: uppercase;
+        transition: color var(--hover-duration) var(--hover-ease);
+        &:hover {
+          color: var(--mag-accent);
+        }
+      }
+      & span {
+        margin-right: 0.15em;
+        font-family: var(--mag-serif);
+        font-weight: 400;
+        font-size: 0.6em;
+        text-transform: none;
+      }
+    }
+
     .mag-closing_byline {
       margin: 0;
-      font-family: var(--mag-condensed);
-      font-weight: 700;
-      font-size: 4cqw;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      font-family: var(--mag-serif);
+      font-size: 3.4cqw;
+      opacity: 0.7;
     }
 
     /* Newspaper page */
@@ -537,8 +571,24 @@ const first = editions[0].stories;
         padding-inline: 12cqh;
       }
 
+      .mag-closing_intro {
+        margin-bottom: -3cqh;
+        font-size: 3.2cqh;
+      }
+
       .mag-closing_title {
-        font-size: 16cqh;
+        font-size: 26cqh;
+        line-height: 0.85;
+      }
+
+      .mag-closing_nav {
+        position: absolute;
+        inset-inline: 8cqh;
+        bottom: 9cqh;
+        gap: 1cqh 3.4cqh;
+        & a {
+          font-size: 2.6cqh;
+        }
       }
 
       .mag-closing_form {
@@ -568,8 +618,8 @@ const first = editions[0].stories;
       .mag-closing_byline {
         position: absolute;
         inset-inline: 0;
-        bottom: 8cqh;
-        font-size: 1.8cqh;
+        bottom: 4.5cqh;
+        font-size: 1.3cqh;
       }
 
       .mag-closing_page {

@@ -14,7 +14,10 @@
     <blockquote class="mag-quote_text">
       &ldquo;The age of the generalist has arrived.&rdquo;
     </blockquote>
-    <figcaption class="mag-quote_cite">Alex Benson, cover story</figcaption>
+    <figcaption class="mag-quote_cite">
+      15 years working at the intersection of design, strategy, research and
+      code. <span class="mag-quote_scribble">Since 2012</span>
+    </figcaption>
   </figure>
 
   <div class="mag-quote_body">
@@ -60,16 +63,28 @@
 
     .mag-quote_text {
       margin: 0;
-      font-family: var(--mag-sans);
+      font-family: var(--mag-condensed);
       font-weight: 800;
-      font-size: 8cqw;
-      line-height: 1.16;
+      text-transform: uppercase;
+      color: var(--mag-taupe);
+      font-size: 14cqw;
+      line-height: 0.92;
       letter-spacing: -0.01em;
     }
 
     .mag-quote_cite {
       margin-top: 1.5cqw;
       font-size: 3.2cqw;
+    }
+
+    .mag-quote_scribble {
+      display: inline-block;
+      margin-left: 0.4em;
+      font-family: var(--mag-script);
+      font-size: 0.95em;
+      color: var(--mag-accent);
+      rotate: -6deg;
+      translate: 0 -0.2em;
     }
 
     .mag-quote_body {
@@ -102,12 +117,13 @@
       .mag-quote_figure {
         position: absolute;
         left: 9cqh;
-        top: 58.5cqh;
-        width: 30cqh;
+        top: 46cqh;
+        width: 31cqh;
       }
 
       .mag-quote_text {
-        font-size: 3.15cqh;
+        font-size: 6.2cqh;
+        line-height: 0.92;
       }
 
       .mag-quote_cite {

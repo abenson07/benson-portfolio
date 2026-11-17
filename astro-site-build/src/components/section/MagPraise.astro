@@ -1,0 +1,237 @@
+---
+const quotes = [
+  { quote: "He brings a unique blend of experimentation and intentionality to the problems he solves", emphasis: "experimentation and intentionality", name: "Mary Carnes", title: "Senior Product Designer 2019", photo: "mary", rotation: 2.84 },
+  { quote: "He is a visionary and I'd follow him anywhere.", emphasis: "I'd follow him anywhere.", name: "Nitar Lohaphasian", title: "Product Manager 2023", photo: "nitar", rotation: -2.81 },
+  { quote: "His best qualities stem from deep empathy for the end-user, his ability to listen, and his humble confidence to deliver.", emphasis: "his humble confidence to deliver", name: "Nate Olson", title: "VP of Client Solutions 2016", photo: "nate", rotation: 7.03 },
+  { quote: "true product mindset, unmatchable design skills... one of the most talented designers I have worked with", emphasis: "most talented designers", name: "Alison Stark", title: "Product Manager 2024", photo: "alison", rotation: -0.27 },
+  { quote: "Alex is one of the best design partners I've ever had. I would jump at the opportunity to work with Alex again", emphasis: "would jump at the opportunity", name: "Winnie Liu", title: "UX Research Manager 2021", photo: "winnie", rotation: 8.36 },
+];
+
+const split = (quote: string, emphasis: string) => {
+  const at = quote.toLowerCase().indexOf(emphasis.toLowerCase());
+  if (at < 0) return [quote, "", ""];
+  return [quote.slice(0, at), quote.slice(at, at + emphasis.length), quote.slice(at + emphasis.length)];
+};
+---
+
+<section
+  id="spread-praise"
+  class="spread mag-praise_wrap"
+  style="--spread-w: 176"
+  data-fold
+  aria-label="What they say"
+>
+  <header class="mag-praise_head">
+    <p class="mag-praise_kicker">Letters page</p>
+    <h2 class="mag-praise_title" data-reveal>
+      <span class="mag-line"><span>Don&rsquo;t take</span></span>
+      <span class="mag-line"><span>my word</span></span>
+      <span class="mag-line"><span>for it.</span></span>
+    </h2>
+  </header>
+
+  <ol class="mag-praise_list">
+    {
+      quotes.map((q, i) => {
+        const [before, emph, after] = split(q.quote, q.emphasis);
+        return (
+          <li class:list={["mag-praise_item", `is-${i + 1}`]}>
+            <blockquote class="mag-praise_quote">
+              &ldquo;{before}<em>{emph}</em>{after}&rdquo;
+            </blockquote>
+            <p class="mag-praise_who">
+              <strong>{q.name}</strong>
+              <span>{q.title}</span>
+            </p>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <div class="mag-praise_stack" aria-hidden="true">
+    {
+      quotes.map((q, i) => (
+        <figure
+          class="mag-praise_polaroid"
+          style={`--r:${q.rotation}deg;--i:${i}`}
+          data-speed={((i % 3) - 1) * 0.08}
+        >
+          <img src={`/live/testimonials/${q.photo}.png`} alt="" loading="eager" />
+          <figcaption>{q.name.split(" ")[0]}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-praise_wrap {
+      --_bg: var(--mag-paper);
+      --_fg: #1c1a19;
+      padding: 14cqw 6cqw 20cqw;
+    }
+
+    .mag-praise_kicker {
+      margin: 0 0 3cqw;
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .mag-praise_title {
+      margin: 0 0 10cqw;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 17cqw;
+      line-height: 0.88;
+      text-transform: uppercase;
+    }
+
+    .mag-praise_list {
+      display: grid;
+      gap: 9cqw;
+    }
+
+    .mag-praise_quote {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 8cqw;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--mag-taupe);
+      & em {
+        font-style: normal;
+        color: var(--mag-accent);
+      }
+    }
+
+    .mag-praise_who {
+      display: grid;
+      margin: 2.4cqw 0 0;
+      font-family: var(--mag-serif);
+      font-size: 3.8cqw;
+      & strong {
+        font-weight: 400;
+        color: #1c1a19;
+      }
+      & span {
+        font-size: 0.85em;
+        opacity: 0.6;
+      }
+    }
+
+    .mag-praise_stack {
+      display: none;
+    }
+
+    @media (min-width: 48em) {
+      .mag-praise_wrap {
+        padding: 0;
+      }
+
+      .mag-praise_head {
+        position: absolute;
+        left: 8cqh;
+        top: 8cqh;
+      }
+
+      .mag-praise_kicker {
+        margin-bottom: 1.4cqh;
+        font-size: 1.1cqh;
+      }
+
+      .mag-praise_title {
+        margin: 0;
+        font-size: 10cqh;
+      }
+
+      .mag-praise_list {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      .mag-praise_item {
+        position: absolute;
+        width: 30cqh;
+      }
+
+      .mag-praise_item.is-1 {
+        left: 8cqh;
+        top: 46cqh;
+        width: 34cqh;
+      }
+      .mag-praise_item.is-2 {
+        left: 50cqh;
+        top: 9cqh;
+        width: 26cqh;
+      }
+      .mag-praise_item.is-3 {
+        left: 50cqh;
+        top: 46cqh;
+        width: 32cqh;
+      }
+      .mag-praise_item.is-4 {
+        left: 96cqh;
+        top: 9cqh;
+        width: 30cqh;
+      }
+      .mag-praise_item.is-5 {
+        left: 96cqh;
+        top: 50cqh;
+        width: 30cqh;
+      }
+
+      .mag-praise_quote {
+        font-size: 3.4cqh;
+      }
+
+      .mag-praise_who {
+        margin-top: 1.4cqh;
+        font-size: 1.5cqh;
+      }
+
+      .mag-praise_stack {
+        display: block;
+        position: absolute;
+        right: 6cqh;
+        top: 50%;
+        width: 34cqh;
+        height: 44cqh;
+        translate: 0 -50%;
+      }
+
+      .mag-praise_polaroid {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        padding: 1.4cqh 1.4cqh 5cqh;
+        background-color: #fff;
+        box-shadow: 0 1.5cqh 3cqh rgb(0 0 0 / 0.18);
+        rotate: var(--r);
+        translate: calc((var(--i) - 2) * 1.6cqh) calc((var(--i) - 2) * -1.2cqh);
+        & img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: grayscale(1) contrast(1.05);
+        }
+        & figcaption {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 1.4cqh;
+          text-align: center;
+          font-family: var(--mag-script);
+          font-size: 1.8cqh;
+          color: var(--mag-accent);
+        }
+      }
+    }
+  }
+</style>

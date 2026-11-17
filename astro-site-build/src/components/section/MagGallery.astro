@@ -1,0 +1,370 @@
+---
+type Item = {
+  slug: string;
+  row: 1 | 2;
+  col: number;
+  span: 1 | 2;
+  year: string;
+  title: string;
+  category: string;
+  bg: string;
+  img: string;
+  fit: "wide" | "tall" | "full";
+  href?: string;
+};
+
+const live = "https://www.alex-benson.com";
+
+const items: Item[] = [
+  { slug: "analyze", row: 1, col: 1, span: 2, year: "'25", title: "Analyze", category: "Strategy, design, research", bg: "analyze-background", img: "analyze-image", fit: "wide", href: "/work/analyze" },
+  { slug: "flexcard", row: 2, col: 1, span: 1, year: "'24", title: "FlexCard", category: "Design & strategy", bg: "spend-better-background", img: "spend-better-image", fit: "tall" },
+  { slug: "nutrilyze", row: 2, col: 2, span: 1, year: "'18", title: "Nutrilyze", category: "Product design", bg: "nutrilyze-background", img: "nutrilyze-image", fit: "tall", href: "/work/nutrilyze" },
+  { slug: "odss", row: 1, col: 3, span: 2, year: "'20", title: "Outcome Driven Signals Setup", category: "Strategy and design", bg: "odss-background", img: "odss-image", fit: "wide" },
+  { slug: "eclipse-rx", row: 1, col: 5, span: 1, year: "'17", title: "Eclipse RX", category: "Product design", bg: "eclipse-background", img: "eclipse-image", fit: "tall", href: "/work/eclipse-rx" },
+  { slug: "flight-pro", row: 2, col: 5, span: 1, year: "'18", title: "Flight Pro", category: "Product design", bg: "flight-pro-background", img: "flight-pro-image", fit: "full", href: "/work/flight-pro" },
+  { slug: "journey-map", row: 2, col: 3, span: 2, year: "'23", title: "Journey Map", category: "Strategy & research", bg: "journey-background", img: "journey-image", fit: "wide" },
+];
+---
+
+<section
+  id="spread-gallery"
+  class="spread mag-gallery_wrap"
+  style="--spread-w: 302"
+  aria-label="Selected work"
+>
+  <header class="mag-gallery_intro">
+    <p class="mag-gallery_kicker">Selected work</p>
+    <h2 class="mag-gallery_title" data-reveal>
+      <span class="mag-line"><span>The</span></span>
+      <span class="mag-line"><span>work</span></span>
+    </h2>
+    <p class="mag-gallery_scribble" aria-hidden="true">Since 2012</p>
+    <p class="mag-gallery_dek">
+      Fifteen years working at the intersection of design, strategy, research
+      and code. Seven of them, in colour.
+    </p>
+  </header>
+
+  <ul class="mag-gallery_grid">
+    {
+      items.map((item, i) => {
+        const Tag = item.href ? "a" : "div";
+        return (
+          <li
+            class:list={["mag-gallery_item", item.span === 2 && "is-wide"]}
+            style={`--row:${item.row};--col:${item.col}`}
+          >
+            <Tag
+              class:list={["mag-gallery_card", `is-${item.fit}`]}
+              {...(item.href
+                ? { href: `${live}${item.href}`, target: "_blank", rel: "noopener" }
+                : {})}
+            >
+              <img class="mag-gallery_bg" src={`/live/home/${item.bg}.png`} alt="" loading="eager" />
+              <img
+                class="mag-gallery_shot"
+                src={`/live/home/${item.img}.png`}
+                alt={`${item.title} interface`}
+                loading="eager"
+                data-speed={i % 2 ? "0.04" : "-0.04"}
+              />
+              <span class="mag-gallery_meta">
+                <span class="mag-gallery_year">{item.year}</span>
+                <span class="mag-gallery_name">{item.title}</span>
+              </span>
+              <span class="mag-gallery_cat">
+                {item.category}
+                {item.href && <span aria-hidden="true"> &#8599;</span>}
+              </span>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <aside class="mag-gallery_vault">
+    <p class="mag-gallery_vault-support">15 years of experience doesn&rsquo;t fit on one page</p>
+    <p class="mag-gallery_vault-head">More soon</p>
+    <a class="mag-gallery_vault-cta" href={`${live}/work`} target="_blank" rel="noopener">
+      Watch this space &#8599;
+    </a>
+  </aside>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-gallery_wrap {
+      --_bg: var(--mag-paper);
+      --_fg: #151515;
+      display: grid;
+      gap: 10cqw;
+      padding: 14cqw 5cqw 20cqw;
+    }
+
+    .mag-gallery_kicker {
+      margin: 0 0 3cqw;
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .mag-gallery_title {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 30cqw;
+      line-height: 0.82;
+      text-transform: uppercase;
+      color: #262626;
+    }
+
+    .mag-gallery_scribble {
+      margin: -2cqw 0 0 18cqw;
+      font-family: var(--mag-script);
+      font-size: 6cqw;
+      color: var(--mag-accent);
+      rotate: -8deg;
+    }
+
+    .mag-gallery_dek {
+      margin: 4cqw 0 0;
+      max-width: 30ch;
+      font-family: var(--mag-serif);
+      font-size: 4.6cqw;
+      line-height: 1.25;
+    }
+
+    .mag-gallery_grid {
+      display: grid;
+      gap: 3cqw;
+    }
+
+    .mag-gallery_card {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 0.4rem;
+      background-color: #222;
+      color: #f4efe7;
+      isolation: isolate;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 55%, rgb(0 0 0 / 0.55));
+        z-index: 1;
+      }
+    }
+
+    .mag-gallery_bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(0.15rem) brightness(0.8);
+      scale: 1.05;
+    }
+
+    .mag-gallery_shot {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      translate: -50% -50%;
+      width: 78%;
+      height: 74%;
+      object-fit: contain;
+      transition: scale 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 0;
+    }
+
+    .mag-gallery_card.is-tall .mag-gallery_shot {
+      width: 56%;
+      height: 82%;
+    }
+
+    .mag-gallery_card.is-full .mag-gallery_shot {
+      width: 96%;
+      height: 90%;
+    }
+
+    a.mag-gallery_card:hover .mag-gallery_shot {
+      scale: 1.04;
+    }
+
+    .mag-gallery_meta {
+      position: absolute;
+      left: 4cqw;
+      bottom: 3.5cqw;
+      z-index: 2;
+      display: grid;
+    }
+
+    .mag-gallery_year {
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 3.6cqw;
+      color: var(--mag-accent);
+    }
+
+    .mag-gallery_name {
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 7cqw;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .mag-gallery_cat {
+      position: absolute;
+      right: 4cqw;
+      top: 4cqw;
+      z-index: 2;
+      font-family: var(--mag-compact);
+      font-weight: 500;
+      font-size: 2.6cqw;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .mag-gallery_vault {
+      display: grid;
+      justify-items: center;
+      gap: 2cqw;
+      padding-block: 10cqw;
+      text-align: center;
+    }
+
+    .mag-gallery_vault-support {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 4cqw;
+    }
+
+    .mag-gallery_vault-head {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 22cqw;
+      line-height: 0.85;
+      text-transform: uppercase;
+      color: #262626;
+    }
+
+    .mag-gallery_vault-cta {
+      font-family: var(--mag-script);
+      font-size: 4cqw;
+      color: var(--mag-accent);
+      rotate: -4deg;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .mag-gallery_wrap {
+        display: block;
+        padding: 0;
+      }
+
+      .mag-gallery_intro {
+        position: absolute;
+        left: 8cqh;
+        top: 10cqh;
+        bottom: 10cqh;
+        width: 40cqh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mag-gallery_kicker {
+        margin-bottom: 1.6cqh;
+        font-size: 1.1cqh;
+      }
+
+      .mag-gallery_title {
+        font-size: 24cqh;
+      }
+
+      .mag-gallery_scribble {
+        margin: -1.5cqh 0 0 12cqh;
+        font-size: 3.4cqh;
+      }
+
+      .mag-gallery_dek {
+        margin-top: auto;
+        font-size: 2.2cqh;
+      }
+
+      .mag-gallery_grid {
+        position: absolute;
+        left: 56cqh;
+        top: 8cqh;
+        bottom: 8cqh;
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: repeat(5, 38cqh);
+        gap: 2.4cqh;
+      }
+
+      .mag-gallery_item {
+        grid-row: var(--row);
+        grid-column: var(--col);
+        &.is-wide {
+          grid-column: var(--col) / span 2;
+        }
+      }
+
+      .mag-gallery_card {
+        aspect-ratio: auto;
+        height: 100%;
+      }
+
+      .mag-gallery_meta {
+        left: 2cqh;
+        bottom: 1.8cqh;
+      }
+
+      .mag-gallery_year {
+        font-size: 1.8cqh;
+      }
+
+      .mag-gallery_name {
+        font-size: 3.6cqh;
+      }
+
+      .mag-gallery_cat {
+        top: auto;
+        right: 2cqh;
+        bottom: 2cqh;
+        font-size: 1.1cqh;
+      }
+
+      .mag-gallery_vault {
+        position: absolute;
+        right: 4cqh;
+        top: 0;
+        bottom: 0;
+        width: 34cqh;
+        align-content: center;
+        gap: 1.6cqh;
+        padding: 0;
+      }
+
+      .mag-gallery_vault-support {
+        font-size: 1.8cqh;
+      }
+
+      .mag-gallery_vault-head {
+        font-size: 12cqh;
+      }
+
+      .mag-gallery_vault-cta {
+        font-size: 1.9cqh;
+      }
+    }
+  }
+</style>

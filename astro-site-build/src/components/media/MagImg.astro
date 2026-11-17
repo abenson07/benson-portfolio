@@ -1,7 +1,9 @@
 ---
 type Props = {
+  /** Image path. Falls back to a placeholder photo when empty. */
+  src?: string;
   /** Placeholder seed, so each slot keeps the same photo. */
-  seed: string;
+  seed?: string;
   /** Source width in pixels. */
   width?: number;
   /** Source height in pixels. */
@@ -12,26 +14,31 @@ type Props = {
   drift?: boolean;
   /** Add film grain over the photo. */
   grain?: boolean;
+  /** Keep the image in colour instead of black and white. */
+  color?: boolean;
   class?: string;
   [key: string]: unknown;
 };
 
 const {
-  seed,
+  src: source,
+  seed = "placeholder",
   width = 1200,
   height = 1500,
   alt = "",
   drift = false,
   grain = false,
+  color = false,
   class: className,
   ...rest
 } = Astro.props;
 
-const src = `https://picsum.photos/seed/${seed}/${width}/${height}?grayscale`;
+const src =
+  source ?? `https://picsum.photos/seed/${seed}/${width}/${height}?grayscale`;
 ---
 
 <figure
-  class:list={["mag-img_wrap", grain && "mag-grain", className]}
+  class:list={["mag-img_wrap", grain && "mag-grain", color && "is-color", className]}
   data-drift={drift ? "" : undefined}
   {...rest}
 >
@@ -53,6 +60,9 @@ const src = `https://picsum.photos/seed/${seed}/${width}/${height}?grayscale`;
       overflow: hidden;
       background-color: #c9c6c1;
       margin: 0;
+      &.is-color .mag-img_media {
+        filter: none;
+      }
       &[data-drift] .mag-img_media {
         width: 116%;
         max-width: none;

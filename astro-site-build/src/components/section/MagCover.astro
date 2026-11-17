@@ -1,158 +1,243 @@
 ---
-import MagImg from "@/components/media/MagImg.astro";
+const highlights = [
+  { label: "Design", hover: "Craft" },
+  { label: "Strategy", hover: "Product" },
+  { label: "Research", hover: "People" },
+  { label: "Code", hover: "AI" },
+];
 
 const promos = [
-  { page: "08", target: "work", kicker: "Case study", title: "Rebuilding a bank in twelve weeks" },
-  { page: "09", target: "work", kicker: "Case study", title: "An agent workbench, from napkin to launch" },
-  { page: "10", target: "work", kicker: "Side project", title: "What I built last weekend" },
+  { year: "'25", title: "Analyze", meta: "Strategy, design, research", img: "/live/home/analyze-background.png", target: "gallery" },
+  { year: "'24", title: "FlexCard", meta: "Design & strategy", img: "/live/home/spend-better-background.png", target: "gallery" },
+  { year: "'23", title: "Journey Map", meta: "Strategy & research", img: "/live/home/journey-background.png", target: "gallery" },
 ];
 ---
 
 <section
   id="spread-cover"
   class="spread mag-cover_wrap"
-  style="--spread-w: 172"
+  style="--spread-w: 178"
   data-fold
   aria-label="Cover"
 >
-  <h1 class="mag-cover_title">
-    <span class="mag-cover_head" data-reveal>
-      <span class="mag-line"><span>A jack of</span></span>
-      <span class="mag-line"><span>all trades,</span></span>
-      <span class="mag-line"><span>a master</span></span>
-      <span class="mag-line"><span>of none</span></span>
-    </span>
-    <span class="mag-cover_turn">&hellip;is often better than a master of one.</span>
-  </h1>
+  <img class="mag-cover_photo" src="/live/alex-bg.png" alt="Alex Benson mid-conversation" width="1320" height="1242" data-speed="0.06" />
 
-  <p class="mag-cover_text">
-    For years, &ldquo;generalist&rdquo; was the polite word for unfocused. Then
-    the tools changed. Now the designer who has done a bit of everything, and
-    builds on the weekend for fun, is the one who can keep up. This issue makes
-    the case. Loudly.
-  </p>
+  <img class="mag-cover_sign" src="/live/signature-logo.png" alt="" width="475" height="240" />
 
   <p class="mag-cover_credits">
-    Alex Benson<br />
-    Issue 01: The generalist issue
+    Issue 01<br />
+    The generalist issue
   </p>
 
-  <MagImg
-    seed="cover-run"
-    width={1600}
-    height={1000}
-    class="mag-cover_media"
-    drift
-    grain
-  />
+  <div class="mag-cover_story">
+    <p class="mag-cover_kicker">Cover story</p>
+    <h2 class="mag-cover_head" data-reveal>
+      <span class="mag-line"><span>A jack of all trades,</span></span>
+      <span class="mag-line"><span>a master of none</span></span>
+    </h2>
+    <p class="mag-cover_turn">&hellip;is often better than a master of one.</p>
+  </div>
 
   <ul class="mag-cover_promos">
     {
       promos.map((promo) => (
         <li>
           <a class="mag-cover_promo" href={`#spread-${promo.target}`}>
-            <span class="mag-cover_promo-meta">
-              {promo.kicker} / p.{promo.page}
-            </span>
-            <span class="mag-cover_promo-title">{promo.title} &rarr;</span>
+            <img src={promo.img} alt="" loading="eager" />
+            <span class="mag-cover_promo-year">{promo.year}</span>
+            <span class="mag-cover_promo-title">{promo.title}</span>
+            <span class="mag-cover_promo-meta">{promo.meta} &rarr;</span>
           </a>
         </li>
       ))
     }
   </ul>
+
+  <p class="mag-cover_highlights">
+    {
+      highlights.map((h, i) => (
+        <>
+          {i > 0 && <span class="mag-cover_dot" aria-hidden="true">&bull;</span>}
+          <span class="mag-cover_hl" tabindex="0">
+            <span class="mag-cover_hl-a">{h.label}</span>
+            <span class="mag-cover_hl-b" aria-hidden="true">{h.hover}</span>
+          </span>
+        </>
+      ))
+    }
+  </p>
+
+  <h1 class="mag-cover_name" data-reveal>
+    <span class="mag-line"><span>Benson</span></span>
+  </h1>
 </section>
 
 <style is:global>
   @layer components {
     .mag-cover_wrap {
-      --_bg: var(--mag-slate);
-      --_fg: #ecebe6;
+      --_bg: var(--mag-night);
+      --_fg: #f4efe7;
       display: grid;
-      padding: 16cqw 5cqw 18cqw;
       gap: 6cqw;
+      padding: 0 5cqw 10cqw;
     }
 
-    .mag-cover_title {
-      position: relative;
-      z-index: 4;
-      margin: 0;
+    .mag-cover_photo {
+      width: 120%;
+      max-width: none;
+      margin-left: -10%;
+      height: auto;
+      opacity: 0.9;
     }
 
-    .mag-cover_head {
-      display: block;
-      font-family: var(--mag-condensed);
-      font-weight: 700;
-      font-size: 19cqw;
-      line-height: 0.86;
-      text-transform: uppercase;
-      color: var(--mag-lime);
-    }
-
-    .mag-cover_turn {
-      display: block;
-      margin-top: 0.5em;
-      font-family: var(--mag-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 6.4cqw;
-      line-height: 1.1;
-      color: #fff;
-      animation: mag-cover-turn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
-    }
-
-    .mag-cover_media {
-      aspect-ratio: 4 / 3;
-      --_grain: 0.55;
-    }
-
-    .mag-cover_text {
-      font-family: var(--mag-mono);
-      font-size: 3.4cqw;
-      line-height: 1.3;
-      max-width: 42ch;
-      margin: 0;
+    .mag-cover_sign {
+      position: absolute;
+      top: 4cqw;
+      left: 5cqw;
+      width: 22cqw;
+      height: auto;
     }
 
     .mag-cover_credits {
-      order: -1;
+      position: absolute;
+      top: 6cqw;
+      right: 5cqw;
       margin: 0;
       font-family: var(--mag-mono);
-      font-size: 2.8cqw;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 2.6cqw;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       text-align: right;
     }
 
+    .mag-cover_kicker {
+      margin: 0 0 2cqw;
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .mag-cover_head {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 13cqw;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .mag-cover_turn {
+      margin: 2cqw 0 0;
+      font-family: var(--mag-serif);
+      font-size: 5.6cqw;
+      line-height: 1.1;
+      color: var(--mag-accent);
+      animation: mag-cover-turn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
+    }
+
     .mag-cover_promos {
       display: grid;
-      gap: 4cqw;
-      border-top: 0.0625rem solid rgb(236 235 230 / 0.3);
+      gap: 3cqw;
+      border-top: 0.0625rem solid rgb(244 239 231 / 0.25);
       padding-top: 4cqw;
     }
 
     .mag-cover_promo {
       display: grid;
-      gap: 1cqw;
-      &:hover .mag-cover_promo-title {
-        color: var(--mag-lime);
+      grid-template-columns: 22cqw 1fr;
+      grid-template-rows: auto auto 1fr;
+      column-gap: 3cqw;
+      & img {
+        grid-row: 1 / 4;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 0.25rem;
       }
+      &:hover .mag-cover_promo-title {
+        color: var(--mag-accent);
+      }
+    }
+
+    .mag-cover_promo-year {
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 3.6cqw;
+      color: var(--mag-accent);
+    }
+
+    .mag-cover_promo-title {
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 6cqw;
+      line-height: 0.95;
+      text-transform: uppercase;
+      transition: color var(--hover-duration) var(--hover-ease);
     }
 
     .mag-cover_promo-meta {
       font-family: var(--mag-mono);
-      font-size: 2.6cqw;
-      letter-spacing: 0.1em;
+      font-size: 2.4cqw;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--mag-lime);
+      opacity: 0.7;
     }
 
-    .mag-cover_promo-title {
-      font-weight: 600;
-      font-size: 4.6cqw;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      transition: color var(--hover-duration) var(--hover-ease);
+    .mag-cover_highlights {
+      order: -1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0 0.6em;
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 5cqw;
+    }
+
+    .mag-cover_dot {
+      color: var(--mag-accent);
+      font-size: 0.6em;
+    }
+
+    .mag-cover_hl {
+      position: relative;
+      display: inline-grid;
+      overflow: clip;
+      cursor: default;
+      & > span {
+        grid-area: 1 / 1;
+        transition: translate 450ms cubic-bezier(0.6, 0, 0.2, 1);
+      }
+      & .mag-cover_hl-b {
+        translate: 0 110%;
+        color: var(--mag-accent);
+      }
+      &:hover,
+      &:focus-visible {
+        & .mag-cover_hl-a {
+          translate: 0 -110%;
+        }
+        & .mag-cover_hl-b {
+          translate: 0 0;
+        }
+      }
+    }
+
+    .mag-cover_name {
+      order: -1;
+      margin: -14cqw 0 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 36cqw;
+      line-height: 0.8;
+      text-align: center;
+      text-transform: uppercase;
+      color: #f4efe7;
+      position: relative;
+      z-index: 2;
     }
 
     @keyframes mag-cover-turn {
@@ -163,73 +248,116 @@ const promos = [
       }
     }
 
+    @media (max-width: 47.99em) {
+      .mag-cover_photo {
+        order: -3;
+      }
+      .mag-cover_highlights {
+        order: -1;
+      }
+      .mag-cover_name {
+        order: -2;
+      }
+    }
+
     @media (min-width: 48em) {
       .mag-cover_wrap {
         display: block;
         padding: 0;
       }
 
-      .mag-cover_title {
+      .mag-cover_photo {
         position: absolute;
-        left: 7cqh;
-        top: 8cqh;
+        left: -4cqh;
+        top: 2cqh;
+        width: 104cqh;
+        margin: 0;
       }
 
-      .mag-cover_head {
-        font-size: 16cqh;
-      }
-
-      .mag-cover_turn {
-        margin-top: 2.6cqh;
-        font-size: 3.6cqh;
-      }
-
-      .mag-cover_media {
-        position: absolute;
-        left: 76cqh;
-        right: 10cqh;
-        top: 21cqh;
-        height: 54cqh;
-        aspect-ratio: auto;
-      }
-
-      .mag-cover_text {
-        position: absolute;
-        left: 7.5cqh;
-        top: 80cqh;
-        width: 46cqh;
-        font-size: 1.45cqh;
-        line-height: 1.3;
+      .mag-cover_sign {
+        top: 4cqh;
+        left: 50%;
+        translate: -50% 0;
+        width: 9cqh;
       }
 
       .mag-cover_credits {
-        position: absolute;
-        right: 10cqh;
-        top: 14cqh;
-        font-size: 1.3cqh;
+        top: 5cqh;
+        left: 6cqh;
+        right: auto;
+        font-size: 1.1cqh;
         line-height: 1.5;
+        text-align: left;
+      }
+
+      .mag-cover_story {
+        position: absolute;
+        right: 7cqh;
+        top: 12cqh;
+        width: 62cqh;
+      }
+
+      .mag-cover_kicker {
+        margin-bottom: 1.4cqh;
+        font-size: 1.1cqh;
+      }
+
+      .mag-cover_head {
+        font-size: 6.6cqh;
+      }
+
+      .mag-cover_turn {
+        margin-top: 1.4cqh;
+        font-size: 2.8cqh;
       }
 
       .mag-cover_promos {
         position: absolute;
-        left: 76cqh;
-        right: 10cqh;
-        top: 79cqh;
+        right: 7cqh;
+        top: 36cqh;
+        width: 62cqh;
         grid-template-columns: repeat(3, 1fr);
-        gap: 3cqh;
+        gap: 2cqh;
         padding-top: 1.6cqh;
       }
 
       .mag-cover_promo {
-        gap: 0.6cqh;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        row-gap: 0.5cqh;
+        & img {
+          grid-row: auto;
+          margin-bottom: 0.6cqh;
+        }
       }
 
-      .mag-cover_promo-meta {
-        font-size: 1.05cqh;
+      .mag-cover_promo-year {
+        font-size: 1.5cqh;
       }
 
       .mag-cover_promo-title {
-        font-size: 1.9cqh;
+        font-size: 2.4cqh;
+      }
+
+      .mag-cover_promo-meta {
+        font-size: 0.95cqh;
+      }
+
+      .mag-cover_highlights {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 54cqh;
+        font-size: 2.3cqh;
+      }
+
+      .mag-cover_name {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -7cqh;
+        margin: 0;
+        font-size: 50cqh;
       }
     }
   }

@@ -10,9 +10,10 @@ import MagImg from "@/components/media/MagImg.astro";
   aria-label="Why hire this guy?"
 >
   <MagImg
-    seed="portrait-feature"
-    width={1200}
-    height={1600}
+    src="/live/alex-bg.png"
+    alt="Alex Benson"
+    width={1320}
+    height={1242}
     class="mag-portrait_media"
     drift
   />
@@ -64,6 +65,7 @@ import MagImg from "@/components/media/MagImg.astro";
 
     .mag-portrait_media {
       aspect-ratio: 4 / 5;
+      background-color: #050505;
       & .mag-img_media {
         filter: grayscale(1) contrast(1.25) brightness(0.95);
       }

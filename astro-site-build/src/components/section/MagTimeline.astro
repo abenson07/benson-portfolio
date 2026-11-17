@@ -1,28 +1,28 @@
 ---
 const stops = [
-  { year: "2012", x: 6, side: "below", role: "Agency. Brand, web and whatever walked in the door. Learned to be useful on day one (placeholder)." },
-  { year: "2014", x: 23, side: "above", role: "Agency. A new industry every quarter: retail, energy, a very serious plumbing client (placeholder)." },
-  { year: "2016", x: 47, side: "below", role: "In-house. First time living with what I shipped, at real scale (placeholder)." },
-  { year: "2018", x: 69, side: "above", role: "In-house. Built the design system and learned how teams actually adopt things (placeholder)." },
-  { year: "2020", x: 90, side: "below", role: "Fintech. Regulated, high-stakes, and faster than anyone expected (placeholder)." },
-  { year: "2022", x: 113, side: "above", role: "Started building with AI at work and refused to stop on weekends (placeholder)." },
-  { year: "2024", x: 140, side: "below", role: "Clients and side projects: agents, tools and products shipped end to end (placeholder)." },
-  { year: "2026", x: 166, side: "above", role: "Now. Looking for the team that wants all of the above in one hire." },
+  { year: "2012", x: 6, side: "below", role: "Since 2012. The first design job, and the first of many reps (placeholder detail)." },
+  { year: "2017", x: 23, side: "above", role: "Eclipse RX. A wearable UV tracker that helps people understand safe sun exposure." },
+  { year: "2018", x: 47, side: "below", role: "Flight Pro and Nutrilyze. Cockpit-grade dashboards one year, macro logging the next." },
+  { year: "2019", x: 69, side: "above", role: "Meta. Spend Better, Conversions API and the Event Setup Tool for advertisers." },
+  { year: "2020", x: 90, side: "below", role: "Outcome Driven Signals Setup. Strategy and design for measurement at scale." },
+  { year: "2021", x: 113, side: "above", role: "Dave. Dave+ positioning, FlexCard and Setup Quality across fintech." },
+  { year: "2023", x: 140, side: "below", role: "Independent. Journey mapping that aligned product, engineering and leadership." },
+  { year: "2025", x: 166, side: "above", role: "Analyze. Strategy, design and research, and building with AI along the way." },
 ];
 
 // x, bottom offset and size in cqh; clip is a polygon in %
 const shapes = [
-  { seed: "tl-a", x: 0, b: 0, w: 22, h: 24, speed: 0.05, clip: "0 18%, 30% 0, 62% 12%, 100% 4%, 100% 100%, 0 100%" },
-  { seed: "tl-b", x: 17, b: 2, w: 24, h: 20, speed: -0.08, clip: "8% 30%, 72% 0, 100% 42%, 92% 100%, 0 96%", outline: true },
-  { seed: "tl-c", x: 38, b: 10, w: 17, h: 25, speed: 0.12, clip: "0 14%, 46% 0, 100% 18%, 100% 92%, 4% 100%", outline: true },
-  { seed: "tl-d", x: 53, b: 4, w: 25, h: 14, speed: -0.04, clip: "0 22%, 100% 0, 96% 100%, 2% 92%", outline: true, tint: true },
-  { seed: "tl-e", x: 77, b: 6, w: 10, h: 44, speed: 0.16, clip: "18% 6%, 60% 0, 100% 10%, 100% 100%, 0 100%, 0 14%" },
-  { seed: "tl-f", x: 85, b: 12, w: 20, h: 19, speed: -0.1, clip: "0 10%, 22% 0, 50% 14%, 80% 0, 100% 20%, 92% 100%, 6% 92%", outline: true },
-  { seed: "tl-g", x: 103, b: 7, w: 13, h: 31, speed: 0.06, clip: "0 4%, 100% 0, 100% 100%, 0 96%", tint: true },
-  { seed: "tl-h", x: 117, b: 3, w: 19, h: 23, speed: -0.14, clip: "6% 18%, 40% 0, 88% 10%, 100% 70%, 74% 100%, 0 90%", outline: true },
-  { seed: "tl-i", x: 135, b: 9, w: 15, h: 30, speed: 0.1, clip: "0 0, 100% 6%, 100% 100%, 0 94%" },
-  { seed: "tl-j", x: 151, b: 1, w: 21, h: 21, speed: -0.06, clip: "0 26%, 30% 0, 100% 10%, 92% 100%, 10% 96%", outline: true, tint: true },
-  { seed: "tl-k", x: 170, b: 4, w: 16, h: 36, speed: 0.08, clip: "0 8%, 100% 0, 100% 100%, 0 100%" },
+  { seed: "eclipse-background", x: 0, b: 0, w: 22, h: 24, speed: 0.05, clip: "0 18%, 30% 0, 62% 12%, 100% 4%, 100% 100%, 0 100%" },
+  { seed: "flight-pro-background", x: 17, b: 2, w: 24, h: 20, speed: -0.08, clip: "8% 30%, 72% 0, 100% 42%, 92% 100%, 0 96%", outline: true },
+  { seed: "nutrilyze-background", x: 38, b: 10, w: 17, h: 25, speed: 0.12, clip: "0 14%, 46% 0, 100% 18%, 100% 92%, 4% 100%", outline: true },
+  { seed: "spend-better-background", x: 53, b: 4, w: 25, h: 14, speed: -0.04, clip: "0 22%, 100% 0, 96% 100%, 2% 92%", outline: true, tint: true },
+  { seed: "odss-background", x: 77, b: 6, w: 10, h: 44, speed: 0.16, clip: "18% 6%, 60% 0, 100% 10%, 100% 100%, 0 100%, 0 14%" },
+  { seed: "analyze-image", x: 85, b: 12, w: 20, h: 19, speed: -0.1, clip: "0 10%, 22% 0, 50% 14%, 80% 0, 100% 20%, 92% 100%, 6% 92%", outline: true },
+  { seed: "journey-background", x: 103, b: 7, w: 13, h: 31, speed: 0.06, clip: "0 4%, 100% 0, 100% 100%, 0 96%", tint: true },
+  { seed: "spend-better-image", x: 117, b: 3, w: 19, h: 23, speed: -0.14, clip: "6% 18%, 40% 0, 88% 10%, 100% 70%, 74% 100%, 0 90%", outline: true },
+  { seed: "eclipse-image", x: 135, b: 9, w: 15, h: 30, speed: 0.1, clip: "0 0, 100% 6%, 100% 100%, 0 94%" },
+  { seed: "analyze-background", x: 151, b: 1, w: 21, h: 21, speed: -0.06, clip: "0 26%, 30% 0, 100% 10%, 92% 100%, 10% 96%", outline: true, tint: true },
+  { seed: "nutrilyze-image", x: 170, b: 4, w: 16, h: 36, speed: 0.08, clip: "0 8%, 100% 0, 100% 100%, 0 100%" },
 ];
 ---
 
@@ -34,7 +34,7 @@ const shapes = [
 >
   <h2 class="mag-timeline_title">
     <span>The reps</span>
-    <span>Agency, in-house, weekends</span>
+    <span>2012 &mdash; now</span>
   </h2>
 
   <div class="mag-timeline_collage" aria-hidden="true" data-mobile="hide">
@@ -47,7 +47,7 @@ const shapes = [
         >
           <div class="mag-timeline_clip">
             <img
-              src={`https://picsum.photos/seed/${s.seed}/700/800?grayscale`}
+              src={`/live/home/${s.seed}.png`}
               alt=""
               loading="eager"
               decoding="async"
