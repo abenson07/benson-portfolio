@@ -8,9 +8,10 @@ import MagImg from "@/components/media/MagImg.astro";
   style="--spread-w: 150"
   data-fold
   aria-label="The hiring dilemma"
+  data-tone="dark"
 >
   <div class="mag-interview_left">
-    <p class="mag-interview_section">The hiring dilemma</p>
+    <p class="mag-interview_section">Bonus interview: the hiring dilemma</p>
 
     <h2 class="mag-interview_title" data-reveal>
       <span class="mag-line"><span>Hire young,</span></span>
@@ -60,7 +61,7 @@ import MagImg from "@/components/media/MagImg.astro";
       </blockquote>
     </div>
 
-    <p class="mag-interview_folio" data-mobile="hide">4 &nbsp;The generalist issue</p>
+    <p class="mag-interview_folio" data-mobile="hide">22 &nbsp;Bonus interview</p>
   </div>
 
   <div class="mag-interview_right">
@@ -90,15 +91,16 @@ import MagImg from "@/components/media/MagImg.astro";
     </blockquote>
 
     <MagImg
-      src="/live/home/journey-background.png"
-      width={1000}
-      height={1300}
+      src="/live/alex-bg.png"
+      alt="Alex Benson"
+      width={1320}
+      height={1242}
       class="mag-interview_portrait"
       data-speed="-0.12"
     />
 
     <p class="mag-interview_folio mag-interview_folio--right" data-mobile="hide">
-      The generalist issue &nbsp;5
+      Bonus interview &nbsp;23
     </p>
   </div>
 </section>
@@ -106,8 +108,8 @@ import MagImg from "@/components/media/MagImg.astro";
 <style is:global>
   @layer components {
     .mag-interview_wrap {
-      --_bg: #f3f3f1;
-      --_fg: #1a1a1a;
+      --_bg: var(--mag-night);
+      --_fg: #f0ece4;
       padding: 12cqw 6cqw 16cqw;
       font-family: var(--mag-sans);
     }
@@ -115,7 +117,7 @@ import MagImg from "@/components/media/MagImg.astro";
     .mag-interview_section {
       margin: 0 0 6cqw;
       padding-bottom: 2cqw;
-      border-bottom: 0.0625rem solid #bdbdbd;
+      border-bottom: 0.0625rem solid rgb(240 236 228 / 0.3);
       font-size: 3cqw;
       font-weight: 600;
     }
@@ -201,7 +203,7 @@ import MagImg from "@/components/media/MagImg.astro";
       font-family: var(--mag-serif);
       font-style: italic;
       font-size: 1.9em;
-      color: #555;
+      color: #b9b2a6;
       margin-top: 1.2em !important;
     }
 
@@ -230,7 +232,7 @@ import MagImg from "@/components/media/MagImg.astro";
 
       .mag-interview_section {
         position: absolute;
-        left: 7cqh;
+        left: 17cqh;
         right: 4cqh;
         top: 6cqh;
         margin: 0;

@@ -6,14 +6,13 @@
   id="spread-note"
   class="spread mag-quote_wrap"
   style="--spread-w: 80"
-  aria-label="The age of the generalist"
+  aria-label="Uniquely suited"
+  data-tone="light"
 >
-  <p class="mag-quote_running"><span>03</span> the thesis</p>
+  <p class="mag-quote_running"><span>02</span> the thesis</p>
 
   <figure class="mag-quote_figure" data-reveal>
-    <blockquote class="mag-quote_text">
-      &ldquo;The age of the generalist has arrived.&rdquo;
-    </blockquote>
+    <blockquote class="mag-quote_text"> Uniquely suited for this age of product and design </blockquote>
     <figcaption class="mag-quote_cite">
       15 years working at the intersection of design, strategy, research and
       code. <span class="mag-quote_scribble">Since 2012</span>
@@ -21,6 +20,7 @@
   </figure>
 
   <div class="mag-quote_body">
+    <h3 class="mag-quote_headline">The age of the generalist has arrived.</h3>
     <p>
       AI collapsed the distance between an idea and a working thing. Research,
       prototype, build, ship: the lines between those jobs are blurring, fast.
@@ -39,7 +39,7 @@
 <style is:global>
   @layer components {
     .mag-quote_wrap {
-      --_bg: #efeeeb;
+      --_bg: var(--mag-paper);
       --_fg: #3b3b3b;
       display: grid;
       gap: 8cqw;
@@ -77,6 +77,16 @@
       font-size: 3.2cqw;
     }
 
+    .mag-quote_headline {
+      margin: 0 0 0.8em;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 1.9em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: #1c1a19;
+    }
+
     .mag-quote_scribble {
       display: inline-block;
       margin-left: 0.4em;
@@ -105,7 +115,7 @@
 
       .mag-quote_running {
         position: absolute;
-        left: 9cqh;
+        left: 17cqh;
         right: 6cqh;
         top: 4.5cqh;
         margin: 0;
@@ -134,7 +144,7 @@
       .mag-quote_body {
         position: absolute;
         left: 44cqh;
-        top: 58.5cqh;
+        top: 46.6cqh;
         width: 30cqh;
         font-size: 1.45cqh;
         line-height: 1.5;

@@ -20,6 +20,7 @@ const split = (quote: string, emphasis: string) => {
   style="--spread-w: 176"
   data-fold
   aria-label="What they say"
+  data-tone="dark"
 >
   <header class="mag-praise_head">
     <p class="mag-praise_kicker">Letters page</p>
@@ -68,8 +69,8 @@ const split = (quote: string, emphasis: string) => {
 <style is:global>
   @layer components {
     .mag-praise_wrap {
-      --_bg: var(--mag-paper);
-      --_fg: #1c1a19;
+      --_bg: var(--mag-night);
+      --_fg: #f4efe7;
       padding: 14cqw 6cqw 20cqw;
     }
 
@@ -117,7 +118,7 @@ const split = (quote: string, emphasis: string) => {
       font-size: 3.8cqw;
       & strong {
         font-weight: 400;
-        color: #1c1a19;
+        color: #f4efe7;
       }
       & span {
         font-size: 0.85em;
@@ -137,7 +138,7 @@ const split = (quote: string, emphasis: string) => {
       .mag-praise_head {
         position: absolute;
         left: 8cqh;
-        top: 8cqh;
+        top: 12cqh;
       }
 
       .mag-praise_kicker {

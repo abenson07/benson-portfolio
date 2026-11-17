@@ -4,26 +4,21 @@ const chapters = [
     title: "The thesis",
     items: [
       { label: "A jack of all trades", target: "cover", page: "01" },
-      { label: "The age of the generalist", target: "note", page: "03" },
+      { label: "Uniquely suited for this age", target: "note", page: "03" },
+      { label: "Curious, reps, opinions", target: "work", page: "04" },
+    ],
+  },
+  {
+    title: "The work",
+    items: [
+      { label: "Eclipse RX, Flight Pro, Journey Map", target: "projects", page: "06" },
+      { label: "Selected work, since 2012", target: "gallery", page: "08" },
     ],
   },
   {
     title: "The argument",
     items: [
-      { label: "Hire young, or hire seasoned?", target: "interview", page: "04" },
-      { label: "Why hire this guy?", target: "portrait", page: "06" },
-    ],
-  },
-  {
-    title: "The evidence",
-    items: [
-      { label: "Curious, reps, opinions", target: "work", page: "08" },
-      { label: "Selected work, since 2012", target: "gallery", page: "10" },
-    ],
-  },
-  {
-    title: "The record",
-    items: [
+      { label: "Why hire this guy?", target: "portrait", page: "12" },
       { label: "The reps", target: "timeline", page: "14" },
       { label: "Don't take my word for it", target: "praise", page: "16" },
       { label: "What you actually need", target: "process", page: "18" },
@@ -31,7 +26,10 @@ const chapters = [
   },
   {
     title: "Letters",
-    items: [{ label: "What can I help you build?", target: "closing", page: "20" }],
+    items: [
+      { label: "What can I help you build?", target: "closing", page: "20" },
+      { label: "Bonus: hire young, or hire seasoned?", target: "interview", page: "22" },
+    ],
   },
 ];
 ---
@@ -49,7 +47,7 @@ const chapters = [
     <span class="mag-menu_count" data-menu-current>01</span>
     <span class="mag-menu_bar" aria-hidden="true"><span data-menu-bar></span></span>
     <span class="mag-menu_sr">of</span>
-    <span class="mag-menu_count" data-menu-total>10</span>
+    <span class="mag-menu_count" data-menu-total>11</span>
   </button>
 
   <div
@@ -100,7 +98,7 @@ const chapters = [
       </ol>
 
       <p class="mag-menu_folio" data-menu-fade>
-        <span data-menu-current>01</span> / <span data-menu-total>10</span>
+        <span data-menu-current>01</span> / <span data-menu-total>11</span>
       </p>
     </div>
   </div>

@@ -1,9 +1,14 @@
 ---
+type Props = {
+  /** Draw the centre fold shadow on two-page spreads. */
+  folds?: boolean;
+};
 
+const { folds = false } = Astro.props;
 ---
 
 <div class="mag_wrap" data-mag>
-  <div class="mag_track" data-mag-track>
+  <div class="mag_track" data-mag-track data-folds={folds ? "" : undefined}>
     <slot />
   </div>
   <p class="mag_hint" data-mag-hint aria-hidden="true">
@@ -150,7 +155,7 @@
         height: 100vh;
       }
 
-      .spread[data-fold]::after {
+      .mag_track[data-folds] .spread[data-fold]::after {
         content: "";
         position: absolute;
         inset-block: 0;
@@ -227,6 +232,14 @@
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 
+    const setTone = (el: HTMLElement) => {
+      document.dispatchEvent(
+        new CustomEvent("mag:tone", {
+          detail: { tone: el.dataset.tone === "light" ? "light" : "dark" },
+        }),
+      );
+    };
+
     const setCurrent = (i: number) => {
       document.dispatchEvent(
         new CustomEvent("mag:spread", {
@@ -283,6 +296,33 @@
               onToggle: (self) => self.isActive && setCurrent(i),
             });
           });
+
+          gsap.utils.toArray<HTMLElement>("[data-tone]", track).forEach((el) => {
+            ScrollTrigger.create({
+              trigger: el,
+              containerAnimation: horizontal!,
+              start: "left 4%",
+              end: "right 4%",
+              onToggle: (self) => self.isActive && setTone(el),
+            });
+          });
+
+          // Elements that travel the width of their spread as it scrolls past
+          gsap.utils.toArray<HTMLElement>("[data-slide]", track).forEach((el) => {
+            const spread = el.closest<HTMLElement>(".spread")!;
+            gsap.to(el, {
+              x: () => spread.offsetWidth - el.offsetWidth - el.offsetLeft * 2,
+              ease: "none",
+              scrollTrigger: {
+                trigger: spread,
+                containerAnimation: horizontal!,
+                start: "left left",
+                end: "right right",
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            });
+          });
         } else {
           horizontal = null;
           spreads.forEach((spread, i) => {
@@ -291,6 +331,15 @@
               start: "top center",
               end: "bottom center",
               onToggle: (self) => self.isActive && setCurrent(i),
+            });
+          });
+
+          gsap.utils.toArray<HTMLElement>("[data-tone]", track).forEach((el) => {
+            ScrollTrigger.create({
+              trigger: el,
+              start: "top 4%",
+              end: "bottom 4%",
+              onToggle: (self) => self.isActive && setTone(el),
             });
           });
         }

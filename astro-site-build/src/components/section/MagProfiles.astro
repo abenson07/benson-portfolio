@@ -1,83 +1,73 @@
 ---
 import MagImg from "@/components/media/MagImg.astro";
+import type { Callout } from "@/data/callouts.ts";
+
+type Props = {
+  /** Spread ID, without `#`. */
+  id: string;
+  /** Accessible name for the spread. */
+  label: string;
+  /** Small running header on the right-hand page. */
+  running: string;
+  /** Three callouts, in layout order. */
+  items: [Callout, Callout, Callout];
+  /** Page colour. */
+  theme?: "paper" | "dark";
+  /** Spread width in viewport-height units. */
+  width?: number;
+};
+
+const { id, label, running, items, theme = "paper", width = 165 } = Astro.props;
+const [a, b, c] = items;
 ---
 
 <section
-  id="spread-work"
-  class="spread mag-profiles_wrap"
-  style="--spread-w: 165"
+  id={id}
+  class:list={["spread", "mag-profiles_wrap", theme === "dark" && "is-dark"]}
+  style={`--spread-w: ${width}`}
   data-fold
-  aria-label="The evidence"
+  data-tone={theme === "dark" ? "dark" : "light"}
+  aria-label={label}
 >
-<article class="mag-profiles_item mag-profiles_item--a">
-    <MagImg
-      src="/live/home/analyze-background.png"
-      color
-      width={1100}
-      height={1300}
-      class="mag-profiles_media"
-      drift
-    />
+  <article class="mag-profiles_item mag-profiles_item--a">
+    <MagImg src={a.image} color width={1100} height={1300} class="mag-profiles_media" drift />
     <h3 class="mag-profiles_name" data-reveal>
-      <span class="mag-line"><span>Curious</span></span>
-      <span class="mag-line"><span>by default</span></span>
+      <span class="mag-line"><span>{a.title[0]}</span></span>
+      <span class="mag-line"><span>{a.title[1]}</span></span>
     </h3>
     <div class="mag-profiles_text">
-      <p>
-        AI-native isn&rsquo;t an age, it&rsquo;s an appetite. I build at work,
-        I explore on the side, and I&rsquo;ve shipped it for clients. When a
-        new tool lands I&rsquo;ve usually broken it by Sunday night, which is
-        exactly why I can tell you what it&rsquo;s actually good for.
-      </p>
-      <p data-mobile="hide">
-        That curiosity is the young-hire half of the pitch: no attachment to
-        how things used to be done, and a habit of asking &ldquo;what
-        if&rdquo; out loud. The difference is that it&rsquo;s applied, not
-        theoretical.
-      </p>
-      <a class="mag-profiles_callout" href="https://www.alex-benson.com/work/analyze" target="_blank" rel="noopener">
-        <span>Case study &rsquo;25</span> Analyze: strategy, design, research &#8599;
-      </a>
+      {a.body.map((p, i) => <p data-mobile={i > 0 ? "hide" : undefined}>{p}</p>)}
+      {a.link && (
+        <a class="mag-profiles_callout" href={a.link.href} {...(a.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+          <span>{a.link.label}</span> {a.link.text}
+        </a>
+      )}
     </div>
-    <blockquote class="mag-profiles_quote" data-speed="0.18">
-      &ldquo;I don&rsquo;t design for AI from a distance. I build with it on
-      weekends.&rdquo;
-    </blockquote>
+    {a.quote && <blockquote class="mag-profiles_quote" data-speed="0.18">{a.quote}</blockquote>}
   </article>
 
   <article class="mag-profiles_item mag-profiles_item--b">
     <h3 class="mag-profiles_name" data-reveal>
-      <span class="mag-line"><span>Reps, not</span></span>
-      <span class="mag-line"><span>theory</span></span>
+      <span class="mag-line"><span>{b.title[0]}</span></span>
+      <span class="mag-line"><span>{b.title[1]}</span></span>
     </h3>
     <div class="mag-profiles_text">
-      <p>
-        You are never a good designer at the gate. You get there by trying,
-        failing and trying again, across enough products that the patterns
-        start to show. That&rsquo;s intuition, and intuition is what lets you
-        move fast without guessing. No amount of research, human or AI,
-        replaces it.
-      </p>
-      <a class="mag-profiles_callout" href="#spread-timeline">
-        <span>The reps</span> 15 years, since 2012 &rarr;
-      </a>
+      {b.body.map((p, i) => <p data-mobile={i > 0 ? "hide" : undefined}>{p}</p>)}
+      {b.link && (
+        <a class="mag-profiles_callout" href={b.link.href} {...(b.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+          <span>{b.link.label}</span> {b.link.text}
+        </a>
+      )}
     </div>
-    <MagImg
-      src="/live/home/nutrilyze-background.png"
-      color
-      width={900}
-      height={1100}
-      class="mag-profiles_media"
-      drift
-    />
+    <MagImg src={b.image} color width={900} height={1100} class="mag-profiles_media" drift />
   </article>
 
-  <p class="mag-profiles_running" data-mobile="hide">The evidence &mdash; issue 01</p>
+  <p class="mag-profiles_running" data-mobile="hide">{running}</p>
 
   <article class="mag-profiles_item mag-profiles_item--c">
     <h3 class="mag-profiles_name" data-reveal>
-      <span class="mag-line"><span>Opinions</span></span>
-      <span class="mag-line"><span>over options</span></span>
+      <span class="mag-line"><span>{c.title[0]}</span></span>
+      <span class="mag-line"><span>{c.title[1]}</span></span>
     </h3>
     <svg class="mag-profiles_squiggle" viewBox="0 0 60 14" aria-hidden="true">
       <path
@@ -88,36 +78,28 @@ import MagImg from "@/components/media/MagImg.astro";
         stroke-linecap="round"></path>
     </svg>
     <div class="mag-profiles_text">
-      <p>
-        I sit with a problem for a minute, come to some opinions, and build
-        around them. Then I learn. Because I&rsquo;ve seen what everyone else
-        is doing, I can see past it, and go after what&rsquo;s actually right
-        instead of what&rsquo;s already been copied twice.
-      </p>
-      <a class="mag-profiles_callout" href="#spread-gallery">
-        <span>Case study &rsquo;20</span> Outcome Driven Signals Setup &rarr;
-      </a>
+      {c.body.map((p, i) => <p data-mobile={i > 0 ? "hide" : undefined}>{p}</p>)}
+      {c.link && (
+        <a class="mag-profiles_callout" href={c.link.href} {...(c.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+          <span>{c.link.label}</span> {c.link.text}
+        </a>
+      )}
     </div>
-    <blockquote class="mag-profiles_quote mag-profiles_quote--dark" data-speed="-0.1">
-      &ldquo;Not nine options, test, iterate. The best bet, shipped, then
-      learned from.&rdquo;
-    </blockquote>
-    <MagImg
-      src="/live/home/odss-background.png"
-      color
-      width={1600}
-      height={1100}
-      class="mag-profiles_media"
-      drift
-    />
+    {c.quote && <blockquote class="mag-profiles_quote mag-profiles_quote--dark" data-speed="-0.1">{c.quote}</blockquote>}
+    <MagImg src={c.image} color width={1600} height={1100} class="mag-profiles_media" drift />
   </article>
 </section>
 
 <style is:global>
   @layer components {
     .mag-profiles_wrap {
-      --_bg: #f5f4f1;
+      --_bg: var(--mag-paper);
       --_fg: #151515;
+      --_hl: var(--mag-accent);
+      &.is-dark {
+        --_bg: #2a2624;
+        --_fg: #f0ece4;
+      }
       display: grid;
       gap: 16cqw;
       padding: 0 0 18cqw;
@@ -141,7 +123,7 @@ import MagImg from "@/components/media/MagImg.astro";
 
     .mag-profiles_name {
       margin: 0;
-      font-family: var(--mag-sans);
+      font-family: var(--mag-condensed);
       font-weight: 800;
       font-size: 9cqw;
       line-height: 1;
@@ -163,17 +145,16 @@ import MagImg from "@/components/media/MagImg.astro";
     .mag-profiles_quote {
       margin: 0;
       font-family: var(--mag-serif);
-      font-style: italic;
-      font-weight: 700;
+      font-weight: 400;
       font-size: 7cqw;
       line-height: 1.12;
       letter-spacing: 0.03em;
       text-align: center;
-      color: var(--mag-salmon);
+      color: var(--_hl);
     }
 
     .mag-profiles_quote--dark {
-      color: #222;
+      color: var(--_fg);
     }
 
     .mag-profiles_callout {
@@ -195,16 +176,16 @@ import MagImg from "@/components/media/MagImg.astro";
         font-size: 0.8em;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--mag-salmon);
+        color: var(--_hl);
       }
       &:hover {
-        color: var(--mag-salmon);
+        color: var(--_hl);
       }
     }
 
     .mag-profiles_squiggle {
       width: 14cqw;
-      color: var(--mag-salmon);
+      color: var(--_hl);
     }
 
     @media (min-width: 48em) {
@@ -225,8 +206,9 @@ import MagImg from "@/components/media/MagImg.astro";
       }
 
       .mag-profiles_name {
-        font-size: 3.3cqh;
-        letter-spacing: 0.03em;
+        font-size: 4.4cqh;
+        line-height: 0.92;
+        letter-spacing: 0.01em;
       }
 
       .mag-profiles_text {
@@ -269,7 +251,7 @@ import MagImg from "@/components/media/MagImg.astro";
           right: calc(100% - 22.5cqh);
           top: 73cqh;
           text-align: right;
-          font-size: 2.9cqh;
+          font-size: 3.8cqh;
         }
         & .mag-profiles_text {
           left: 24.5cqh;

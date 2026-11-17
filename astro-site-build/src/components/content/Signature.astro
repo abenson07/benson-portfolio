@@ -1,0 +1,57 @@
+---
+
+---
+
+<a class="mag-sign_wrap" href="#spread-cover" aria-label="Alex Benson, back to the cover" data-sign>
+  <img class="mag-sign_mark is-light" src="/live/signature-logo.png" alt="" width="475" height="240" />
+  <img class="mag-sign_mark is-dark" src="/live/signature-logo.png" alt="" width="475" height="240" />
+</a>
+
+<style is:global>
+  @layer components {
+    .mag-sign_wrap {
+      position: fixed;
+      top: 0.9rem;
+      left: 1rem;
+      z-index: 58;
+      display: grid;
+      width: 4.5rem;
+    }
+
+    .mag-sign_mark {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: auto;
+      transition: opacity 450ms ease;
+      &.is-dark {
+        filter: invert(1);
+        opacity: 0;
+      }
+    }
+
+    .mag-sign_wrap.on-light {
+      & .is-light {
+        opacity: 0;
+      }
+      & .is-dark {
+        opacity: 1;
+      }
+    }
+
+    @media (min-width: 48em) {
+      .mag-sign_wrap {
+        top: 1.25rem;
+        left: 1.5rem;
+        width: 6rem;
+      }
+    }
+  }
+</style>
+
+<script>
+  const sign = document.querySelector<HTMLElement>("[data-sign]");
+  document.addEventListener("mag:tone", (event) => {
+    const { tone } = (event as CustomEvent<{ tone: "light" | "dark" }>).detail;
+    sign?.classList.toggle("on-light", tone === "light");
+  });
+</script>
