@@ -1,121 +1,21 @@
 ---
 import Layout from "@/layouts/MagazineLayout.astro";
-import MagazineTrack from "@/components/section/MagazineTrack.astro";
-import MagCover from "@/components/section/MagCover.astro";
-import MagFlash from "@/components/section/MagFlash.astro";
-import MagQuote from "@/components/section/MagQuote.astro";
-import MagProfiles from "@/components/section/MagProfiles.astro";
-import MagCurious from "@/components/section/MagCurious.astro";
-import MagGallery from "@/components/section/MagGallery.astro";
-import MagPortrait from "@/components/section/MagPortrait.astro";
-import MagPraise from "@/components/section/MagPraise.astro";
-import MagProcess from "@/components/section/MagProcess.astro";
-import MagClosing from "@/components/section/MagClosing.astro";
-import MagInterview from "@/components/section/MagInterview.astro";
-import ContentsMenu from "@/components/content/ContentsMenu.astro";
-import WhyHire from "@/components/content/WhyHire.astro";
-import Signature from "@/components/content/Signature.astro";
-import { coin, projects } from "@/data/callouts.ts";
-import { work } from "@/data/work.ts";
-
-const chapters = [
-  {
-    title: "The pitch",
-    items: [
-      { label: "A jack of all trades", target: "cover", page: "01" },
-      { label: "The right person for the job", target: "flash", page: "02" },
-      { label: "Uniquely suited", target: "note", page: "03" },
-      { label: "Two sides of the same coin", target: "coin", page: "04" },
-    ],
-  },
-  {
-    title: "The proof",
-    items: [
-      { label: "Eclipse RX, Flight Pro, Journey Map", target: "projects", page: "05" },
-      { label: "AI native? Curious.", target: "native", page: "06" },
-      { label: "Curious on purpose", target: "curious", page: "07" },
-      { label: "Selected work", target: "gallery", page: "08" },
-    ],
-  },
-  {
-    title: "The argument",
-    items: [
-      { label: "Don't take my word for it", target: "praise", page: "09" },
-      { label: "What you actually need", target: "process", page: "10" },
-      { label: "Why hire this guy?", target: "portrait", page: "11" },
-    ],
-  },
-  {
-    title: "Letters",
-    items: [
-      { label: "What can I help you build?", target: "closing", page: "12" },
-      { label: "Bonus: hire young, or hire seasoned?", target: "interview", page: "13" },
-    ],
-  },
-];
+import HomeStage from "@/components/home-v2/HomeStage.astro";
+import HomeExperience from "@/components/home-v2/HomeExperience.astro";
+import { nav } from "@/data/home-v2.ts";
+import "@/components/home-v2/home-v2.css";
 ---
 
-<Layout title="The generalist issue">
-  <MagazineTrack hold={45}>
-    <!-- Cover -->
-    <MagCover />
-    <!-- Flash: every project, under one bold line -->
-    <MagFlash
-      id="spread-flash"
-      label="The right person for the job"
-      kicker="Thirteen projects, one designer"
-      lines={["The right", "person for", "the job."]}
-      note="Keep scrolling. The work is the argument."
-      items={work}
-      outro={90}
-    />
-    <!-- Thesis -->
-    <MagQuote />
-    <!-- Two sides of the same coin -->
-    <MagProfiles
-      id="spread-coin"
-      label="Two sides of the same coin"
-      running="Two sides of the same coin"
-      items={coin}
-    />
-    <!-- Three products -->
-    <MagProfiles
-      id="spread-projects"
-      label="Projects"
-      running="Selected projects"
-      theme="dark"
-      items={projects}
-    />
-    <!-- Flash: AI native, crossed out -->
-    <MagFlash
-      id="spread-native"
-      label="Not AI native. Curious."
-      kicker="Same work, different lens"
-      struck="AI native"
-      script="curious"
-      note="Not an age. An appetite."
-      items={[...work].reverse()}
-      step={20}
-    />
-    <!-- Curious on purpose -->
-    <MagCurious />
-    <!-- Work gallery -->
-    <MagGallery />
-    <!-- Testimonials -->
-    <MagPraise />
-    <!-- Process -->
-    <MagProcess />
-    <!-- Why hire this guy -->
-    <MagPortrait theme="accent" />
-    <!-- Closing -->
-    <MagClosing />
-    <!-- Bonus Q&A -->
-    <MagInterview />
-  </MagazineTrack>
-  <!-- Signature -->
-  <Signature />
-  <!-- Contents menu -->
-  <ContentsMenu chapters={chapters} />
-  <!-- Why hire this guy -->
-  <WhyHire />
+<Layout title="Full stack designer">
+  <div class="hv2">
+    <nav class="hv2-nav" aria-label="Primary">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <HomeStage />
+    <HomeExperience />
+  </div>
 </Layout>
+
+<script>
+  import "@/components/home-v2/motion.ts";
+</script>
