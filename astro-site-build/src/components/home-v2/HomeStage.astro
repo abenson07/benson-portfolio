@@ -1,0 +1,170 @@
+---
+/**
+ * The pinned opening of the homepage: hero, torn-page reveal, the sideways
+ * magazine spreads, then the testimonials. On phones it unpins and stacks.
+ */
+import { at, columns } from "./grid.ts";
+import { heroPhrases, copy, img, testimonials } from "@/data/home-v2.ts";
+
+/** Spreads canvas width, in Figma units. */
+const CANVAS = 5326;
+
+const card = (image: string, size: "lg" | "sm") => ({ image, size });
+const smallCards = [card(img.e, "sm"), card(img.f, "sm"), card(img.g, "sm")];
+---
+
+<section class="hv2-stage" data-stage aria-label="Introduction">
+  <div class="hv2-track" data-track>
+    <!-- Hero -->
+    <div class="hv2-hero" data-hero>
+      <div class="hv2-hero_inner" data-hero-inner>
+        <div class="hv2-frame">
+          <img
+            class="hv2-hero_ghost"
+            src="/live/alex-bg.png"
+            alt=""
+            width="1320"
+            height="1242"
+            style={at(738, -1, 1147)}
+            data-intro
+          />
+          <img
+            class="hv2-hero_sign"
+            src="/live/signature-logo.png"
+            alt="Alex Benson"
+            width="475"
+            height="240"
+            style={at(60, 24, 96)}
+            data-intro
+          />
+          <h1 class="hv2-hero_phrase" style={at(60, 322, 432)} data-phrase tabindex="0">
+            <span class="hv2-hero_set" data-phrase-set="default" data-intro>
+              {heroPhrases.default.map((word) => <span>{word}</span>)}
+            </span>
+            <span class="hv2-hero_set" data-phrase-set="alternate" aria-hidden="true">
+              {heroPhrases.alternate.map((word) => <span>{word}</span>)}
+            </span>
+          </h1>
+          <p class="hv2-hero_word" style={at(59, 749, 1680)} aria-hidden="true" data-intro>Benson</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spreads -->
+    <div class="hv2-canvas" data-canvas style={`--cols:${columns(CANVAS)}`}>
+      <img class="hv2-tear" src="/live/v2/torn-edge.webp" alt="" aria-hidden="true" data-tear />
+      <div class="hv2-grid">
+        <img class="hv2-photo" src="/live/v2/alex-color.webp" alt="Alex Benson mid-conversation" width="1728" height="1117" style={at(0, 0, 1728)} />
+        <img class="hv2-press" src="/live/v2/press-strip.webp" alt="" width="839" height="184" style={at(733, -10, 839)} data-reveal />
+        <h2 class="hv2-display" style={at(653, 212, 1075)} data-reveal data-fit="first"><span>A designer built</span><span>for what’s next</span></h2>
+        <p class="hv2-lede" style={at(1041, 678, 591)} data-reveal>{copy.intro}</p>
+
+        <figure class="hv2-card is-lg" style={at(1821, 108, 405)} data-reveal>
+          <img src={img.b} alt="" loading="lazy" />
+          <figcaption>
+            <span class="hv2-mono">Project from 2026</span>
+            <span class="hv2-blurb" set:html={copy.projectBlurb} />
+          </figcaption>
+        </figure>
+
+        <img class="hv2-sign-wash" src="/live/signature-logo.png" alt="" aria-hidden="true" style={at(2476, -115, 919)} />
+
+        <div class="hv2-kicker" style={at(2304, 468, 341)} data-reveal>
+          <span class="hv2-mono">Building strategy since 2012</span>
+          <h3 class="hv2-wide" data-fit><span>Native</span><span>Strategist</span></h3>
+        </div>
+        <p class="hv2-body" style={at(2684, 468, 400)} data-reveal>{copy.lorem} {copy.lorem} {copy.lorem}</p>
+
+        <figure class="hv2-card is-sm" style={at(2684, 834, 405)} data-reveal>
+          <img src={img.c} alt="" loading="lazy" />
+          <figcaption>
+            <span class="hv2-mono">Project from 2026</span>
+            <span class="hv2-blurb" set:html={copy.projectBlurb} />
+          </figcaption>
+        </figure>
+
+        <img class="hv2-wide-img" src={img.d} alt="" loading="lazy" style={at(3331, 154, 918)} data-reveal />
+        <div class="hv2-kicker" style={at(3331, 752, 341)} data-reveal>
+          <span class="hv2-mono">Developer since 2013</span>
+          <h3 class="hv2-wide" data-fit><span>Shipping</span><span>What’s next</span></h3>
+          <p class="hv2-blurb"><b>Above:</b> <span set:html={copy.projectBlurb} /></p>
+        </div>
+        <p class="hv2-body" style={at(3728, 752, 378)} data-reveal>{copy.lorem} {copy.lorem}</p>
+
+        <div class="hv2-pull" style={at(4340, 387, 400)} data-reveal>
+          <p class="hv2-pull_quote">“Take care of people and the business will take care of itself”</p>
+          <p class="hv2-mono">– Sergey Brin, Google*</p>
+          <p class="hv2-body">{copy.lorem} {copy.lorem} {copy.lorem}</p>
+        </div>
+
+        <div class="hv2-stack" style={at(4815, 178, 405)}>
+          {
+            smallCards.map((c) => (
+              <figure class="hv2-card is-sm" data-reveal>
+                <img src={c.image} alt="" loading="lazy" />
+                <figcaption>
+                  <span class="hv2-mono">Project from 2026</span>
+                  <span class="hv2-blurb" set:html={copy.projectBlurb} />
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials, layered over the spreads -->
+  <div class="hv2-praise" data-praise>
+    <div class="hv2-praise_paper" aria-hidden="true" data-praise-paper>
+      <div class="hv2-frame">
+      {
+        [0, 1].map((n) => (
+          <div class={`hv2-article is-${n}`}>
+            <p class="hv2-article_title">Praise from the critics</p>
+            <div class="hv2-article_cols">
+              {[0, 1].map(() => (
+                <div>
+                  {[0, 1, 2, 3].map(() => (
+                    <p>{copy.lorem}</p>
+                  ))}
+                </div>
+              ))}
+              <p class="hv2-article_pull">true product mindset, unmatchable design skills... one of the most talented designers I have worked with</p>
+            </div>
+          </div>
+        ))
+      }
+      </div>
+    </div>
+    {
+      testimonials.map((t, i) => (
+        <article class="hv2-quote" data-quote aria-label={`Testimonial ${i + 1}`}>
+          <div class="hv2-frame">
+            <blockquote class="hv2-quote_text" style={at(331, 418, 492)} data-quote-part>
+              <p>
+                {t.quote[0]}
+                <em>{t.quote[1]}</em>
+                {t.quote[2]}
+              </p>
+            </blockquote>
+            <p class="hv2-quote_name" style={at(260, 644, 640)} data-quote-part>
+              {t.name}
+            </p>
+            <ul class="hv2-quote_work" style={at(64, 900, 678)} role="list">
+              {t.projects.map((p) => (
+                <li data-quote-part>
+                  <a href={p.href}>
+                    <img src={p.image} alt="" />
+                    <span>{p.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <img class="hv2-quote_photo" src={t.photo} alt="" data-quote-part />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+/**
+ * Vertical close: the experience marquees, the header swap, "Endlessly
+ * curious", then the torn edge that lifts away to the footer.
+ */
+import { marqueeRows, marqueeImages, copy, footerLinks } from "@/data/home-v2.ts";
+
+// Each row repeats its words twice so the loop never shows a gap.
+const rows = marqueeRows.map((words, r) =>
+  words.map((w, i) => ({ ...w, image: marqueeImages[(r * 2 + i) % marqueeImages.length] })),
+);
+---
+
+<section class="hv2-xp" data-xp aria-label="Experience">
+  <div class="hv2-xp_head" data-xp-head>
+    <span class="hv2-mono">Experience that matters</span>
+    <div class="hv2-xp_swap">
+      <div class="hv2-xp_title is-a" data-xp-title="a">
+        <h2 class="hv2-wide">A jack of all trades.</h2>
+        <p class="hv2-serif">A master of none.</p>
+      </div>
+      <p class="hv2-xp_title is-b hv2-wide" data-xp-title="b" aria-hidden="true" data-fit>
+        <span style="--s:108">is often</span>
+        <span style="--s:70.5">better than</span>
+        <span style="--s:66">a master one</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="hv2-xp_rows">
+    {
+      rows.map((words, r) => (
+        <div class="hv2-row" data-row data-dir={r % 2 === 0 ? 1 : -1}>
+          <div class="hv2-row_track" data-row-track>
+            {[0, 1].map((copyIndex) => (
+              <div class="hv2-row_set" aria-hidden={copyIndex === 1 ? "true" : undefined}>
+                {words.map((w) => (
+                  <>
+                    <span class={`hv2-row_word is-${w.style} tone-${w.tone}`}>{w.text}</span>
+                    <img class="hv2-row_img" src={w.image} alt="" loading="lazy" />
+                  </>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hv2-curious" data-curious>
+    <div class="hv2-kicker">
+      <span class="hv2-mono">Expanding since 1989</span>
+      <h2 class="hv2-wide" data-fit><span>Endlessly</span><span>Curious</span></h2>
+    </div>
+    <div class="hv2-curious_cols">
+      <p>{copy.lorem} {copy.lorem}</p>
+      <p>{copy.lorem} {copy.lorem}</p>
+    </div>
+  </div>
+
+  <img class="hv2-xp_tear" src="/live/v2/torn-edge-h.webp" alt="" aria-hidden="true" />
+</section>
+
+<footer class="hv2-foot" data-foot>
+  <div class="hv2-foot_inner">
+    <div class="hv2-foot_build">
+      <p class="hv2-serif">What can I help you</p>
+      <p class="hv2-foot_word">Build</p>
+      <p class="hv2-script hv2-foot_surprise">Surprise....</p>
+    </div>
+    <nav class="hv2-foot_nav" aria-label="Footer">
+      {
+        footerLinks.map((l) => (
+          <a href={l.href}>
+            <span class="hv2-script">{l.script}</span>
+            <span>{l.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <p class="hv2-foot_fine">Designed and built by me, Alex Benson</p>
+    <p class="hv2-foot_fine">All content is (mostly) mine, others graciously shared with me to promote myself. All rights reserved ©2026</p>
+  </div>
+</footer>
