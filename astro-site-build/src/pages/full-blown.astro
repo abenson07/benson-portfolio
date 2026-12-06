@@ -1,0 +1,72 @@
+---
+import Layout from "@/layouts/MagazineLayout.astro";
+import MagazineTrack from "@/components/section/MagazineTrack.astro";
+import ContentsMenu from "@/components/content/ContentsMenu.astro";
+import Signature from "@/components/content/Signature.astro";
+import FbLayer from "@/components/fullblown/FbLayer.astro";
+import FbCover from "@/components/fullblown/FbCover.astro";
+import FbJuxtapose from "@/components/fullblown/FbJuxtapose.astro";
+import FbNative from "@/components/fullblown/FbNative.astro";
+import FbSpectrum from "@/components/fullblown/FbSpectrum.astro";
+import FbAd from "@/components/fullblown/FbAd.astro";
+import FbCurious from "@/components/fullblown/FbCurious.astro";
+import FbExperience from "@/components/fullblown/FbExperience.astro";
+import FbFaq from "@/components/fullblown/FbFaq.astro";
+import FbContact from "@/components/fullblown/FbContact.astro";
+
+const chapters = [
+  {
+    title: "The candidate",
+    items: [
+      { label: "The best candidate for the AI age?", target: "fb-cover", page: "01" },
+      { label: "Been doing this forever, but", target: "fb-juxtapose", page: "02" },
+      { label: "How AI native is the candidate?", target: "fb-native", page: "03" },
+    ],
+  },
+  {
+    title: "The builder",
+    items: [
+      { label: "The full-stack builder", target: "fb-spectrum", page: "05" },
+      { label: "Advertisement: try it at home", target: "fb-ad", page: "08" },
+      { label: "Curiosity is the best skill set", target: "fb-curious", page: "09" },
+    ],
+  },
+  {
+    title: "The argument",
+    items: [
+      { label: "What does experience buy you?", target: "fb-experience", page: "10" },
+      { label: "The personals", target: "fb-faq", page: "11" },
+      { label: "Reply card", target: "fb-contact", page: "13" },
+    ],
+  },
+];
+---
+
+<Layout title="The candidate issue">
+  <MagazineTrack snapShort>
+    <!-- Cover -->
+    <FbCover />
+    <!-- Been doing this forever, but not stuck -->
+    <FbJuxtapose />
+    <!-- How AI native? -->
+    <FbNative />
+    <!-- The full-stack builder -->
+    <FbSpectrum />
+    <!-- Advertisement -->
+    <FbAd />
+    <!-- Curiosity -->
+    <FbCurious />
+    <!-- Experience -->
+    <FbExperience />
+    <!-- The personals -->
+    <FbFaq />
+    <!-- Mail-in reply card -->
+    <FbContact />
+  </MagazineTrack>
+  <!-- Did you know? card and torn sheet -->
+  <FbLayer />
+  <!-- Signature -->
+  <Signature />
+  <!-- Contents menu -->
+  <ContentsMenu chapters={chapters} />
+</Layout>

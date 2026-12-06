@@ -1,0 +1,458 @@
+---
+type Props = {
+  /**
+   * Scroll spent on each bench item while the spread holds still, in
+   * viewport-height units. The spread grows by this much per item.
+   */
+  step?: number;
+};
+
+const { step = 45 } = Astro.props;
+
+type Item = {
+  title: string;
+  text: string;
+  /** Photo under `public/`. Without one the item gets a type plate. */
+  image?: string;
+  /** Plate colours when there's no photo. */
+  plate?: { bg: string; fg: string };
+};
+
+const bench: Item[] = [
+  {
+    title: "This magazine",
+    text: "Astro, GSAP and an AI pair-programmer, built in the evenings to see how far a portfolio can go.",
+    plate: { bg: "var(--mag-accent)", fg: "var(--mag-ink)" },
+  },
+  {
+    title: "Nutrilyze",
+    text: "A macro-logging app, designed and prototyped on my own time, photo recognition and all.",
+    image: "/live/work/nutrilyze-cover.jpg",
+  },
+  {
+    title: "Agents on weekends",
+    text: "Small agents that sort notes, draft, plan and file things for me (placeholder detail).",
+    plate: { bg: "var(--mag-paper)", fg: "var(--mag-ink)" },
+  },
+  {
+    title: "New tools by Sunday",
+    text: "Every model release gets pointed at a real problem before I form an opinion on it (placeholder detail).",
+    plate: { bg: "var(--mag-salmon)", fg: "var(--mag-night)" },
+  },
+];
+
+const hold = bench.length * step;
+const count = String(bench.length).padStart(2, "0");
+---
+
+<section
+  id="spread-curious"
+  class="spread mag-curious_wrap"
+  style={`--spread-w: 172; --_hold: ${hold}`}
+  data-tone="dark"
+  aria-label="Curious on purpose"
+>
+  <!-- Held on screen while the bench items come up on the right -->
+  <div class="mag-curious_stage" data-stage={hold} data-curious-stage>
+    <p class="mag-curious_kicker">Off the clock</p>
+
+    <h2 class="mag-curious_title" data-reveal>
+      <span class="mag-line"><span>Curious</span></span>
+      <span class="mag-line"><span>on purpose</span></span>
+    </h2>
+
+    <p class="mag-curious_dek">
+      &ldquo;AI native&rdquo; makes it sound like an accident of birth. It
+      isn&rsquo;t. It&rsquo;s a habit, and I practise it on purpose.
+    </p>
+
+    <div class="mag-curious_cols">
+      <div>
+        <h3 class="mag-curious_sub">A better designer</h3>
+        <p>
+          Side projects are where I get to be wrong cheaply. Every one of them is
+          a full loop (an idea, a design, a build, real users or at least real
+          friction) and every loop makes the next judgment call at work faster
+          and better informed.
+        </p>
+      </div>
+      <div data-mobile="hide">
+        <h3 class="mag-curious_sub">A better AI thinker</h3>
+        <p>
+          You can&rsquo;t design for AI from a slide deck. Building with these
+          tools every week is how I know where they&rsquo;re brilliant, where
+          they fall over, and what a person actually needs from them. That&rsquo;s
+          the difference between an AI feature and an AI product.
+        </p>
+      </div>
+    </div>
+
+    <div class="mag-curious_bench">
+      <ol class="mag-curious_list" aria-label="On the bench right now">
+        {
+          bench.map((item, i) => {
+            const n = String(i + 1).padStart(2, "0");
+            return (
+              <li class:list={["mag-curious_item", { "is-in is-current": i === 0 }]} data-curious-item>
+                {item.image ? (
+                  <img class="mag-curious_photo" src={item.image} alt="" width="1200" height="1500" loading="eager" decoding="async" />
+                ) : (
+                  <div
+                    class="mag-curious_plate mag-grain"
+                    style={`--_plate-bg: ${item.plate?.bg}; --_plate-fg: ${item.plate?.fg}`}
+                    aria-hidden="true"
+                  >
+                    <span class="mag-curious_plate-n">No.</span>
+                    <span class="mag-curious_plate-t">{n}</span>
+                  </div>
+                )}
+                <div class="mag-curious_cap">
+                  <p class="mag-curious_sub">
+                    On the bench right now <span class="mag-curious_count">{n} / {count}</span>
+                  </p>
+                  <h3 class="mag-curious_name">{item.title}</h3>
+                  <p class="mag-curious_text">{item.text}</p>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </div>
+
+  <blockquote class="mag-curious_quote" data-speed="0.14">
+    &ldquo;It&rsquo;s not just my day job. It&rsquo;s what I do with my Sundays.&rdquo;
+  </blockquote>
+</section>
+
+<style is:global>
+  @layer components {
+    .mag-curious_wrap {
+      --_bg: var(--mag-slate);
+      --_fg: #f0ece4;
+      display: grid;
+      gap: 7cqw;
+      padding: 18cqw 6cqw;
+    }
+
+    /* On phones the stage is just part of the column */
+    .mag-curious_stage {
+      display: contents;
+    }
+
+    .mag-curious_kicker {
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .mag-curious_title {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 19cqw;
+      line-height: 0.86;
+      text-transform: uppercase;
+      & .mag-line:last-child {
+        color: var(--mag-accent);
+      }
+    }
+
+    .mag-curious_dek {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 5.2cqw;
+      line-height: 1.2;
+    }
+
+    .mag-curious_cols {
+      display: grid;
+      gap: 5cqw;
+      font-family: var(--mag-serif);
+      font-size: 3.6cqw;
+      line-height: 1.5;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .mag-curious_sub {
+      margin: 0 0 0.7em;
+      font-family: var(--mag-sans);
+      font-weight: 700;
+      font-size: 0.8em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    /* Bench items: a stack of cards on phones, one at a time on desktop */
+    .mag-curious_list {
+      display: grid;
+      gap: 8cqw;
+      margin: 0 -6cqw;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mag-curious_item {
+      display: grid;
+    }
+
+    .mag-curious_photo,
+    .mag-curious_plate {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .mag-curious_photo {
+      display: block;
+      object-fit: cover;
+    }
+
+    .mag-curious_plate {
+      --_grain: 0.18;
+      display: grid;
+      align-content: space-between;
+      padding: 6cqw;
+      background-color: var(--_plate-bg);
+      color: var(--_plate-fg);
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      line-height: 0.86;
+      text-transform: uppercase;
+    }
+
+    .mag-curious_plate-n {
+      font-family: var(--mag-mono);
+      font-weight: 400;
+      font-size: 3cqw;
+      letter-spacing: 0.14em;
+    }
+
+    .mag-curious_plate-t {
+      font-size: 44cqw;
+      line-height: 0.8;
+    }
+
+    .mag-curious_cap {
+      padding: 5cqw 6cqw 0;
+      & .mag-curious_sub {
+        font-size: 2.8cqw;
+      }
+    }
+
+    .mag-curious_count {
+      margin-left: 0.6em;
+      font-family: var(--mag-mono);
+      font-weight: 400;
+      color: var(--_fg);
+      opacity: 0.6;
+    }
+
+    .mag-curious_name {
+      margin: 0 0 0.3em;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 7cqw;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .mag-curious_text {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 3.6cqw;
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+
+    .mag-curious_quote {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 7cqw;
+      line-height: 1.12;
+      text-align: center;
+      color: var(--mag-accent);
+    }
+
+    @media (min-width: 48em) {
+      /* One screen held for the bench, then a short tail with the quote */
+      .mag-curious_wrap {
+        --_frame: max(100vw, 122vh);
+        display: block;
+        width: calc(var(--_frame) + var(--_hold) * 1vh + 58vh);
+        padding: 0;
+      }
+
+      .mag-curious_stage {
+        position: absolute;
+        inset: 0 auto 0 0;
+        display: block;
+        width: var(--_frame);
+        will-change: transform;
+      }
+
+      .mag-curious_stage > *,
+      .mag-curious_quote {
+        position: absolute;
+        margin: 0;
+      }
+
+      .mag-curious_kicker {
+        left: 10cqh;
+        top: 14cqh;
+        font-size: 1.05cqh;
+      }
+
+      .mag-curious_title {
+        left: 10cqh;
+        top: 17cqh;
+        font-size: 12cqh;
+      }
+
+      .mag-curious_dek {
+        left: 10cqh;
+        top: 45cqh;
+        width: 50cqh;
+        font-size: 2.3cqh;
+      }
+
+      .mag-curious_cols {
+        left: 10cqh;
+        top: 62cqh;
+        width: 56cqh;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.8cqh;
+        font-size: 1.05cqh;
+      }
+
+      /* Full-height panel on the right edge of the screen */
+      .mag-curious_bench {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 50cqh;
+        overflow: clip;
+      }
+
+      .mag-curious_list {
+        display: block;
+        height: 100%;
+        margin: 0;
+      }
+
+      .mag-curious_item {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(100% 0 0 0);
+        transition: clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1);
+        &.is-in {
+          clip-path: inset(0);
+        }
+      }
+
+      .mag-curious_item :is(.mag-curious_photo, .mag-curious_plate) {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
+        scale: 1.08;
+        transition: scale 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .mag-curious_item.is-in :is(.mag-curious_photo, .mag-curious_plate) {
+        scale: 1;
+      }
+
+      .mag-curious_plate {
+        padding: 5cqh 4cqh 22cqh;
+      }
+
+      .mag-curious_plate-n {
+        font-size: 1.1cqh;
+      }
+
+      .mag-curious_plate-t {
+        font-size: 34cqh;
+      }
+
+      /* Caption card along the bottom of the panel */
+      .mag-curious_cap {
+        position: absolute;
+        right: 2.4cqh;
+        bottom: 2.4cqh;
+        left: 2.4cqh;
+        padding: 2.2cqh 2.4cqh;
+        background-color: rgb(30 30 30 / 0.92);
+        color: #f0ece4;
+        opacity: 0;
+        translate: 0 1.5cqh;
+        transition:
+          opacity 400ms ease,
+          translate 600ms cubic-bezier(0.16, 1, 0.3, 1);
+        & .mag-curious_sub {
+          font-size: 1.05cqh;
+        }
+      }
+
+      .mag-curious_item.is-current .mag-curious_cap {
+        opacity: 1;
+        translate: 0 0;
+        transition-delay: 250ms;
+      }
+
+      .mag-curious_count {
+        color: #f0ece4;
+      }
+
+      .mag-curious_name {
+        font-size: 3cqh;
+      }
+
+      .mag-curious_text {
+        font-size: 1.3cqh;
+      }
+
+      .mag-curious_quote {
+        left: calc(var(--_frame) + var(--_hold) * 1cqh + 8cqh);
+        top: 34cqh;
+        width: 42cqh;
+        font-size: 4.4cqh;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mag-curious_item,
+      .mag-curious_cap,
+      .mag-curious_photo,
+      .mag-curious_plate {
+        transition: none !important;
+      }
+    }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>("[data-curious-stage]");
+  if (stage) {
+    const items = [...stage.querySelectorAll<HTMLElement>("[data-curious-item]")];
+    let current = 0;
+
+    // Newer items stack on top, so scrolling back peels them off again
+    stage.addEventListener("mag:stage", (event) => {
+      const { progress } = (event as CustomEvent<{ progress: number }>).detail;
+      const index = Math.min(items.length - 1, Math.floor(progress * items.length));
+      if (index === current) return;
+      current = index;
+      items.forEach((item, i) => {
+        item.classList.toggle("is-in", i <= index);
+        item.classList.toggle("is-current", i === index);
+      });
+    });
+  }
+</script>

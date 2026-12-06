@@ -1,0 +1,221 @@
+---
+import FbSlide from "./FbSlide.astro";
+import FbNote from "./FbNote.astro";
+import { at } from "./grid.ts";
+---
+
+<FbSlide id="fb-ad" label="Advertisement: try it at home" tone="blush" folio="08" running="Advertisement" class="fb-ad">
+  <p class="fb-ad_label" style={at({ col: 1, span: 12, top: 0 })}>Advertisement &bull; Special section</p>
+
+  <div class="fb-ad_burst" style={at({ col: 10, span: 3, top: 1 })} aria-hidden="true" data-reveal>
+    <span>Real users! Real security!</span>
+  </div>
+
+  <h2 class="fb-ad_head" style={at({ col: 1, span: 9, top: 2 })} data-reveal>
+    <span class="mag-line"><span>And try it</span></span>
+    <span class="mag-line"><span>at home<span class="fb-script">!</span></span></span>
+  </h2>
+
+  <div class="fb-ad_copy" style={at({ col: 1, span: 5, bottom: 3 })} data-reveal>
+    <p class="fb-dek">
+      Real production apps, for real people, with real security. Not a mockup with a
+      &ldquo;Get started&rdquo; button: things people actually <FbNote
+        tip="Logging in means auth, sessions, password resets and someone's real data on the other end. That's where a prototype stops being a prototype."
+        title="Where a prototype stops being a prototype"
+        more="The moment someone logs in, the job changes. Now there's auth, sessions, password resets, rate limits, backups, and a real person's data that you're responsible for. AI can write a lot of that code. It can't tell you which part you forgot."
+        ask="launched a production app with real users and real security"
+      >log into</FbNote>.
+    </p>
+    <ul class="fb-ad_ticks">
+      <li>Designed, built and deployed by one person</li>
+      <li>Front end, back end, data and the boring bits</li>
+      <li>Shipped, then maintained</li>
+    </ul>
+  </div>
+
+  <a class="fb-ad_coupon" style={at({ col: 7, span: 4, bottom: 3 })} href="#spread-fb-contact" data-ask="launched a production app with real users and real security" data-reveal>
+    <span class="fb-ad_scissors" aria-hidden="true">&#9986;</span>
+    <span class="fb-ad_coupon-k">Clip &amp; mail</span>
+    <span class="fb-ad_coupon-h">Ask me about the time I launched a production app</span>
+    <span class="fb-ad_coupon-f">Good for one honest answer. No expiry.</span>
+  </a>
+
+  <a class="fb-ad_next" style={at({ col: 11, span: 2, bottom: 3 })} href="#spread-fb-curious" data-reveal>
+    <span>Continued</span>
+    Curiosity is the best skill set you can have &rarr;
+  </a>
+
+  <p class="fb-ad_fine" style={at({ col: 1, span: 12, bottom: 0 })}>
+    *Built mostly on nights and weekends. Production databases not included. Side effects may
+    include strong opinions about authentication, error states and the word &ldquo;just.&rdquo;
+  </p>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-ad_label {
+      margin: 0;
+      padding-bottom: 0.6em;
+      border-bottom: 0.25rem double currentcolor;
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .fb-ad_head {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 16cqw;
+      line-height: 0.9;
+      color: var(--mag-crimson);
+    }
+
+    .fb-ad_burst {
+      display: grid;
+      place-items: center;
+      width: 40cqw;
+      aspect-ratio: 1;
+      justify-self: end;
+      background-color: var(--mag-accent);
+      clip-path: polygon(50% 0%, 61% 13%, 77% 6%, 79% 23%, 96% 25%, 88% 40%, 100% 52%, 86% 61%, 92% 78%, 75% 78%, 70% 95%, 56% 85%, 43% 98%, 36% 82%, 19% 90%, 19% 72%, 2% 67%, 12% 52%, 1% 38%, 17% 31%, 13% 14%, 31% 16%, 38% 1%);
+      rotate: 12deg;
+      & span {
+        width: 60%;
+        font-family: var(--mag-condensed);
+        font-weight: 800;
+        font-size: 5cqw;
+        line-height: 0.95;
+        text-align: center;
+        text-transform: uppercase;
+        color: #fff;
+      }
+    }
+
+    .fb-ad_copy {
+      display: grid;
+      gap: 1.2em;
+    }
+
+    .fb-ad_ticks {
+      display: grid;
+      gap: 0.4em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--mag-sans);
+      font-weight: 600;
+      font-size: 3.6cqw;
+      & li::before {
+        content: "\2713\00a0\00a0";
+        color: var(--mag-crimson);
+      }
+    }
+
+    .fb-ad_coupon {
+      position: relative;
+      display: grid;
+      gap: 0.5em;
+      padding: 1.4em;
+      border: 0.15rem dashed currentcolor;
+      background-color: #fffaf5;
+      transition:
+        rotate var(--hover-duration) var(--hover-ease),
+        background-color var(--hover-duration) var(--hover-ease);
+      &:hover {
+        rotate: -1.5deg;
+        background-color: #fff;
+      }
+    }
+
+    .fb-ad_scissors {
+      position: absolute;
+      left: 1em;
+      top: 0;
+      translate: 0 -55%;
+      padding: 0 0.3em;
+      background-color: var(--mag-blush);
+      font-size: 1.4em;
+    }
+
+    .fb-ad_coupon-k,
+    .fb-ad_coupon-f,
+    .fb-ad_next span {
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .fb-ad_coupon-h {
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 7cqw;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--mag-crimson);
+    }
+
+    .fb-ad_next {
+      display: grid;
+      gap: 0.4em;
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: 4.4cqw;
+      line-height: 1.2;
+      &:hover {
+        color: var(--mag-crimson);
+      }
+    }
+
+    .fb-ad_fine {
+      margin: 0;
+      font-family: var(--mag-sans);
+      font-size: 2.6cqw;
+      line-height: 1.4;
+      opacity: 0.7;
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-ad_label {
+        font-size: 1.1cqh;
+      }
+
+      .fb-ad_head {
+        font-size: 15cqh;
+      }
+
+      .fb-ad_burst {
+        width: 24cqh;
+        & span {
+          font-size: 2.8cqh;
+        }
+      }
+
+      .fb-ad_ticks {
+        font-size: 1.6cqh;
+      }
+
+      .fb-ad_coupon-k,
+      .fb-ad_coupon-f,
+      .fb-ad_next span {
+        font-size: 1cqh;
+      }
+
+      .fb-ad_coupon-h {
+        font-size: 3.4cqh;
+      }
+
+      .fb-ad_next {
+        font-size: 2cqh;
+      }
+
+      .fb-ad_fine {
+        font-size: 1.05cqh;
+      }
+    }
+  }
+</style>

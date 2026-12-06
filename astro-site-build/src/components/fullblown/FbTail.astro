@@ -1,0 +1,44 @@
+---
+type Props = {
+  /** The trailing sentence. It starts clear and blurs out word by word. */
+  text: string;
+  /** Optional "continued" link to the next block. */
+  cont?: { label: string; href: string };
+};
+
+const { text, cont } = Astro.props;
+const words = text.split(" ");
+---
+
+<span class="fb-tail">
+  {
+    words.map((word, i) => (
+      <span style={`--i: ${((i + 1) / words.length).toFixed(3)}`}>{word} </span>
+    ))
+  }
+</span>
+{cont && <a class="fb-cont" href={cont.href}>{cont.label}</a>}
+
+<style is:global>
+  @layer components {
+    /* The thought keeps going, but out of focus */
+    .fb-tail > span {
+      filter: blur(calc(var(--i) * var(--i) * 0.42em));
+      opacity: calc(1 - var(--i) * 0.65);
+      user-select: none;
+    }
+
+    .fb-cont {
+      display: block;
+      margin-top: 0.8em;
+      font-family: var(--mag-mono);
+      font-size: 0.72em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--_hl);
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+</style>

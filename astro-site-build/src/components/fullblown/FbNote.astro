@@ -1,0 +1,45 @@
+---
+type Props = {
+  /** Short "Did you know?" line, typed out on hover. */
+  tip: string;
+  /** Title of the torn-off sheet. Without `more`, there's no sheet. */
+  title?: string;
+  /** Longer story shown on the torn-off sheet. */
+  more?: string;
+  /** Finishes "Ask me about the time I…" on the sheet's link. */
+  ask?: string;
+};
+
+const { tip, title, more, ask } = Astro.props;
+---
+
+<mark
+  class="fb-note"
+  tabindex="0"
+  role="button"
+  aria-describedby="fb-tip"
+  data-tip={tip}
+  data-title={title}
+  data-more={more}
+  data-ask={ask}
+><slot /></mark>
+
+<style is:global>
+  @layer components {
+    .fb-note {
+      color: inherit;
+      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--_hl) 38%, transparent) 62%);
+      background-size: 100% 100%;
+      cursor: help;
+      transition: background-size var(--hover-duration) var(--hover-ease);
+      &:hover,
+      &:focus-visible {
+        background-image: linear-gradient(transparent 0%, color-mix(in srgb, var(--_hl) 30%, transparent) 0%);
+        outline: none;
+      }
+      &[data-more] {
+        cursor: pointer;
+      }
+    }
+  }
+</style>

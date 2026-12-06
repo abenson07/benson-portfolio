@@ -1,0 +1,364 @@
+---
+import FbSlide from "./FbSlide.astro";
+import { at } from "./grid.ts";
+import { torn } from "./tear.ts";
+
+type Props = {
+  /**
+   * Where the card is posted. Without it nothing is sent: the card tears off
+   * and thanks the reader, which is fine for a preview but not for launch.
+   */
+  action?: string;
+};
+
+const { action } = Astro.props;
+const reasons = ["I'm hiring", "I'm building something", "Just curious"];
+---
+
+<FbSlide id="fb-contact" label="Mail-in reply card" tone="night" folio="13" running="Letters" class="fb-contact">
+  <p class="fb-kicker" style={at({ col: 1, span: 5, top: 0 })}>Letters &bull; Reply card enclosed</p>
+
+  <h2 class="fb-head" style={at({ col: 1, span: 6, top: 2 })} data-reveal>
+    <span class="mag-line"><span>What can</span></span>
+    <span class="mag-line"><span>I help you</span></span>
+    <span class="mag-line"><span>build<span class="fb-script">?</span></span></span>
+  </h2>
+
+  <p class="fb-dek" style={at({ col: 1, span: 5, bottom: 0 })} data-reveal>
+    Fill in the card, tear along the dotted line and mail it in. Clicked a story on the way here?
+    It's already written in for you.
+  </p>
+
+  <div class="fb-mail" style={at({ col: 7, span: 6, top: 0, rows: 24 })} data-fb-mail>
+    <!-- Behind the card: what's left once it's torn off -->
+    <div class="fb-mail_done" aria-live="polite" data-fb-mail-done>
+      <p class="fb-script fb-mail_thanks">Thanks!</p>
+      <p class="fb-mail_touch">We'll be in touch.</p>
+      <button class="fb-mail_again" type="button" data-fb-mail-again>Send another</button>
+    </div>
+
+    <div class="fb-mail_paper" data-fb-mail-paper>
+      <div class="fb-mail_stub mag-grain" style={`--_torn: ${torn({ edge: "bottom", teeth: 48, depth: 0.7, seed: 3 })}`} data-fb-mail-stub>
+        <p class="fb-mail_k">Business reply card &bull; No postage necessary</p>
+        <p class="fb-mail_to">The Candidate<br />c/o Alex Benson</p>
+        <p class="fb-mail_k">Keep this part</p>
+      </div>
+
+      <form
+        class="fb-mail_card mag-grain"
+        style={`--_torn: ${torn({ edge: "top", teeth: 48, depth: 0.7, seed: 3 })}`}
+        action={action}
+        method="post"
+        data-fb-mail-card
+      >
+        <span class="fb-mail_cut" aria-hidden="true">&#9986;</span>
+        <p class="fb-mail_k">Tear here and mail</p>
+        <label class="fb-mail_field">
+          <span>Name</span>
+          <input name="name" autocomplete="name" required />
+        </label>
+        <label class="fb-mail_field">
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <fieldset class="fb-mail_why">
+          <legend>Check one</legend>
+          {
+            reasons.map((reason, i) => (
+              <label>
+                <input type="radio" name="reason" value={reason} checked={i === 0} />
+                {reason}
+              </label>
+            ))
+          }
+        </fieldset>
+        <label class="fb-mail_field">
+          <span>Ask me about the time I&hellip;</span>
+          <textarea name="message" rows="3" data-fb-mail-message></textarea>
+        </label>
+        <button class="fb-mail_send" type="submit">Tear off &amp; mail &rarr;</button>
+      </form>
+    </div>
+  </div>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-mail {
+      position: relative;
+      display: grid;
+    }
+
+    .fb-mail_done {
+      grid-area: 1 / 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 0.4em;
+      padding: 2em;
+      text-align: center;
+      visibility: hidden;
+    }
+
+    .fb-mail_thanks {
+      margin: 0;
+      font-size: 8cqw;
+      rotate: -6deg;
+    }
+
+    .fb-mail_touch {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 12cqw;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .fb-mail_again {
+      margin-top: 1.2em;
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      color: inherit;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+
+    .fb-mail_paper {
+      grid-area: 1 / 1;
+      display: grid;
+      align-content: start;
+      rotate: 1.5deg;
+      filter: drop-shadow(0 1.2rem 2rem rgb(0 0 0 / 0.45));
+    }
+
+    .fb-mail_stub,
+    .fb-mail_card {
+      --_grain: 0.22;
+      background-color: #f7f2e9;
+      color: var(--mag-ink);
+      &.is-torn {
+        clip-path: var(--_torn);
+      }
+    }
+
+    .fb-mail_stub {
+      display: grid;
+      gap: 0.4em;
+      padding: 1.4em 1.4em 1.8em;
+    }
+
+    .fb-mail_to {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 7cqw;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .fb-mail_k {
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 2.4cqw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mag-crimson);
+    }
+
+    .fb-mail_card {
+      position: relative;
+      display: grid;
+      gap: 1em;
+      padding: 1.6em 1.4em 1.4em;
+      border-top: 0.15rem dashed rgb(28 26 25 / 0.5);
+      &.is-torn {
+        border-top-color: transparent;
+      }
+    }
+
+    .fb-mail_cut {
+      position: absolute;
+      left: 1.2em;
+      top: 0;
+      translate: 0 -55%;
+      font-size: 1.4em;
+      line-height: 1;
+    }
+
+    .fb-mail_field {
+      display: grid;
+      gap: 0.3em;
+      & span {
+        font-family: var(--mag-mono);
+        font-size: 2.4cqw;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      & :is(input, textarea) {
+        width: 100%;
+        padding: 0.3em 0;
+        border: 0;
+        border-bottom: 0.0625rem solid currentcolor;
+        background: repeating-linear-gradient(transparent 0 1.7em, rgb(28 26 25 / 0.25) 1.7em calc(1.7em + 1px));
+        font-family: var(--mag-script);
+        font-size: 4cqw;
+        line-height: 1.7;
+        color: #1d3a8a;
+        resize: none;
+        &:focus {
+          outline: 0.125rem solid var(--mag-accent);
+          outline-offset: 0.2em;
+        }
+      }
+      & input {
+        background: none;
+      }
+    }
+
+    .fb-mail_why {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em 1.2em;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-family: var(--mag-sans);
+      font-size: 3.4cqw;
+      & legend {
+        margin-bottom: 0.4em;
+        font-family: var(--mag-mono);
+        font-size: 0.7em;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      & label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+      }
+      & input {
+        accent-color: var(--mag-accent);
+      }
+    }
+
+    .fb-mail_send {
+      justify-self: start;
+      padding: 0.7em 1.2em;
+      background-color: var(--mag-accent);
+      color: #fff;
+      font-family: var(--mag-sans);
+      font-weight: 600;
+      font-size: 3.6cqw;
+      cursor: pointer;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      &:hover {
+        background-color: var(--mag-crimson);
+      }
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-mail {
+        height: 100%;
+        align-items: center;
+      }
+
+      .fb-mail_paper {
+        font-size: 1.6cqh;
+      }
+
+      .fb-mail_to {
+        font-size: 3.6cqh;
+      }
+
+      .fb-mail_k,
+      .fb-mail_field span {
+        font-size: 1.05cqh;
+      }
+
+      .fb-mail_field :is(input, textarea) {
+        font-size: 1.7cqh;
+      }
+
+      .fb-mail_why {
+        font-size: 1.5cqh;
+      }
+
+      .fb-mail_send {
+        font-size: 1.6cqh;
+      }
+
+      .fb-mail_thanks {
+        font-size: 4cqh;
+      }
+
+      .fb-mail_touch {
+        font-size: 8cqh;
+      }
+
+      .fb-mail_again {
+        font-size: 1.1cqh;
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+
+  const mail = document.querySelector<HTMLElement>("[data-fb-mail]");
+  if (mail) {
+    const paper = mail.querySelector<HTMLElement>("[data-fb-mail-paper]")!;
+    const stub = mail.querySelector<HTMLElement>("[data-fb-mail-stub]")!;
+    const card = mail.querySelector<HTMLFormElement>("[data-fb-mail-card]")!;
+    const done = mail.querySelector<HTMLElement>("[data-fb-mail-done]")!;
+    const message = mail.querySelector<HTMLTextAreaElement>("[data-fb-mail-message]")!;
+    const again = mail.querySelector<HTMLButtonElement>("[data-fb-mail-again]")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // A story clicked anywhere on the page is written onto the card
+    document.addEventListener("fb:ask", (event) => {
+      const { text } = (event as CustomEvent<{ text: string }>).detail;
+      message.value = `${text}.`;
+    });
+
+    card.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (card.getAttribute("action")) {
+        fetch(card.action, { method: "POST", body: new FormData(card) }).catch(() => {});
+      }
+      card.inert = true;
+      stub.classList.add("is-torn");
+      card.classList.add("is-torn");
+      gsap.set(done, { autoAlpha: 0, y: 24 });
+      const reveal = { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" };
+      if (reduced) {
+        gsap.set(paper, { autoAlpha: 0 });
+        gsap.to(done, { ...reveal, duration: 0.2 });
+        return;
+      }
+      gsap
+        .timeline()
+        // The rip starts at one corner and runs along the perforation
+        .to(card, { rotate: 4, transformOrigin: "100% 0%", duration: 0.22, ease: "power2.out" })
+        .to(stub, { y: -6, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, "<")
+        .to(card, { rotate: 24, x: "12%", y: () => window.innerHeight, duration: 1, ease: "power2.in" })
+        .to(stub, { y: -30, rotate: -3, autoAlpha: 0, duration: 0.5, ease: "power2.in" }, "-=0.6")
+        .to(done, reveal, "-=0.2");
+    });
+
+    again.addEventListener("click", () => {
+      card.reset();
+      card.inert = false;
+      stub.classList.remove("is-torn");
+      card.classList.remove("is-torn");
+      gsap.set([card, stub], { clearProps: "transform,opacity,visibility" });
+      gsap.set(paper, { clearProps: "opacity,visibility" });
+      gsap.to(done, { autoAlpha: 0, duration: 0.2 });
+      gsap.from([stub, card], { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.5, ease: "power3.out" });
+    });
+  }
+</script>

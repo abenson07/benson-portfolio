@@ -1,0 +1,161 @@
+---
+import FbSlide from "./FbSlide.astro";
+import FbNote from "./FbNote.astro";
+import FbTail from "./FbTail.astro";
+import { at } from "./grid.ts";
+---
+
+<FbSlide id="fb-native" label="How AI native is the candidate?" tone="white" pages={2} folio="03 – 04" class="fb-native">
+  <p class="fb-kicker" style={at({ col: 1, span: 6, top: 0 })}>The investigation</p>
+
+  <h2 class="fb-head" style={at({ col: 1, span: 9, top: 2 })} data-reveal>
+    <span class="mag-line"><span>How AI native is</span></span>
+    <span class="mag-line"><span>the candidate<span class="fb-script">?</span></span></span>
+  </h2>
+
+  <!-- Three columns. Each one trails off into the next one's headline. -->
+  <article class="fb-native_col fb-rule" style={at({ col: 1, span: 3, top: 10, rows: 14 })} data-reveal>
+    <h3 class="fb-sub">Building AI tools for customers</h3>
+    <div class="fb-body">
+      <p>
+        Not a demo for the deck. Tools that customers use, where the model has to be right often
+        enough to trust, and honest when it isn't.
+      </p>
+      <p>
+        <FbTail text="Getting that right comes down to one unglamorous habit, which is asking" />
+      </p>
+    </div>
+  </article>
+
+  <article class="fb-native_col fb-rule" style={at({ col: 4, span: 3, top: 10, rows: 14 })} data-reveal>
+    <h3 class="fb-sub"><span class="fb-native_cont">&hellip;</span>the right questions</h3>
+    <div class="fb-body">
+      <p>
+        What is this for? Who checks the output? What happens when it's wrong? A model will answer
+        anything you ask it, so the asking is the job.
+      </p>
+      <p>
+        <FbTail text="And once the answers are worth sharing, the next step is to teach" />
+      </p>
+    </div>
+  </article>
+
+  <article class="fb-native_col fb-rule" style={at({ col: 7, span: 3, top: 10, rows: 14 })} data-reveal>
+    <h3 class="fb-sub"><span class="fb-native_cont">&hellip;</span>Internal AI tooling &amp; education</h3>
+    <div class="fb-body">
+      <p>
+        Leading internal AI tooling and education at <FbNote
+          tip="This is the inside job: the tools a team uses every day, and the teaching that gets people from talking about AI to building with it."
+          title="AI tooling at Webflow"
+          more="Internal tooling is the least glamorous AI work and the most telling. Nobody is impressed by a demo. People either use the thing every day or they quietly stop. Pair it with education, and the goal becomes a team that can build with AI on its own."
+          ask="led internal AI tooling and education at Webflow"
+        >Webflow</FbNote>: helping a whole team move from talking about AI to building with it.
+      </p>
+      <p>
+        <FbTail
+          text="Which raises a question for whoever's hiring: why stop at design, when you could"
+          cont={{ label: "Continued on p. 05 →", href: "#spread-fb-spectrum" }}
+        />
+      </p>
+    </div>
+  </article>
+
+  <p class="fb-native_aside fb-kicker" style={at({ col: 10, span: 3, top: 3 })}>
+    Three columns, one thought. Hover anything highlighted.
+  </p>
+
+  <!-- Page two: pull quote in the middle, an image nestled between two columns -->
+  <blockquote class="fb-pull fb-native_pull" style={at({ col: 15, span: 8, top: 1 })} data-reveal>
+    &ldquo;A model will answer anything. The job is knowing what to ask.&rdquo;
+    <cite>The candidate</cite>
+  </blockquote>
+
+  <div class="fb-body fb-native_side" style={at({ col: 13, span: 3, bottom: 0, rows: 13 })} data-reveal>
+    <p>
+      AI native isn't an age. It's an appetite, and it shows up in the boring places first: the
+      checklist that became a script, the script that became an agent, the agent that someone else
+      on the team now relies on.
+    </p>
+  </div>
+
+  <figure class="fb-native_fig" style={at({ col: 16, span: 6, bottom: 0, rows: 13 })} data-reveal>
+    <img src="/live/work/analyze.jpg" alt="Analyze, an agentic AI project" loading="lazy" />
+    <figcaption>
+      <span class="fb-sub">Exhibit A: Analyze</span>
+      <span class="fb-native_cap">Agentic work, designed and built. Strategy, design and research in one case study.</span>
+    </figcaption>
+  </figure>
+
+  <div class="fb-body fb-native_side" style={at({ col: 22, span: 3, bottom: 0, rows: 13 })} data-reveal>
+    <p>
+      The difference is that it's applied, not theoretical. Every tool here was pointed at a real
+      problem, with real people on the other end, before it was ever pointed at a slide.
+    </p>
+    <p>
+      <a class="fb-cont" href="https://www.alex-benson.com/work/analyze" target="_blank" rel="noopener">Read the case study ↗</a>
+    </p>
+  </div>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-native_cont {
+      color: var(--_hl);
+    }
+
+    .fb-native_aside {
+      color: var(--_fg);
+      opacity: 0.6;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .fb-native_fig {
+      display: grid;
+      gap: 0.8em;
+      margin: 0;
+      & img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      & figcaption {
+        display: grid;
+        gap: 0.2em;
+      }
+      & .fb-sub {
+        margin: 0;
+      }
+    }
+
+    .fb-native_cap {
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: 3.6cqw;
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-native_col .fb-sub {
+        min-height: 2em;
+      }
+
+      .fb-native_pull {
+        font-size: 5cqh;
+      }
+
+      .fb-native_fig {
+        height: 100%;
+        grid-template-rows: minmax(0, 1fr) auto;
+        & img {
+          height: 100%;
+          aspect-ratio: auto;
+        }
+      }
+
+      .fb-native_cap {
+        font-size: 1.5cqh;
+      }
+    }
+  }
+</style>

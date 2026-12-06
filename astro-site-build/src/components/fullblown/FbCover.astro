@@ -1,0 +1,140 @@
+---
+import FbSlide from "./FbSlide.astro";
+import { at } from "./grid.ts";
+
+const lines = [
+  { page: "03", text: "How AI native is the candidate?" },
+  { page: "05", text: "The full-stack builder, from research to release" },
+  { page: "08", text: "Try it at home: real apps, real users" },
+  { page: "11", text: "The personals: your questions, answered" },
+];
+---
+
+<FbSlide id="fb-cover" label="Cover" tone="night" class="fb-cover">
+  <p class="fb-cover_mast" style={at({ col: 1, span: 12, top: 0 })} aria-hidden="true">The Candidate</p>
+
+  <p class="fb-kicker fb-cover_issue" style={at({ col: 1, span: 6, top: 5 })}>Issue 01 &mdash; The AI age issue</p>
+
+  <figure class="fb-cover_photo" style={at({ col: 6, span: 7, top: 5, bottom: 0 })}>
+    <img src="/live/alex-bg.png" alt="Alex Benson mid-conversation" width="1320" height="1242" loading="eager" />
+  </figure>
+
+  <ul class="fb-cover_lines" style={at({ col: 10, span: 3, top: 6 })} data-reveal>
+    {
+      lines.map((line) => (
+        <li>
+          <span>p. {line.page}</span>
+          {line.text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="fb-cover_story" style={at({ col: 1, span: 7, bottom: 0 })}>
+    <h1 class="fb-head" data-reveal>
+      <span class="mag-line"><span>Alex Benson,</span></span>
+      <span class="mag-line"><span>the best candidate</span></span>
+      <span class="mag-line"><span>for the AI age<span class="fb-script">?</span></span></span>
+    </h1>
+    <p class="fb-dek fb-cover_dek" data-reveal>
+      Read more about the right blend of industry experience, a human-centered approach and
+      AI-native curiosity. <a href="#spread-fb-native">Story on p. 03 &rarr;</a>
+    </p>
+  </div>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-cover_mast {
+      margin: 0;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 17cqw;
+      line-height: 0.8;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .fb-cover_photo {
+      margin: 0;
+      & img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .fb-cover_lines {
+      display: grid;
+      gap: 1.2em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 5cqw;
+      line-height: 0.95;
+      text-transform: uppercase;
+      & span {
+        display: block;
+        margin-bottom: 0.3em;
+        font-family: var(--mag-mono);
+        font-weight: 400;
+        font-size: 0.45em;
+        letter-spacing: 0.14em;
+        color: var(--mag-accent);
+      }
+    }
+
+    .fb-cover_story {
+      display: grid;
+      gap: 0.6em;
+      & .fb-script {
+        font-size: 0.8em;
+      }
+    }
+
+    .fb-cover_dek {
+      max-width: 30em;
+      & a {
+        color: var(--mag-accent);
+        white-space: nowrap;
+      }
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-cover_mast {
+        font-size: 19cqh;
+      }
+
+      .fb-cover_photo {
+        position: relative;
+        height: 100%;
+        & img {
+          position: absolute;
+          inset: auto 0 -8cqh;
+          height: calc(100% + 8cqh);
+          object-fit: contain;
+          object-position: bottom center;
+        }
+      }
+
+      .fb-cover_lines {
+        position: relative;
+        z-index: 1;
+        font-size: 2.1cqh;
+        text-shadow: 0 0.1em 1em rgb(0 0 0 / 0.6);
+      }
+
+      .fb-cover_story {
+        position: relative;
+        z-index: 1;
+        gap: 2.4cqh;
+        & .fb-head {
+          font-size: 8.4cqh;
+        }
+      }
+    }
+  }
+</style>

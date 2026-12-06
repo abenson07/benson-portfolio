@@ -1,0 +1,73 @@
+---
+import FbSlide from "./FbSlide.astro";
+import FbNote from "./FbNote.astro";
+import { at } from "./grid.ts";
+---
+
+<FbSlide id="fb-juxtapose" label="Been doing this forever, not stuck in the old ways" tone="paper" folio="02" class="fb-jux">
+  <p class="fb-kicker" style={at({ col: 1, span: 5, top: 0 })}>Two things that shouldn't both be true</p>
+
+  <h2 class="fb-head" style={at({ col: 1, span: 5, top: 3 })} data-reveal>
+    <span class="mag-line"><span>Been doing</span></span>
+    <span class="mag-line"><span>this forever</span></span>
+  </h2>
+
+  <div class="fb-body fb-rule" style={at({ col: 1, span: 4, bottom: 0 })} data-reveal>
+    <p>
+      Long enough to have shipped at <FbNote tip="Meta and Dave are both on the cover promos. One is ads at enormous scale, the other is banking for people living paycheck to paycheck.">Meta and at Dave</FbNote>,
+      and long enough to have lived through more than one &ldquo;this changes everything.&rdquo;
+    </p>
+    <p>The reps are real: research, strategy, design and the patience to see a product through to release.</p>
+  </div>
+
+  <p class="fb-jux_but fb-script" style={at({ col: 6, span: 2, top: 9 })} aria-hidden="true">but</p>
+
+  <h2 class="fb-head fb-jux_dark" style={at({ col: 8, span: 5, top: 3 })} data-reveal>
+    <span class="mag-line"><span>Not stuck in</span></span>
+    <span class="mag-line"><span>the old ways</span></span>
+  </h2>
+
+  <div class="fb-body fb-rule fb-jux_dark" style={at({ col: 9, span: 4, bottom: 0 })} data-reveal>
+    <p>
+      An early adopter, and not because work said so. Deeply interested, on my own time: a new model
+      gets <FbNote tip="Weekends are for pointing new tools at real problems. That's how you find out what they're actually good for.">pointed at a real problem by Sunday</FbNote>.
+    </p>
+    <p>No attachment to how it used to be done. Just a habit of asking &ldquo;what if&rdquo; out loud.</p>
+  </div>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-jux_but {
+      margin: 0;
+      font-size: 14cqw;
+      line-height: 1;
+      text-align: center;
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      /* Paper on the left, night on the right, the seam down the middle */
+      .fb-slide.fb-jux {
+        background: linear-gradient(90deg, var(--mag-paper) 50%, var(--mag-night) 50%);
+      }
+
+      .fb-jux_dark {
+        --_rule: rgb(244 239 231 / 0.2);
+        color: #f4efe7;
+      }
+
+      .fb-jux_but {
+        position: relative;
+        z-index: 1;
+        font-size: 9cqh;
+        rotate: -8deg;
+        text-shadow: 0 0 0.4em var(--mag-paper);
+      }
+
+      .fb-jux .fb-folio {
+        mix-blend-mode: difference;
+        color: #fff;
+      }
+    }
+  }
+</style>

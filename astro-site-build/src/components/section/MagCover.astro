@@ -2,11 +2,11 @@
 const live = "https://www.alex-benson.com";
 
 const promos = [
-  { label: "Design", hover: "Craft", project: "Eclipse RX ’17", img: "/live/work/eclipse-rx.jpg", href: `${live}/work/eclipse-rx` },
-  { label: "Strategy", hover: "Product", project: "Outcome Driven Signals ’20", img: "/live/work/outcome-driven-signals-setup.jpg", href: "#spread-gallery" },
-  { label: "Research", hover: "People", project: "Journey Map ’23", img: "/live/work/journey-map.jpg", href: "#spread-gallery" },
-  { label: "Code", hover: "Build", project: "Conversions API ’19", img: "/live/work/conversions-api.jpg", href: "#spread-gallery" },
-  { label: "Agentic", hover: "AI", project: "Analyze ’25", img: "/live/work/analyze.jpg", href: `${live}/work/analyze` },
+  { label: "Design", hover: "Craft", project: "Eclipse RX", img: "/live/work/eclipse-rx.jpg", href: `${live}/work/eclipse-rx` },
+  { label: "Strategy", hover: "Product", project: "Outcome Driven Signals", img: "/live/work/outcome-driven-signals-setup.jpg", href: "#spread-gallery" },
+  { label: "Research", hover: "People", project: "Journey Map", img: "/live/work/journey-map.jpg", href: "#spread-gallery" },
+  { label: "Code", hover: "Build", project: "Conversions API, Meta", img: "/live/work/conversions-api.jpg", href: "#spread-gallery" },
+  { label: "Agentic", hover: "AI", project: "Analyze", img: "/live/work/analyze.jpg", href: `${live}/work/analyze` },
 ];
 ---
 
@@ -31,6 +31,9 @@ const promos = [
       <span class="mag-line"><span>a master of none</span></span>
     </h2>
     <p class="mag-cover_turn">&hellip;is often better than a master of one.</p>
+    <p class="mag-cover_inside">
+      Inside: product design for <strong>Meta</strong> &amp; <strong>Dave</strong>
+    </p>
   </div>
 
   <ul class="mag-cover_promos">
@@ -121,6 +124,20 @@ const promos = [
       line-height: 1.1;
       color: var(--mag-accent);
       animation: mag-cover-turn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
+    }
+
+    .mag-cover_inside {
+      margin: 4cqw 0 0;
+      font-family: var(--mag-mono);
+      font-size: 2.4cqw;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      & strong {
+        font-weight: 600;
+        color: var(--mag-accent);
+      }
     }
 
     .mag-cover_promos {
@@ -257,6 +274,11 @@ const promos = [
       .mag-cover_turn {
         margin-top: 1.4cqh;
         font-size: 2.8cqh;
+      }
+
+      .mag-cover_inside {
+        margin-top: 2cqh;
+        font-size: 1.05cqh;
       }
 
       .mag-cover_promos {

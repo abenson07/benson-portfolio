@@ -1,0 +1,174 @@
+---
+import FbSlide from "./FbSlide.astro";
+import { at } from "./grid.ts";
+import { personals } from "@/data/fullblown.ts";
+---
+
+<FbSlide id="fb-faq" label="The personals" tone="paper" pages={2} folio="11 – 12" class="fb-faq">
+  <p class="fb-kicker" style={at({ col: 1, span: 6, top: 0 })}>Frequently asked, frankly answered</p>
+
+  <h2 class="fb-faq_mast" style={at({ col: 1, span: 15, top: 2 })} data-reveal>
+    <span class="mag-line"><span>The Personals</span></span>
+  </h2>
+
+  <div class="fb-faq_ads" style={at({ col: 1, span: 15, top: 7 })}>
+    {
+      personals.map((ad, i) => (
+        <article class:list={["fb-faq_ad", { "is-key": i === 0 }]} data-reveal>
+          <p class="fb-faq_tag">{ad.tag}</p>
+          <h3 class="fb-faq_q">{ad.question}</h3>
+          {ad.answer.map((line) => (
+            <p class="fb-faq_a">{line}</p>
+          ))}
+          <p class="fb-faq_box">Box {String(101 + i * 7)}</p>
+        </article>
+      ))
+    }
+    <a class="fb-faq_ad fb-faq_yours" href="#spread-fb-contact" data-reveal>
+      <p class="fb-faq_tag">Your question here</p>
+      <p class="fb-faq_a">Got one that isn't on the page? Write in. Replies guaranteed.</p>
+      <p class="fb-faq_box">Mail-in form, p. 13 &rarr;</p>
+    </a>
+  </div>
+
+  <blockquote class="fb-faq_pull" style={at({ col: 17, span: 8, top: 3, rows: 19 })} data-reveal>
+    <p>&ldquo;Have you built and launched a production app<span class="fb-script">?</span>&rdquo;</p>
+    <p class="fb-faq_pull-b">It isn't easy, even with AI. If anything, AI makes it more dangerous.</p>
+    <cite>The candidate, answering the personals</cite>
+  </blockquote>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-faq_mast {
+      margin: 0;
+      padding-bottom: 0.1em;
+      border-bottom: 0.3rem double currentcolor;
+      font-family: var(--mag-serif);
+      font-weight: 700;
+      font-size: 16cqw;
+      line-height: 0.9;
+    }
+
+    .fb-faq_ads {
+      columns: 1;
+      column-gap: 2em;
+      column-rule: 0.0625rem solid var(--_rule);
+    }
+
+    .fb-faq_ad {
+      display: block;
+      break-inside: avoid;
+      margin: 0 0 1.4em;
+      padding: 1em;
+      border: 0.0625rem solid var(--_rule);
+      font-family: var(--mag-serif);
+      font-size: 3.8cqw;
+      line-height: 1.45;
+      &.is-key {
+        border: 0.15rem solid currentcolor;
+        box-shadow: 0.3em 0.3em 0 var(--mag-accent);
+      }
+    }
+
+    .fb-faq_yours {
+      border-style: dashed;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      &:hover {
+        background-color: var(--mag-white);
+      }
+    }
+
+    .fb-faq_tag {
+      margin: 0 0 0.5em;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 1.25em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .fb-faq_q {
+      margin: 0 0 0.6em;
+      font: inherit;
+      font-style: italic;
+    }
+
+    .fb-faq_a {
+      margin: 0 0 0.6em;
+    }
+
+    .fb-faq_box {
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 0.7em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .fb-faq_pull {
+      display: grid;
+      align-content: center;
+      gap: 0.6em;
+      margin: 0;
+      font-family: var(--mag-serif);
+      & p {
+        margin: 0;
+      }
+      & > p:first-child {
+        font-size: 11cqw;
+        line-height: 1;
+        color: var(--mag-accent);
+      }
+      & cite {
+        font-family: var(--mag-mono);
+        font-style: normal;
+        font-size: 2.6cqw;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+    }
+
+    .fb-faq_pull-b {
+      font-size: 5cqw;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-faq_mast {
+        font-size: 10cqh;
+      }
+
+      .fb-faq_ads {
+        columns: 3;
+        column-gap: 2.4cqh;
+        height: 100%;
+        column-fill: auto;
+      }
+
+      .fb-faq_ad {
+        margin-bottom: 1.6cqh;
+        padding: 1.6cqh;
+        font-size: 1.75cqh;
+      }
+
+      .fb-faq_pull {
+        height: 100%;
+        padding-left: 4cqh;
+        border-left: 0.0625rem solid var(--_rule);
+        & > p:first-child {
+          font-size: 7.4cqh;
+        }
+        & cite {
+          font-size: 1.1cqh;
+        }
+      }
+
+      .fb-faq_pull-b {
+        font-size: 2.8cqh;
+      }
+    }
+  }
+</style>

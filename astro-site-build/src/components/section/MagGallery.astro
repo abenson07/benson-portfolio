@@ -4,7 +4,6 @@ type Item = {
   row: 1 | 2;
   col: number;
   span: 1 | 2;
-  year: string;
   title: string;
   category: string;
   bg: string;
@@ -16,13 +15,13 @@ type Item = {
 const live = "https://www.alex-benson.com";
 
 const items: Item[] = [
-  { slug: "analyze", row: 1, col: 1, span: 2, year: "'25", title: "Analyze", category: "Strategy, design, research", bg: "analyze-background", img: "analyze-image", fit: "wide", href: "/work/analyze" },
-  { slug: "flexcard", row: 2, col: 1, span: 1, year: "'24", title: "FlexCard", category: "Design & strategy", bg: "spend-better-background", img: "spend-better-image", fit: "tall" },
-  { slug: "nutrilyze", row: 2, col: 2, span: 1, year: "'18", title: "Nutrilyze", category: "Product design", bg: "nutrilyze-background", img: "nutrilyze-image", fit: "tall", href: "/work/nutrilyze" },
-  { slug: "odss", row: 1, col: 3, span: 2, year: "'20", title: "Outcome Driven Signals Setup", category: "Strategy and design", bg: "odss-background", img: "odss-image", fit: "wide" },
-  { slug: "eclipse-rx", row: 1, col: 5, span: 1, year: "'17", title: "Eclipse RX", category: "Product design", bg: "eclipse-background", img: "eclipse-image", fit: "tall", href: "/work/eclipse-rx" },
-  { slug: "flight-pro", row: 2, col: 5, span: 1, year: "'18", title: "Flight Pro", category: "Product design", bg: "flight-pro-background", img: "flight-pro-image", fit: "full", href: "/work/flight-pro" },
-  { slug: "journey-map", row: 2, col: 3, span: 2, year: "'23", title: "Journey Map", category: "Strategy & research", bg: "journey-background", img: "journey-image", fit: "wide" },
+  { slug: "analyze", row: 1, col: 1, span: 2, title: "Analyze", category: "Strategy, design, research", bg: "analyze-background", img: "analyze-image", fit: "wide", href: "/work/analyze" },
+  { slug: "flexcard", row: 2, col: 1, span: 1, title: "FlexCard", category: "Design & strategy", bg: "spend-better-background", img: "spend-better-image", fit: "tall" },
+  { slug: "nutrilyze", row: 2, col: 2, span: 1, title: "Nutrilyze", category: "Product design", bg: "nutrilyze-background", img: "nutrilyze-image", fit: "tall", href: "/work/nutrilyze" },
+  { slug: "odss", row: 1, col: 3, span: 2, title: "Outcome Driven Signals Setup", category: "Strategy and design", bg: "odss-background", img: "odss-image", fit: "wide" },
+  { slug: "eclipse-rx", row: 1, col: 5, span: 1, title: "Eclipse RX", category: "Product design", bg: "eclipse-background", img: "eclipse-image", fit: "tall", href: "/work/eclipse-rx" },
+  { slug: "flight-pro", row: 2, col: 5, span: 1, title: "Flight Pro", category: "Product design", bg: "flight-pro-background", img: "flight-pro-image", fit: "full", href: "/work/flight-pro" },
+  { slug: "journey-map", row: 2, col: 3, span: 2, title: "Journey Map", category: "Strategy & research", bg: "journey-background", img: "journey-image", fit: "wide" },
 ];
 ---
 
@@ -39,9 +38,9 @@ const items: Item[] = [
       <span class="mag-line"><span>The</span></span>
       <span class="mag-line"><span>work</span></span>
     </h2>
-    <p class="mag-gallery_scribble" aria-hidden="true">Since 2012</p>
+    <p class="mag-gallery_scribble" aria-hidden="true">Meta, Dave &amp; more</p>
     <p class="mag-gallery_dek">
-      Fifteen years working at the intersection of design, strategy, research
+      Product work for Meta, Dave and plenty of teams in between: design, strategy, research
       and code. Seven of them, in colour.
     </p>
   </header>
@@ -70,7 +69,7 @@ const items: Item[] = [
                 data-speed={i % 2 ? "0.04" : "-0.04"}
               />
               <span class="mag-gallery_meta">
-                <span class="mag-gallery_year">{item.year}</span>
+                <span class="mag-gallery_year">{String(i + 1).padStart(2, "0")}</span>
                 <span class="mag-gallery_name">{item.title}</span>
               </span>
               <span class="mag-gallery_cat">
@@ -85,7 +84,7 @@ const items: Item[] = [
   </ul>
 
   <aside class="mag-gallery_vault">
-    <p class="mag-gallery_vault-support">15 years of experience doesn&rsquo;t fit on one page</p>
+    <p class="mag-gallery_vault-support">The rest doesn&rsquo;t fit on one page</p>
     <p class="mag-gallery_vault-head">More soon</p>
     <a class="mag-gallery_vault-cta" href={`${live}/work`} target="_blank" rel="noopener">
       Watch this space &#8599;

@@ -1,10 +1,17 @@
 ---
 import MagImg from "@/components/media/MagImg.astro";
+
+type Props = {
+  /** Colour of the text page. */
+  theme?: "night" | "accent";
+};
+
+const { theme = "night" } = Astro.props;
 ---
 
 <section
   id="spread-portrait"
-  class="spread mag-portrait_wrap"
+  class:list={["spread", "mag-portrait_wrap", theme === "accent" && "is-accent"]}
   style="--spread-w: 148"
   data-fold
   aria-label="Why hire this guy?"
@@ -62,6 +69,24 @@ import MagImg from "@/components/media/MagImg.astro";
     .mag-portrait_wrap {
       --_bg: var(--mag-night);
       --_fg: #f4efe7;
+      &.is-accent {
+        --_bg: var(--mag-accent);
+        --_fg: var(--mag-night);
+        & .mag-portrait_dek {
+          color: rgb(30 30 30 / 0.6);
+          & strong {
+            color: #fff;
+          }
+        }
+        & .mag-portrait_cta {
+          background-color: var(--mag-night);
+          color: #f4efe7;
+          &:hover {
+            background-color: #fff;
+            color: var(--mag-night);
+          }
+        }
+      }
     }
 
     .mag-portrait_media {

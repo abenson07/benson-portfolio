@@ -1,0 +1,302 @@
+---
+import FbSlide from "./FbSlide.astro";
+import { at } from "./grid.ts";
+import { spectrum } from "@/data/fullblown.ts";
+
+/** The old job: the first three stops. */
+const then = 3;
+---
+
+<FbSlide id="fb-spectrum" label="The full-stack builder" tone="night" pages={3} folio="05 – 07" class="fb-spec">
+  <p class="fb-kicker" style={at({ col: 1, span: 6, top: 0 })}>The full-stack builder</p>
+
+  <h2 class="fb-head" style={at({ col: 1, span: 12, top: 2 })} data-reveal>
+    <span class="mag-line"><span>We used to hire</span></span>
+    <span class="mag-line"><span>product designers</span></span>
+  </h2>
+
+  <p class="fb-dek" style={at({ col: 14, span: 6, top: 3 })} data-reveal>
+    A little research, then design, then hand it over. Now you need all of it, from the first
+    interview to the production deploy.
+  </p>
+
+  <p class="fb-spec_how fb-kicker" style={at({ col: 21, span: 4, top: 3 })}>
+    Hover a stop for a story. Click it to ask about it.
+  </p>
+
+  <div class="fb-spec_band" style={at({ col: 1, span: 36, top: 11, rows: 13 })}>
+    <div class="fb-spec_brackets" aria-hidden="true">
+      <span class="fb-spec_then" style={`--n: ${then}; --of: ${spectrum.length}`}>Then: the job</span>
+      <span class="fb-spec_now">Now: all of it</span>
+    </div>
+    <div class="fb-spec_line" aria-hidden="true"></div>
+    <ol class="fb-spec_stops">
+      {
+        spectrum.map((stop, i) => (
+          <li class="fb-spec_stop" data-reveal>
+            <a
+              class:list={["fb-spec_link", { "is-deep": stop.deep, "is-then": i < then }]}
+              href="#spread-fb-contact"
+              data-stories={JSON.stringify(stop.stories)}
+              data-ask={stop.stories[0]}
+            >
+              <span class="fb-spec_dot" aria-hidden="true"></span>
+              <span class="fb-spec_num">{String(i + 1).padStart(2, "0")}</span>
+              <span class="fb-spec_name">{stop.name}</span>
+              <span class="fb-spec_depth">{stop.deep ? "Deep" : "Solid"}</span>
+              <span class="fb-spec_card">
+                <span class="fb-spec_ask">Ask me about the time I&hellip;</span>
+                <span class="fb-spec_story" aria-live="polite">{stop.stories[0]}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-spec_how {
+      color: var(--_fg);
+      opacity: 0.6;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .fb-spec_brackets,
+    .fb-spec_line {
+      display: none;
+    }
+
+    .fb-spec_stops {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-left: 0.25rem solid var(--mag-accent);
+    }
+
+    .fb-spec_link {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      gap: 0.2em 0.8em;
+      padding: 1em 0 1em 1em;
+      border-bottom: 0.0625rem solid var(--_rule);
+    }
+
+    .fb-spec_dot {
+      display: none;
+    }
+
+    .fb-spec_num,
+    .fb-spec_depth {
+      font-family: var(--mag-mono);
+      font-size: 2.6cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .fb-spec_name {
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 8cqw;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .fb-spec_card {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 0.2em;
+      font-family: var(--mag-serif);
+      font-size: 3.8cqw;
+      line-height: 1.3;
+    }
+
+    .fb-spec_ask {
+      font-family: var(--mag-mono);
+      font-size: 0.7em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .fb-spec_story {
+      transition:
+        opacity 220ms ease,
+        filter 220ms ease;
+      &.is-swap {
+        opacity: 0;
+        filter: blur(0.3em);
+      }
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      /* The band runs off both edges of the slide: the job is wider than the page */
+      .fb-spec_band {
+        position: relative;
+        margin-inline: -5cqh;
+        height: 100%;
+      }
+
+      .fb-spec_line {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 6.5cqh;
+        height: 1.6cqh;
+        background: linear-gradient(90deg, var(--mag-blush), var(--mag-salmon) 18%, var(--mag-accent) 45%, var(--mag-red) 75%, var(--mag-crimson));
+      }
+
+      .fb-spec_brackets {
+        display: block;
+        position: absolute;
+        inset: 0 0 auto;
+        height: 5cqh;
+        font-family: var(--mag-mono);
+        font-size: 1.1cqh;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        & > span {
+          position: absolute;
+          padding: 0 0.8cqh;
+          border: 0.0625rem solid currentcolor;
+          border-bottom: 0;
+          line-height: 3cqh;
+        }
+      }
+
+      .fb-spec_then {
+        left: 5cqh;
+        width: calc((100% - 10cqh) * var(--n) / var(--of));
+        top: 1.6cqh;
+        height: calc(100% - 1.6cqh);
+        color: var(--mag-blush);
+      }
+
+      .fb-spec_now {
+        left: 5cqh;
+        right: 5cqh;
+        top: -2cqh;
+        height: calc(100% + 2cqh);
+        color: var(--mag-accent);
+        text-align: right;
+      }
+
+      .fb-spec_stops {
+        position: absolute;
+        inset: 0 5cqh;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        border: 0;
+      }
+
+      .fb-spec_stop {
+        position: relative;
+      }
+
+      .fb-spec_link {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8cqh;
+        height: 100%;
+        padding: 5.3cqh 2cqh 0 0;
+        border: 0;
+        &:hover,
+        &:focus-visible {
+          outline: none;
+          & .fb-spec_dot {
+            scale: 1.5;
+            background-color: #fff;
+          }
+          & .fb-spec_card {
+            opacity: 1;
+            translate: 0 0;
+          }
+          & .fb-spec_name {
+            color: var(--mag-accent);
+          }
+        }
+      }
+
+      .fb-spec_dot {
+        display: block;
+        width: 4cqh;
+        height: 4cqh;
+        margin-bottom: 2cqh;
+        border-radius: 50%;
+        border: 0.5cqh solid var(--mag-night);
+        background-color: var(--mag-night);
+        box-shadow: inset 0 0 0 0.3cqh #f4efe7;
+        transition:
+          scale var(--hover-duration) var(--hover-ease),
+          background-color var(--hover-duration) var(--hover-ease);
+        .is-deep & {
+          background-color: #f4efe7;
+        }
+      }
+
+      .fb-spec_num,
+      .fb-spec_depth {
+        font-size: 1.1cqh;
+      }
+
+      .fb-spec_name {
+        font-size: 4.6cqh;
+        transition: color var(--hover-duration) var(--hover-ease);
+      }
+
+      .fb-spec_card {
+        margin-top: auto;
+        width: 100%;
+        min-height: 16cqh;
+        padding: 1.6cqh;
+        background-color: #f4efe7;
+        color: var(--mag-ink);
+        font-size: 1.7cqh;
+        opacity: 0.12;
+        translate: 0 1cqh;
+        transition:
+          opacity var(--hover-duration) var(--hover-ease),
+          translate var(--hover-duration) var(--hover-ease);
+      }
+    }
+  }
+</style>
+
+<script>
+  // Hovering a stop cycles through its stories; clicking asks about the one showing
+  document.querySelectorAll<HTMLAnchorElement>(".fb-spec_link").forEach((link) => {
+    const stories: string[] = JSON.parse(link.dataset.stories ?? "[]");
+    const out = link.querySelector<HTMLElement>(".fb-spec_story")!;
+    let i = 0;
+    let timer = 0;
+    const show = (next: number) => {
+      out.classList.add("is-swap");
+      window.setTimeout(() => {
+        i = next % stories.length;
+        out.textContent = stories[i];
+        link.dataset.ask = stories[i];
+        out.classList.remove("is-swap");
+      }, 220);
+    };
+    const start = () => {
+      if (stories.length < 2 || timer) return;
+      timer = window.setInterval(() => show(i + 1), 2400);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+    };
+    link.addEventListener("pointerenter", start);
+    link.addEventListener("focus", start);
+    link.addEventListener("pointerleave", stop);
+    link.addEventListener("blur", stop);
+  });
+</script>

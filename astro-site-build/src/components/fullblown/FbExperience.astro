@@ -1,0 +1,75 @@
+---
+import FbSlide from "./FbSlide.astro";
+import FbNote from "./FbNote.astro";
+import { at } from "./grid.ts";
+---
+
+<FbSlide id="fb-experience" label="What does experience buy you?" tone="accent" folio="10" class="fb-exp">
+  <p class="fb-kicker" style={at({ col: 1, span: 6, top: 0 })}>The receipt</p>
+
+  <h2 class="fb-head" style={at({ col: 1, span: 7, top: 2 })} data-reveal>
+    <span class="mag-line"><span>What does</span></span>
+    <span class="mag-line"><span>experience</span></span>
+    <span class="mag-line"><span>buy you<span class="fb-script">?</span></span></span>
+  </h2>
+
+  <blockquote class="fb-pull fb-exp_pull" style={at({ col: 8, span: 5, top: 3 })} data-reveal>
+    &ldquo;AI makes the first draft cheap. Experience tells you which draft to keep.&rdquo;
+    <cite>The candidate</cite>
+  </blockquote>
+
+  <article class="fb-exp_item fb-rule" style={at({ col: 1, span: 3, bottom: 0, rows: 9 })} data-reveal>
+    <span class="fb-exp_n">1</span>
+    <h3 class="fb-sub">The right questions</h3>
+    <p class="fb-body">The ones that save a quarter, asked in the first week instead of the last.</p>
+  </article>
+
+  <article class="fb-exp_item fb-rule" style={at({ col: 4, span: 3, bottom: 0, rows: 9 })} data-reveal>
+    <span class="fb-exp_n">2</span>
+    <h3 class="fb-sub">Judgment</h3>
+    <p class="fb-body">
+      Knowing what's worth building, and what to <FbNote tip="Not nine options, test, iterate. The best bet, shipped, then learned from.">say no to</FbNote>. The part AI can't do for you.
+    </p>
+  </article>
+
+  <article class="fb-exp_item fb-rule" style={at({ col: 7, span: 3, bottom: 0, rows: 9 })} data-reveal>
+    <span class="fb-exp_n">3</span>
+    <h3 class="fb-sub">The right assumptions, faster</h3>
+    <p class="fb-body">Enough patterns seen that the first guess is usually close, and the wrong ones get caught early.</p>
+  </article>
+
+  <article class="fb-exp_item fb-rule" style={at({ col: 10, span: 3, bottom: 0, rows: 9 })} data-reveal>
+    <span class="fb-exp_n">4</span>
+    <h3 class="fb-sub">Up to speed on anything</h3>
+    <p class="fb-body">New domain, new stack, new team. Spinning up fast is a skill, and it compounds with every product.</p>
+  </article>
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-exp_pull {
+      text-align: left;
+      color: var(--mag-night);
+      font-style: italic;
+    }
+
+    .fb-exp_n {
+      display: block;
+      font-family: var(--mag-serif);
+      font-style: italic;
+      font-size: 14cqw;
+      line-height: 0.9;
+      color: #fff;
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-exp_n {
+        font-size: 8cqh;
+      }
+
+      .fb-exp_pull {
+        font-size: 4.2cqh;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import FbSlide from "./FbSlide.astro";
+import FbNote from "./FbNote.astro";
+import { at } from "./grid.ts";
+
+const cols = [
+  {
+    n: "01",
+    head: "Learn it on the side",
+    body: "Nobody assigns you the new thing. You find it, poke at it, and break it on a Sunday, long before it shows up in a roadmap.",
+  },
+  {
+    n: "02",
+    head: "Apply it at work",
+    body: "Then it earns its place on a real problem, with real people on the other end. That's where a toy turns into a tool, or gets thrown out.",
+  },
+  {
+    n: "03",
+    head: "Keep it at home",
+    body: "And it never quite switches off. The same itch plans the week, sorts the notes and fixes whatever's annoying the household this month.",
+  },
+];
+---
+
+<FbSlide id="fb-curious" label="Curiosity is the best skill set you can have" tone="slate" folio="09" class="fb-curious">
+  <p class="fb-kicker" style={at({ col: 1, span: 6, top: 0 })}>Continued from the advertisement</p>
+
+  <h2 class="fb-head" style={at({ col: 1, span: 8, top: 2 })} data-reveal>
+    <span class="mag-line"><span>Curiosity is</span></span>
+    <span class="mag-line"><span>the best skill set</span></span>
+    <span class="mag-line"><span>you can have</span></span>
+  </h2>
+
+  <blockquote class="fb-pull fb-curious_pull" style={at({ col: 9, span: 4, top: 3 })} data-reveal>
+    &ldquo;When a new tool lands, I've usually broken it by Sunday night.&rdquo;
+    <cite>Which is how you learn what it's good for</cite>
+  </blockquote>
+
+  {
+    cols.map((col, i) => (
+      <article class="fb-curious_col fb-rule" style={at({ col: 1 + i * 4, span: 4, bottom: 0, rows: 8 })} data-reveal>
+        <span class="fb-curious_n">{col.n}</span>
+        <h3 class="fb-sub">{col.head}</h3>
+        <div class="fb-body">
+          <p>
+            {col.body}
+            {i === 0 && (
+              <>
+                {" "}
+                <FbNote tip="This magazine is one of those side projects: Astro, GSAP and Lenis, designed and built by hand.">
+                  Like this magazine.
+                </FbNote>
+              </>
+            )}
+          </p>
+        </div>
+      </article>
+    ))
+  }
+</FbSlide>
+
+<style is:global>
+  @layer components {
+    .fb-curious_pull {
+      text-align: left;
+      color: var(--mag-salmon);
+    }
+
+    .fb-curious_n {
+      display: block;
+      margin-bottom: 0.2em;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: 12cqw;
+      line-height: 0.85;
+      color: var(--mag-salmon);
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+      .fb-curious_col {
+        padding-right: 2cqh;
+      }
+
+      .fb-curious_n {
+        font-size: 6cqh;
+      }
+    }
+  }
+</style>

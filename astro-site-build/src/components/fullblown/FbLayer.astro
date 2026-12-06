@@ -1,0 +1,305 @@
+---
+import { torn } from "./tear.ts";
+---
+
+<!-- Did you know? card, typed out next to a highlight -->
+<div class="fb-tip" id="fb-tip" role="tooltip" data-fb-tip>
+  <p class="fb-tip_label">Did you know?</p>
+  <p class="fb-tip_text"><span data-fb-tip-text></span><span class="fb-tip_caret"></span></p>
+  <p class="fb-tip_hint" data-fb-tip-hint>Click for the full story</p>
+</div>
+
+<!-- The torn-off sheet: more detail, without burying it on the page -->
+<div class="fb-sheet" data-fb-sheet hidden>
+  <div class="fb-sheet_scrim" data-fb-close></div>
+  <div class="fb-sheet_shadow" data-fb-sheet-paper>
+    <div
+      class="fb-sheet_paper mag-grain"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="fb-sheet-title"
+      style={`clip-path: ${torn({ edge: "top", teeth: 64, depth: 1.1 })}`}
+      data-lenis-prevent
+    >
+      <button class="fb-sheet_close" type="button" aria-label="Close" data-fb-close>&times;</button>
+      <p class="fb-sheet_kicker">Torn from the margin</p>
+      <h2 class="fb-sheet_title" id="fb-sheet-title" data-fb-sheet-title></h2>
+      <p class="fb-sheet_body" data-fb-sheet-body></p>
+      <a class="fb-sheet_ask" href="#spread-fb-contact" data-fb-sheet-ask>Ask me about it &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @layer components {
+    .fb-tip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 75;
+      width: min(19rem, calc(100vw - 2rem));
+      padding: 0.85rem 1rem 0.9rem;
+      background-color: var(--mag-night);
+      color: #f4efe7;
+      border-radius: 0.375rem;
+      box-shadow: 0 1rem 2.4rem -0.8rem rgb(0 0 0 / 0.5);
+      pointer-events: none;
+      opacity: 0;
+      translate: 0 0.4rem;
+      transition:
+        opacity 180ms ease,
+        translate 180ms ease;
+      &.is-on {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .fb-tip_label {
+      margin: 0 0 0.4rem;
+      font-family: var(--mag-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .fb-tip_text {
+      margin: 0;
+      font-family: var(--mag-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .fb-tip_caret {
+      display: inline-block;
+      width: 0.5em;
+      height: 1em;
+      margin-left: 0.1em;
+      vertical-align: -0.15em;
+      background-color: var(--mag-accent);
+      animation: fb-blink 0.9s steps(1) infinite;
+    }
+
+    .fb-tip_hint {
+      margin: 0.6rem 0 0;
+      font-family: var(--mag-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    @keyframes fb-blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Sheet */
+    .fb-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .fb-sheet_scrim {
+      position: absolute;
+      inset: 0;
+      background-color: rgb(20 18 17 / 0.45);
+    }
+
+    .fb-sheet_shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -1rem;
+      width: min(40rem, calc(100vw - 1.5rem));
+      translate: -50% 0;
+      filter: drop-shadow(0 -0.6rem 1.6rem rgb(0 0 0 / 0.3));
+    }
+
+    .fb-sheet_paper {
+      --_grain: 0.25;
+      position: relative;
+      max-height: 70vh;
+      overflow: auto;
+      padding: 3rem 2rem 3.4rem;
+      background-color: #f7f2e9;
+      color: var(--mag-ink);
+    }
+
+    .fb-sheet_close {
+      position: absolute;
+      right: 1rem;
+      top: 1.6rem;
+      z-index: 4;
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .fb-sheet_kicker {
+      margin: 0 0 0.5rem;
+      font-family: var(--mag-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mag-accent);
+    }
+
+    .fb-sheet_title {
+      margin: 0 0 0.8rem;
+      font-family: var(--mag-condensed);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .fb-sheet_body {
+      margin: 0;
+      font-family: var(--mag-serif);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .fb-sheet_ask {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding-top: 0.6rem;
+      border-top: 0.0625rem solid currentcolor;
+      font-family: var(--mag-sans);
+      font-weight: 600;
+      transition: color var(--hover-duration) var(--hover-ease);
+      &:hover {
+        color: var(--mag-accent);
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Did you know? card
+  const tip = document.querySelector<HTMLElement>("[data-fb-tip]")!;
+  const tipText = tip.querySelector<HTMLElement>("[data-fb-tip-text]")!;
+  const tipHint = tip.querySelector<HTMLElement>("[data-fb-tip-hint]")!;
+  let typing = 0;
+
+  const place = (note: HTMLElement) => {
+    const box = note.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    const x = Math.min(Math.max(16, box.left + box.width / 2 - w / 2), innerWidth - w - 16);
+    const above = box.top - h - 12;
+    const y = above > 16 ? above : box.bottom + 12;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  };
+
+  const showTip = (note: HTMLElement) => {
+    const text = note.dataset.tip ?? "";
+    tipHint.hidden = !note.dataset.more;
+    clearInterval(typing);
+    tipText.textContent = reduced ? text : "";
+    // Size for the full text first so the card doesn't jump while it types
+    tipText.textContent = text;
+    place(note);
+    tip.classList.add("is-on");
+    if (reduced) return;
+    let i = 0;
+    tipText.textContent = "";
+    typing = window.setInterval(() => {
+      i += 2;
+      tipText.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(typing);
+    }, 18);
+  };
+
+  const hideTip = () => {
+    clearInterval(typing);
+    tip.classList.remove("is-on");
+  };
+
+  // Torn sheet
+  const sheet = document.querySelector<HTMLElement>("[data-fb-sheet]")!;
+  const paper = sheet.querySelector<HTMLElement>("[data-fb-sheet-paper]")!;
+  const sheetTitle = sheet.querySelector<HTMLElement>("[data-fb-sheet-title]")!;
+  const sheetBody = sheet.querySelector<HTMLElement>("[data-fb-sheet-body]")!;
+  const sheetAsk = sheet.querySelector<HTMLAnchorElement>("[data-fb-sheet-ask]")!;
+  let opener: HTMLElement | null = null;
+  let openedAt = 0;
+
+  const openSheet = (note: HTMLElement) => {
+    opener = note;
+    hideTip();
+    sheetTitle.textContent = note.dataset.title ?? note.textContent ?? "";
+    sheetBody.textContent = note.dataset.more ?? "";
+    sheetAsk.hidden = !note.dataset.ask;
+    sheetAsk.dataset.ask = note.dataset.ask ?? "";
+    sheet.hidden = false;
+    openedAt = window.scrollY;
+    if (!reduced) {
+      gsap.fromTo(paper, { yPercent: 110, rotate: -2.5 }, { yPercent: 0, rotate: 0, duration: 0.7, ease: "back.out(1.2)" });
+      gsap.fromTo(sheet.querySelector(".fb-sheet_scrim"), { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    }
+    sheet.querySelector<HTMLElement>(".fb-sheet_close")?.focus({ preventScroll: true });
+  };
+
+  const closeSheet = () => {
+    if (sheet.hidden) return;
+    const done = () => {
+      sheet.hidden = true;
+      opener?.focus({ preventScroll: true });
+    };
+    if (reduced) return done();
+    gsap.to(paper, { yPercent: 110, rotate: 2, duration: 0.4, ease: "power2.in", onComplete: done });
+  };
+
+  document.querySelectorAll<HTMLElement>(".fb-note").forEach((note) => {
+    note.addEventListener("pointerenter", () => showTip(note));
+    note.addEventListener("pointerleave", hideTip);
+    note.addEventListener("focus", () => showTip(note));
+    note.addEventListener("blur", hideTip);
+    const act = () => (note.dataset.more ? openSheet(note) : showTip(note));
+    note.addEventListener("click", act);
+    note.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        act();
+      }
+    });
+  });
+
+  sheet.querySelectorAll("[data-fb-close]").forEach((el) => el.addEventListener("click", closeSheet));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeSheet();
+  });
+  // Scrolling the page away puts the sheet back
+  window.addEventListener("scroll", () => {
+    if (!sheet.hidden && Math.abs(window.scrollY - openedAt) > 120) closeSheet();
+  });
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // Any "ask me" link pre-fills the mail-in form
+  document.addEventListener("click", (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLElement>("[data-ask]:not(.fb-note)");
+    if (!link?.dataset.ask) return;
+    document.dispatchEvent(new CustomEvent("fb:ask", { detail: { text: link.dataset.ask } }));
+    if (link === sheetAsk) {
+      sheet.hidden = true;
+    }
+  });
+</script>
