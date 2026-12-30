@@ -28,33 +28,3 @@
 .mission-demo__lead a[aria-current="page"] {
   opacity: 1;
 }
-
-/* Tall root + sticky stage, like the real stories section. */
-.mission-demo__stories {
-  height: 200vh;
-  background: #f4efe7;
-}
-
-.mission-demo__stories-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-left: 5vw;
-}
-
-.mission-demo__card {
-  flex: none;
-  display: flex;
-  align-items: flex-end;
-  width: min(70vw, 22rem);
-  height: 60vh;
-  padding: 1rem;
-  background: #e6e0d5;
-  font-family: var(--font-pp-neue-corp-compact), sans-serif;
-  font-size: 1.75rem;
-  text-transform: uppercase;
-  color: #000;
-}

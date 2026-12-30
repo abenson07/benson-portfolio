@@ -1,12 +1,13 @@
 import Link from "next/link";
 
 import { HomePageShell } from "@/components/home/home-page-shell";
+import { StoriesSection } from "@/components/home/stories-section";
 
 import { MissionSection } from "./mission-section";
 import { MISSION_VARIANTS, type MissionVariant } from "./variants";
 import "./mission-demo.css";
 
-/** Preview page only: stand-ins for the hero above and the stories below. */
+/** Preview page only: a stand-in for the hero above, the real stories below. */
 export function MissionDemo({ variant }: { variant: MissionVariant }) {
   return (
     <HomePageShell>
@@ -27,23 +28,7 @@ export function MissionDemo({ variant }: { variant: MissionVariant }) {
         </nav>
         <span>Scroll</span>
       </header>
-      <MissionSection variant={variant} next={<StoriesPlaceholder />} />
+      <MissionSection variant={variant} next={<StoriesSection leadIn={1} />} />
     </HomePageShell>
-  );
-}
-
-function StoriesPlaceholder() {
-  return (
-    <div className="mission-demo__stories">
-      <div className="mission-demo__stories-stage">
-        {["Lessons from experience", "Work that shipped", "Story three"].map(
-          (title) => (
-            <div key={title} className="mission-demo__card">
-              {title}
-            </div>
-          ),
-        )}
-      </div>
-    </div>
   );
 }

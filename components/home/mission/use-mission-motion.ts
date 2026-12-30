@@ -66,11 +66,10 @@ export function useMissionMotion({
       });
 
       if (variant === "reveal" || variant === "ghost") {
-        timeline.fromTo(
-          splits[0].chars,
-          { opacity: variant === "ghost" ? GHOST_OPACITY : 0 },
-          { opacity: 1, stagger: CHAR_STAGGER },
-        );
+        gsap.set(splits[0].chars, {
+          opacity: variant === "ghost" ? GHOST_OPACITY : 0,
+        });
+        timeline.to(splits[0].chars, { opacity: 1, stagger: CHAR_STAGGER });
       } else {
         splits.slice(1).forEach((split) => {
           gsap.set(split.chars, { opacity: 0 });
