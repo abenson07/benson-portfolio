@@ -1,7 +1,5 @@
-import { heroHighlights } from "@/content/hero-highlights";
-
 import { HeadlineScrollSection } from "./headline-scroll-section";
-import { HeroStage } from "./hero-stage";
+import { Hero } from "./hero/hero";
 import { HomePageShell } from "./home-page-shell";
 import { RevealFooter } from "./reveal-footer";
 import { TearTransition } from "./tear-transition";
@@ -12,9 +10,9 @@ import { WorkGallerySection } from "./work-gallery-section";
 export function HomePage() {
   return (
     <HomePageShell>
-      <section className="home-hero-section" data-figma-node="3051:41159">
+      <section className="home-hero-section" data-figma-node="3536:53115">
         <div className="home-hero-section__masked">
-          <HeroStage highlights={heroHighlights} />
+          <Hero />
         </div>
         <TearTransition variant="hero" />
       </section>
