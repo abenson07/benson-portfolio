@@ -132,42 +132,30 @@
 }
 
 .hero__flip {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  justify-items: center;
   white-space: pre;
 }
 
-/* Without the animation (reduced motion), only the disciplines show. */
-.hero__card {
-  display: inline-block;
+.hero__line {
+  grid-area: 1 / 1;
   line-height: 1.2;
 }
 
-.hero__face {
+.hero__char {
   display: inline-block;
 }
 
-.hero__face--front {
+/* Without the animation (reduced motion), only the disciplines show. */
+.hero__line--role {
   display: none;
 }
 
-.is-flipping .hero__card {
-  position: relative;
-  height: 1.2em;
+.is-flipping .hero__line--role {
+  display: block;
 }
 
-.is-flipping .hero__face {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-}
-
-.is-flipping .hero__face--front {
-  display: inline-block;
-}
-
-.is-flipping .hero__face--back {
+.is-flipping .hero__line--disciplines .hero__char {
   visibility: hidden;
 }
 

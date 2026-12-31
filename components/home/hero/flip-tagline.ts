@@ -1,61 +1,57 @@
 import gsap from "gsap";
 
-// The role holds, then each letter turns over in sequence, left to right.
+// The role holds, then the letters turn over in a sweep from left to right.
 const ROLE_HOLD = 2.2;
 const HALF_TURN = 0.28;
-const LETTER_STAGGER = 0.025;
+const SWEEP = 0.9;
 
 /**
- * Each card turns on its vertical axis until edge-on, then comes back round
- * showing the discipline letter. Returns a cleanup function.
+ * Each role letter turns on its vertical axis until edge-on, then the
+ * discipline letters at that spot come round. Returns a cleanup function.
  */
 export function flipTagline(flip: HTMLElement): () => void {
   let cancelled = false;
   let context: gsap.Context | undefined;
 
-  // Stacks both faces and hides the back until the letter widths are known.
+  // Shows the role line and hides the disciplines until the sweep.
   flip.classList.add("is-flipping");
 
   void document.fonts.ready.then(() => {
     if (cancelled) return;
 
     context = gsap.context(() => {
+      const { left, width } = flip.getBoundingClientRect();
+      const chars = (name: string) =>
+        Array.from(
+          flip.querySelectorAll<HTMLElement>(
+            `[data-hero-line="${name}"] .hero__char`,
+          ),
+        );
+      // Timing follows position, so both lines turn together where they overlap.
+      const startFor = (char: HTMLElement) => {
+        const box = char.getBoundingClientRect();
+        return ((box.left + box.width / 2 - left) / width) * SWEEP;
+      };
       const timeline = gsap.timeline({ delay: ROLE_HOLD });
 
-      flip.querySelectorAll<HTMLElement>("[data-hero-card]").forEach((card, i) => {
-        const [front, back] = Array.from(card.children) as HTMLElement[];
-        const frontWidth = front.offsetWidth;
-        const backWidth = back.offsetWidth;
-        const at = i * LETTER_STAGGER;
+      chars("role").forEach((char) => {
+        const at = startFor(char);
+        gsap.set(char, { transformPerspective: 400, rotationY: 0 });
+        timeline
+          .to(char, { rotationY: 90, duration: HALF_TURN, ease: "power1.in" }, at)
+          .set(char, { visibility: "hidden" }, at + HALF_TURN);
+      });
 
-        // Widths are in em so they keep up when the type resizes.
-        const fontSize = parseFloat(getComputedStyle(card).fontSize);
-        gsap.set(card, { width: `${frontWidth / fontSize}em` });
-        gsap.set(front, { transformPerspective: 400, rotationY: 0 });
-        gsap.set(back, {
+      chars("disciplines").forEach((char) => {
+        const at = startFor(char) + HALF_TURN;
+        gsap.set(char, {
           transformPerspective: 400,
           rotationY: -90,
           visibility: "hidden",
         });
-
         timeline
-          .to(
-            card,
-            {
-              width: `${backWidth / fontSize}em`,
-              duration: HALF_TURN * 2,
-              ease: "power1.inOut",
-            },
-            at,
-          )
-          .to(front, { rotationY: 90, duration: HALF_TURN, ease: "power1.in" }, at)
-          .set(front, { visibility: "hidden" }, at + HALF_TURN)
-          .set(back, { visibility: "visible" }, at + HALF_TURN)
-          .to(
-            back,
-            { rotationY: 0, duration: HALF_TURN, ease: "power1.out" },
-            at + HALF_TURN,
-          );
+          .set(char, { visibility: "visible" }, at)
+          .to(char, { rotationY: 0, duration: HALF_TURN, ease: "power1.out" }, at);
       });
     }, flip);
   });
