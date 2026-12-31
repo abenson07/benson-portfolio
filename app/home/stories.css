@@ -70,20 +70,82 @@
   border-radius: calc(8 * var(--u));
   overflow: hidden;
   background: #e8e3da;
+  transition: opacity 0.35s ease;
+}
+
+/* Hovering or focusing one card dims the rest. */
+.stories__track:has(.stories__card:is(:hover, :focus-visible))
+  .stories__card:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .stories__card-image {
   object-fit: cover;
 }
 
-.stories__card-title {
+.stories__card--image {
+  color: #f4efe7;
+}
+
+/* Keeps the text readable over photos. */
+.stories__card--image::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+}
+
+.stories__card-content {
   position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.stories__card-title {
   width: calc(254 * var(--u));
   margin: 0;
   font-family: var(--font-pp-neue-corp-condensed), "Arial Black", sans-serif;
   font-size: calc(42.75 * var(--u));
   line-height: 0.8;
   text-transform: uppercase;
+}
+
+/* Grows from nothing, which pushes the title up as the text fades in. */
+.stories__card-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.stories__card-description {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: 1.25;
+}
+
+.stories__card-description::before {
+  content: "";
+  display: block;
+  height: calc(14 * var(--u));
+}
+
+.stories__card:is(:hover, :focus-visible) .stories__card-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* No hover on touch screens, so the text is always there. */
+@media (hover: none) {
+  .stories__card-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 
 .stories__body {
@@ -130,5 +192,12 @@
     width: auto;
     margin-top: 1.5rem;
     max-width: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories__card,
+  .stories__card-reveal {
+    transition: none;
   }
 }
