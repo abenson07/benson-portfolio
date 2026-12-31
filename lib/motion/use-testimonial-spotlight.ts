@@ -205,7 +205,14 @@ export function useTestimonialSpotlight({
       )
       .fromTo(
         select(".testimonial-spotlight__person"),
-        { opacity: 0, xPercent: 6, filter: "blur(14px)" },
+        {
+          opacity: 0,
+          // Comes in from whichever side the photo sits on.
+          xPercent: incoming.matches(".testimonial-spotlight__slide--photo-left")
+            ? -6
+            : 6,
+          filter: "blur(14px)",
+        },
         {
           opacity: 1,
           xPercent: 0,

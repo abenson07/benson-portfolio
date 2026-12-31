@@ -83,7 +83,7 @@ export function TestimonialSpotlightSection() {
       className={`testimonial-spotlight ${mono.variable}`}
       aria-roledescription="carousel"
       aria-label="Testimonials"
-      data-figma-node="3541:102524"
+      data-figma-node="3541:74851"
       data-footer-reset
     >
       <div
@@ -98,8 +98,6 @@ export function TestimonialSpotlightSection() {
           pointerHandlers.onPointerLeave();
         }}
       >
-        <div className="testimonial-spotlight__panel" />
-
         {slides.map((slide, slideIndex) => {
           const [, role, year] = slide.title.match(/^(.*?)\s*(\d{4})?$/) ?? [];
           const large = LARGE_PHOTOS[slide.id];
@@ -107,10 +105,20 @@ export function TestimonialSpotlightSection() {
           return (
             <div
               key={slide.id}
-              className="testimonial-spotlight__slide"
+              // The photo alternates sides from one person to the next.
+            className={`testimonial-spotlight__slide testimonial-spotlight__slide--photo-${slideIndex % 2 ? "left" : "right"}`}
               aria-hidden={slideIndex !== index}
             >
-              <div className="testimonial-spotlight__text">
+              <div className="testimonial-spotlight__frame">
+              <Image
+                src="/testimonials/library.webp"
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 58vw"
+              />
+            </div>
+
+            <div className="testimonial-spotlight__text">
                 <Quote quote={slide.quote} emphasis={slide.emphasis} />
                 <div className="testimonial-spotlight__meta">
                   <p className="testimonial-spotlight__name">{slide.name}</p>
