@@ -13,6 +13,9 @@ import { VaultSection } from "./vault-section";
 /** Text animation for the mission statement; see ./mission/variants.ts. */
 const MISSION_VARIANT: MissionVariant = "ghost";
 
+/** "More Soon" is hidden for now; flip to bring it back. */
+const SHOW_MORE_SOON: boolean = false;
+
 export function HomePage() {
   return (
     <HomePageShell>
@@ -28,16 +31,18 @@ export function HomePage() {
       />
       <div className="home-gallery-vault">
         <PillarsSection />
-        <VaultSection
-          support="15 years of experience doesn't fit on one page"
-          heading="MORE SOON"
-          headingHref="/work"
-          cta="Watch This Space"
-          figmaNode="3051:39501"
-          supportFigmaNode="3051:40790"
-          headingFigmaNode="3051:40789"
-          ctaFigmaNode="3051:40791"
-        />
+        {SHOW_MORE_SOON ? (
+          <VaultSection
+            support="15 years of experience doesn't fit on one page"
+            heading="MORE SOON"
+            headingHref="/work"
+            cta="Watch This Space"
+            figmaNode="3051:39501"
+            supportFigmaNode="3051:40790"
+            headingFigmaNode="3051:40789"
+            ctaFigmaNode="3051:40791"
+          />
+        ) : null}
       </div>
       <TestimonialSpotlightSection />
       <PreFooterSection />
