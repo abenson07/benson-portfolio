@@ -28,8 +28,7 @@ export const pillars: Pillar[] = [
         href: "/work/analyze",
         title: "Scroll and awe",
         blurb: "How intentionally designed salesware became a fan favorite",
-        // TODO: swap for the Figma photo (node 3536:53039).
-        image: "/case-studies/Analyze 08.png",
+        image: "/home/pillars/designer.png",
       },
       {
         href: "/work/eclipse-rx",
