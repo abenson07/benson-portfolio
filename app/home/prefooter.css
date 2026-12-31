@@ -40,9 +40,9 @@
 .prefooter__shot--middle { left: 25.65%; top: 7.59%; rotate: 3.68deg; }
 .prefooter__shot--back { left: 50.02%; top: 6.92%; rotate: -4.65deg; }
 
-.prefooter__archive:hover .prefooter__shot--front,
+.prefooter__shot--front:hover,
 .prefooter__archive:focus-visible .prefooter__shot--front { translate: -1% -2%; }
-.prefooter__archive:hover .prefooter__shot--back,
+.prefooter__shot--back:hover,
 .prefooter__archive:focus-visible .prefooter__shot--back { translate: 1% -1%; }
 
 .prefooter__image {
@@ -72,6 +72,7 @@
 
 .prefooter__label--archive {
   position: absolute;
+  pointer-events: none;
   left: 2.16%;
   bottom: calc(10.11% + 3.3cqw);
   white-space: nowrap;

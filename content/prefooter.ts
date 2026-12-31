@@ -2,7 +2,7 @@ export const prefooter = {
   archive: {
     label: "Explore the archive",
     href: "/work",
-    /** Cycled through on hover. */
+    /** Each card steps to the next one when the mouse enters it. */
     screenshots: [
       "/work/analyze.png",
       "/work/eclipse-rx.png",

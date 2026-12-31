@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 import { prefooter } from "@/content/prefooter";
 import { useScreenshotCycle } from "@/lib/motion/use-screenshot-cycle";
@@ -11,10 +12,53 @@ import "@/app/home/prefooter.css";
 /** Back to front, so the front card paints last. */
 const STACK = ["back", "middle", "front"] as const;
 
+type ArchiveShotProps = {
+  position: (typeof STACK)[number];
+  /** Where this card starts in the list, so no two rest on the same image. */
+  initialIndex: number;
+  /** Keyboard stand-in for hover. */
+  focused: boolean;
+};
+
+function ArchiveShot({ position, initialIndex, focused }: ArchiveShotProps) {
+  const { screenshots } = prefooter.archive;
+  const { current, advance, markLoaded, isNeeded } = useScreenshotCycle(
+    screenshots,
+    initialIndex,
+  );
+
+  useEffect(() => {
+    if (focused) advance();
+  }, [focused, advance]);
+
+  return (
+    <span
+      className={`prefooter__shot prefooter__shot--${position}`}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") advance();
+      }}
+    >
+      {screenshots.map((src, index) =>
+        isNeeded(index) ? (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 90vw, 30vw"
+            className="prefooter__image"
+            data-active={index === current}
+            onLoad={() => markLoaded(src)}
+          />
+        ) : null,
+      )}
+    </span>
+  );
+}
+
 export function PreFooterSection() {
-  const { screenshots, label, href } = prefooter.archive;
-  const { step, armed, start, stop, markLoaded } =
-    useScreenshotCycle(screenshots);
+  const { label, href } = prefooter.archive;
+  const [focused, setFocused] = useState(false);
 
   return (
     <section className="prefooter" data-figma-node="3541:102537">
@@ -22,41 +66,19 @@ export function PreFooterSection() {
         <Link
           href={href}
           className="prefooter__archive"
-          onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") start();
-          }}
-          onPointerLeave={stop}
-          onFocus={start}
-          onBlur={stop}
+          onFocus={(event) =>
+            setFocused(event.currentTarget.matches(":focus-visible"))
+          }
+          onBlur={() => setFocused(false)}
         >
-          {STACK.map((position, depth) => {
-            // Each card sits a different distance along the list.
-            const offset = STACK.length - 1 - depth;
-            const current = (step + offset) % screenshots.length;
-
-            return (
-              <span
-                key={position}
-                className={`prefooter__shot prefooter__shot--${position}`}
-              >
-                {screenshots.map((src, index) =>
-                  // Only the resting frame loads until someone shows interest.
-                  armed || index === offset ? (
-                    <Image
-                      key={src}
-                      src={src}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 90vw, 30vw"
-                      className="prefooter__image"
-                      data-active={index === current}
-                      onLoad={() => markLoaded(src)}
-                    />
-                  ) : null,
-                )}
-              </span>
-            );
-          })}
+          {STACK.map((position, depth) => (
+            <ArchiveShot
+              key={position}
+              position={position}
+              initialIndex={STACK.length - 1 - depth}
+              focused={focused && position === "front"}
+            />
+          ))}
           <span className="prefooter__label prefooter__label--archive">
             {label}
           </span>
