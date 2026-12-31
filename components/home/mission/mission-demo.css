@@ -1,0 +1,30 @@
+.mission-demo__lead {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 5vw;
+  background: #191614;
+  color: #f4efe7;
+  font-family: var(--font-pp-migra), serif;
+  text-align: center;
+}
+
+.mission-demo__lead nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.mission-demo__lead a {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.mission-demo__lead a[aria-current="page"] {
+  opacity: 1;
+}

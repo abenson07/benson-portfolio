@@ -2,6 +2,7 @@ import { HeadlineScrollSection } from "./headline-scroll-section";
 import { Hero } from "./hero/hero";
 import { HomePageShell } from "./home-page-shell";
 import { RevealFooter } from "./reveal-footer";
+import { StoriesSection } from "./stories-section";
 import { TearTransition } from "./tear-transition";
 import { TestimonialStackSection } from "./testimonial-stack-section";
 import { VaultSection } from "./vault-section";
@@ -17,6 +18,7 @@ export function HomePage() {
         <TearTransition variant="hero" />
       </section>
       <HeadlineScrollSection />
+      <StoriesSection />
       <div className="home-gallery-vault">
         <WorkGallerySection />
         <VaultSection
