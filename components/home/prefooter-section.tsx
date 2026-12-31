@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 
 import { prefooter } from "@/content/prefooter";
 import { useScreenshotCycle } from "@/lib/motion/use-screenshot-cycle";
@@ -11,77 +11,78 @@ import "@/app/home/prefooter.css";
 
 /** Back to front, so the front card paints last. */
 const STACK = ["back", "middle", "front"] as const;
-
-type ArchiveShotProps = {
-  position: (typeof STACK)[number];
-  /** Where this card starts in the list, so no two rest on the same image. */
-  initialIndex: number;
-  /** Keyboard stand-in for hover. */
-  focused: boolean;
-};
-
-function ArchiveShot({ position, initialIndex, focused }: ArchiveShotProps) {
-  const { screenshots } = prefooter.archive;
-  const { current, advance, markLoaded, isNeeded } = useScreenshotCycle(
-    screenshots,
-    initialIndex,
-  );
-
-  useEffect(() => {
-    if (focused) advance();
-  }, [focused, advance]);
-
-  return (
-    <span
-      className={`prefooter__shot prefooter__shot--${position}`}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") advance();
-      }}
-    >
-      {screenshots.map((src, index) =>
-        isNeeded(index) ? (
-          <Image
-            key={src}
-            src={src}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 90vw, 30vw"
-            className="prefooter__image"
-            data-active={index === current}
-            onLoad={() => markLoaded(src)}
-          />
-        ) : null,
-      )}
-    </span>
-  );
-}
+const FRONT = STACK.length - 1;
+/** Screenshot each card rests on at load, in STACK order. */
+const INITIAL = [2, 1, 0] as const;
 
 export function PreFooterSection() {
-  const { label, href } = prefooter.archive;
-  const [focused, setFocused] = useState(false);
+  const { screenshots, label, href } = prefooter.archive;
+  const { shown, advance, markLoaded, isNeeded } = useScreenshotCycle(
+    screenshots,
+    INITIAL,
+  );
+  const [spread, setSpread] = useState(false);
+  const hoveredRef = useRef<number | null>(null);
 
   return (
     <section className="prefooter" data-figma-node="3541:102537">
-      <div className="prefooter__row">
+      <div
+        className={`prefooter__row${spread ? " prefooter__row--spread" : ""}`}
+      >
         <Link
           href={href}
           className="prefooter__archive"
-          onFocus={(event) =>
-            setFocused(event.currentTarget.matches(":focus-visible"))
-          }
-          onBlur={() => setFocused(false)}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setSpread(true);
+          }}
+          // Follows real mouse movement, so a card sliding under a still
+          // cursor during the spread doesn't swap its image.
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse") return;
+            const card = (event.target as Element).closest("[data-slot]");
+            const slot = card ? Number(card.getAttribute("data-slot")) : null;
+            if (slot === hoveredRef.current) return;
+            hoveredRef.current = slot;
+            if (slot !== null) advance(slot);
+          }}
+          onPointerLeave={() => {
+            hoveredRef.current = null;
+            setSpread(false);
+          }}
+          onFocus={(event) => {
+            if (!event.currentTarget.matches(":focus-visible")) return;
+            setSpread(true);
+            advance(FRONT);
+          }}
+          onBlur={() => setSpread(false)}
         >
-          {STACK.map((position, depth) => (
-            <ArchiveShot
+          {STACK.map((position, slot) => (
+            <span
               key={position}
-              position={position}
-              initialIndex={STACK.length - 1 - depth}
-              focused={focused && position === "front"}
-            />
+              data-slot={slot}
+              className={`prefooter__shot prefooter__shot--${position}`}
+            >
+              {screenshots.map((src, index) =>
+                isNeeded(slot, index) ? (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 90vw, 30vw"
+                    className="prefooter__image"
+                    data-active={index === shown[slot]}
+                    onLoad={() => markLoaded(slot, src)}
+                  />
+                ) : null,
+              )}
+              {slot === FRONT ? (
+                <span className="prefooter__label prefooter__label--archive">
+                  {label}
+                </span>
+              ) : null}
+            </span>
           ))}
-          <span className="prefooter__label prefooter__label--archive">
-            {label}
-          </span>
         </Link>
 
         {prefooter.contact.map((item) => (
