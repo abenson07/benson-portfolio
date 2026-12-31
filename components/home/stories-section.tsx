@@ -40,7 +40,11 @@ export function StoriesSection({ leadIn = 0 }: StoriesSectionProps) {
               </header>
               <ul className="stories__cards">
                 {group.cards.map((card) => (
-                  <li key={card.id} className="stories__card">
+                  <li
+                    key={card.id}
+                    className={`stories__card${card.image ? " stories__card--image" : ""}`}
+                    tabIndex={0}
+                  >
                     {card.image ? (
                       <Image
                         src={card.image}
@@ -50,7 +54,14 @@ export function StoriesSection({ leadIn = 0 }: StoriesSectionProps) {
                         className="stories__card-image"
                       />
                     ) : null}
-                    <h3 className="stories__card-title">{card.title}</h3>
+                    <div className="stories__card-content">
+                      <h3 className="stories__card-title">{card.title}</h3>
+                      <div className="stories__card-reveal">
+                        <p className="stories__card-description">
+                          {card.description}
+                        </p>
+                      </div>
+                    </div>
                   </li>
                 ))}
               </ul>
