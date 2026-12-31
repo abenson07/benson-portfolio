@@ -5,7 +5,7 @@ import { PillarsSection } from "./pillars/pillars-section";
 import { RevealFooter } from "./reveal-footer";
 import { StoriesSection } from "./stories-section";
 import { TearTransition } from "./tear-transition";
-import { TestimonialStackSection } from "./testimonial-stack-section";
+import { TestimonialSpotlightSection } from "./testimonial-spotlight-section";
 import { VaultSection } from "./vault-section";
 
 export function HomePage() {
@@ -33,7 +33,7 @@ export function HomePage() {
           ctaFigmaNode="3051:40791"
         />
       </div>
-      <TestimonialStackSection />
+      <TestimonialSpotlightSection />
       <RevealFooter />
     </HomePageShell>
   );
