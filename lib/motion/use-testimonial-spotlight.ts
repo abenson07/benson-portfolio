@@ -49,6 +49,8 @@ export function useTestimonialSpotlight({
   const swipeStart = useRef<number | null>(null);
   const swiped = useRef(false);
   const lastScroll = useRef(0);
+  /** True while a quote is still animating in. */
+  const busy = useRef(false);
 
   const step = useCallback(
     (direction: 1 | -1) => {
@@ -104,9 +106,12 @@ export function useTestimonialSpotlight({
       onUpdate: (self) => {
         lastScroll.current = Date.now();
         const next = zoneAt(self.progress);
-        const moved = next - (zone ?? next);
+        const moved = Math.sign(next - (zone ?? next));
         zone = next;
-        if (moved) {
+        // Scrolling never cuts off a quote that is still animating in. A step
+        // crossed in the meantime is dropped rather than replayed later.
+        if (moved && !busy.current) {
+          busy.current = !prefersReducedMotion();
           setIndex((current) => (current + moved + count) % count);
         }
       },
@@ -162,7 +167,12 @@ export function useTestimonialSpotlight({
     }
 
     const select = gsap.utils.selector(incoming);
-    const timeline = gsap.timeline();
+    busy.current = true;
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        busy.current = false;
+      },
+    });
 
     gsap.to(outgoing, {
       autoAlpha: 0,
