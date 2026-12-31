@@ -1,3 +1,4 @@
+import { ExperienceSection } from "./experience-section";
 import { Hero } from "./hero/hero";
 import type { HeroPosition } from "./hero/positions";
 import { HomePageShell } from "./home-page-shell";
@@ -46,6 +47,7 @@ export function HomePage({ heroPreview }: { heroPreview?: HeroPosition }) {
         ) : null}
       </div>
       <TestimonialSpotlightSection />
+      <ExperienceSection />
       <PreFooterSection />
       <RevealFooter />
     </HomePageShell>
