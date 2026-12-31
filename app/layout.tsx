@@ -63,6 +63,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The intro's inline script may mark <html> before React hydrates.
+      suppressHydrationWarning
       className={`h-full ${ppMigra.variable} ${ppNeueCorpCompact.variable} ${ppNeueCorpCondensed.variable} ${ppNeueCorpTight.variable} ${rockSalt.variable}`}
     >
       <body className="min-h-full">

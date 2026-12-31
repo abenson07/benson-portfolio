@@ -1,0 +1,62 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #1e1e1e;
+  touch-action: none;
+  /* Failsafe: never leave the page covered if scripts don't load. */
+  animation: intro-failsafe 0s 8s forwards;
+}
+
+html[data-intro="skip"] .intro {
+  display: none;
+}
+
+.intro__photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.intro__photo img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.intro__signature {
+  position: relative;
+  width: min(68vw, 760px);
+  max-height: 60dvh;
+  overflow: visible;
+  fill: none;
+  stroke: #f4efe7;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hidden until the timeline draws it. */
+.intro__signature path {
+  visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .intro__signature {
+    width: 90vw;
+    stroke-width: 11;
+  }
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
