@@ -15,17 +15,20 @@ import "@/app/home/testimonial-spotlight.css";
 // Stand-in for PP Neue Montreal Mono, which the repo does not have.
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-spotlight-mono" });
 
-/** The one full-size cutout (from Figma). The rest are cut from 440px photos. */
+/** Full-size cutouts from Figma. Anyone missing is cut from their 440px photo. */
 const LARGE_PHOTOS: Record<string, string> = {
   "winnie-liu": "/testimonials/winnie-large.webp",
+  "mary-carnes": "/testimonials/mary-large.webp",
+  "nate-olson": "/testimonials/nate-large.webp",
+  "alison-stark": "/testimonials/alison-large.webp",
 };
 
 /** Same people as `photoSrc`, with the grey backdrop removed. */
 const cutout = (photoSrc: string) => photoSrc.replace(/\.png$/, "-cutout.webp");
 
-/** Open on the person with the full-size photo from the design. */
+/** Open on the person pictured in the design. */
 const slides: Testimonial[] = [...testimonials].sort(
-  (a, b) => Number(b.id in LARGE_PHOTOS) - Number(a.id in LARGE_PHOTOS),
+  (a, b) => Number(b.id === "winnie-liu") - Number(a.id === "winnie-liu"),
 );
 
 function Quote({ quote, emphasis }: { quote: string; emphasis: string }) {
