@@ -1,6 +1,14 @@
 /* Figma 3541:102524 — 1728px frame, dark panel 873px, photo starts at 793px. */
+/* The extra height is the scroll distance: 60vh for each of the two steps. */
 .testimonial-spotlight {
   position: relative;
+  height: 220vh;
+  height: 220svh;
+}
+
+.testimonial-spotlight__stage {
+  position: sticky;
+  top: 0;
   height: 100vh;
   height: 100svh;
   min-height: 34rem;
@@ -18,7 +26,7 @@
 }
 
 /* Grain ("Benson Noise" in Figma). */
-.testimonial-spotlight::after {
+.testimonial-spotlight__stage::after {
   content: "";
   position: absolute;
   inset: 0;
