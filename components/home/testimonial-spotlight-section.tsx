@@ -115,14 +115,12 @@ export function TestimonialSpotlightSection() {
             <div
               className={`testimonial-spotlight__person${large ? "" : " testimonial-spotlight__person--small"}`}
             >
-              <div className="testimonial-spotlight__drift">
-                <Image
-                  src={large ?? cutout(slide.photoSrc)}
-                  alt={slide.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 55vw"
-                />
-              </div>
+              <Image
+                src={large ?? cutout(slide.photoSrc)}
+                alt={slide.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 55vw"
+              />
             </div>
           </div>
         );

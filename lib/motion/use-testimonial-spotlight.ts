@@ -22,7 +22,6 @@ const WORD_STAGGER = 0.035;
 const PERSON_IN = 0.9;
 /** The person follows this long after the text starts. */
 const PERSON_DELAY = 0.45;
-const DRIFT_SCALE = 1.05;
 const SWIPE_PX = 50;
 
 type Args = {
@@ -152,12 +151,6 @@ export function useTestimonialSpotlight({
           duration: PERSON_IN,
           ease: "power3.out",
         },
-        FADE_OUT / 2 + PERSON_DELAY,
-      )
-      .fromTo(
-        select(".testimonial-spotlight__drift"),
-        { scale: 1 },
-        { scale: DRIFT_SCALE, duration: HOLD_MS / 1000, ease: "none" },
         FADE_OUT / 2 + PERSON_DELAY,
       );
 

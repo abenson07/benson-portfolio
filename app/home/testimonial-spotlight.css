@@ -114,12 +114,6 @@
   height: 88%;
 }
 
-.testimonial-spotlight__drift {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 100%;
-}
-
 .testimonial-spotlight__person img {
   object-fit: contain;
   object-position: 30% 100%;
