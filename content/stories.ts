@@ -35,6 +35,7 @@ export const storyGroups: StoryGroup[] = [
         id: "metrics",
         title: "Metrics are just a number",
         description: "Metrics show whether we're hitting the goal. They aren't the goal.",
+        image: "/home/stories/metrics.jpg",
       },
     ],
   },
