@@ -1,12 +1,17 @@
-import { HeadlineScrollSection } from "./headline-scroll-section";
 import { Hero } from "./hero/hero";
 import { HomePageShell } from "./home-page-shell";
+import { MissionSection } from "./mission/mission-section";
+import type { MissionVariant } from "./mission/variants";
 import { PillarsSection } from "./pillars/pillars-section";
+import { PreFooterSection } from "./prefooter-section";
 import { RevealFooter } from "./reveal-footer";
 import { StoriesSection } from "./stories-section";
 import { TearTransition } from "./tear-transition";
 import { TestimonialSpotlightSection } from "./testimonial-spotlight-section";
 import { VaultSection } from "./vault-section";
+
+/** Text animation for the mission statement; see ./mission/variants.ts. */
+const MISSION_VARIANT: MissionVariant = "reveal";
 
 export function HomePage() {
   return (
@@ -17,10 +22,11 @@ export function HomePage() {
         </div>
         <TearTransition variant="hero" />
       </section>
-      <HeadlineScrollSection />
-      <StoriesSection />
+      <MissionSection
+        variant={MISSION_VARIANT}
+        next={<StoriesSection leadIn={1} />}
+      />
       <div className="home-gallery-vault">
-        {/* Previous section kept in ./work-gallery-section.tsx. */}
         <PillarsSection />
         <VaultSection
           support="15 years of experience doesn't fit on one page"
@@ -34,6 +40,7 @@ export function HomePage() {
         />
       </div>
       <TestimonialSpotlightSection />
+      <PreFooterSection />
       <RevealFooter />
     </HomePageShell>
   );
