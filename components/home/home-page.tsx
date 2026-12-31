@@ -1,12 +1,12 @@
 import { HeadlineScrollSection } from "./headline-scroll-section";
 import { Hero } from "./hero/hero";
 import { HomePageShell } from "./home-page-shell";
+import { PillarsSection } from "./pillars/pillars-section";
 import { RevealFooter } from "./reveal-footer";
 import { StoriesSection } from "./stories-section";
 import { TearTransition } from "./tear-transition";
 import { TestimonialStackSection } from "./testimonial-stack-section";
 import { VaultSection } from "./vault-section";
-import { WorkGallerySection } from "./work-gallery-section";
 
 export function HomePage() {
   return (
@@ -20,7 +20,8 @@ export function HomePage() {
       <HeadlineScrollSection />
       <StoriesSection />
       <div className="home-gallery-vault">
-        <WorkGallerySection />
+        {/* Previous section kept in ./work-gallery-section.tsx. */}
+        <PillarsSection />
         <VaultSection
           support="15 years of experience doesn't fit on one page"
           heading="MORE SOON"
