@@ -18,6 +18,7 @@ export const storyGroups: StoryGroup[] = [
         id: "zero-to-expert",
         title: "Zero to expert",
         description: "Asking the right questions and focusing on what matters.",
+        image: "/home/stories/zero-to-expert.jpg",
       },
       {
         id: "connect-dots",
