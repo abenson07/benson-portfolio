@@ -3,6 +3,9 @@
 import { useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+
+import { footerVariant, type FooterVariant } from "@/lib/motion/footer-variants";
 
 import { prefersReducedMotion } from "@/lib/motion/lenis-gsap";
 
@@ -12,8 +15,8 @@ const STATEMENT_AT = 0.25;
 const FOOTER_AT = 0.75;
 
 const STATEMENT_IN = 0.8;
-const STATEMENT_OUT = 0.4;
-const FOOTER_IN = 0.7;
+/** Footer text starts arriving this long before the statement is fully gone. */
+const REVEAL_OVERLAP = 0.15;
 
 /**
  * Scrolling back up to this section re-arms the sequence. Without a match, it
@@ -24,12 +27,14 @@ const RESET_SELECTOR = "[data-footer-reset], .testimonial-stack";
 type Stage = "idle" | "statement" | "footer";
 
 type UseFooterRevealArgs = {
+  variant: FooterVariant;
   footerRef: RefObject<HTMLElement | null>;
   statementRef: RefObject<HTMLElement | null>;
   contentRef: RefObject<HTMLElement | null>;
 };
 
 export function useFooterReveal({
+  variant,
   footerRef,
   statementRef,
   contentRef,
@@ -42,12 +47,34 @@ export function useFooterReveal({
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, SplitText);
 
     const scroller =
       footer.closest<HTMLElement>(".page-wrapper--scrolling-home") ?? undefined;
     const reduced = prefersReducedMotion();
     const seconds = (value: number) => (reduced ? 0 : value);
+
+    const config = footerVariant(variant);
+    const split = reduced
+      ? null
+      : new SplitText(Array.from(statement.children), {
+          // "words" keeps letters of one word from wrapping apart.
+          type: "words,chars",
+          mask: config.mask,
+        });
+    const select = (query: string) =>
+      Array.from(content.querySelectorAll(query));
+    const signature = content.querySelector(".reveal-footer__signature");
+    const lines = select(".reveal-footer__column > *, .reveal-footer__legal > *");
+    const letters = select(".reveal-footer__wordmark text");
+
+    // Undo whatever the last run left on the animated text.
+    const restore = () => {
+      const animated = [...(split?.chars ?? []), signature, ...lines, ...letters];
+      gsap.set(animated.filter(Boolean), {
+        clearProps: "transform,opacity,filter,clipPath",
+      });
+    };
 
     let stage: Stage = "idle";
     let timeline: gsap.core.Timeline | null = null;
@@ -70,24 +97,30 @@ export function useFooterReveal({
       stage = "footer";
       content.style.pointerEvents = "auto";
       timeline?.kill();
-      timeline = gsap
-        .timeline()
-        .to(statement, {
-          opacity: 0,
-          duration: seconds(STATEMENT_OUT),
-          ease: "power2.inOut",
-        })
-        .to(content, {
-          opacity: 1,
-          duration: seconds(FOOTER_IN),
-          ease: "power2.out",
-        });
+
+      if (!split || !signature) {
+        gsap.set(statement, { opacity: 0 });
+        gsap.set(content, { opacity: 1 });
+        return;
+      }
+
+      timeline = gsap.timeline();
+      config.exit(timeline, split.chars);
+      const start = Math.max(timeline.duration() - REVEAL_OVERLAP, 0);
+      timeline.set(content, { opacity: 1 }, start);
+      config.reveal(
+        timeline,
+        { chars: split.chars, signature, lines, letters },
+        start,
+      );
+      timeline.set(statement, { opacity: 0 });
     };
 
     const reset = () => {
       stage = "idle";
       timeline?.kill();
       content.style.pointerEvents = "none";
+      restore();
       gsap.set([statement, content], { opacity: 0 });
     };
 
@@ -134,7 +167,9 @@ export function useFooterReveal({
       progressTrigger.kill();
       resetTrigger?.kill();
       timeline?.kill();
+      restore();
+      split?.revert();
       gsap.set([statement, content], { clearProps: "transform,opacity" });
     };
-  }, [footerRef, statementRef, contentRef]);
+  }, [variant, footerRef, statementRef, contentRef]);
 }

@@ -1,0 +1,21 @@
+.footer-demo__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  background: #f4efe7;
+  color: #141414;
+  font-family: var(--font-pp-neue-corp-compact), "Helvetica Neue", sans-serif;
+  text-transform: uppercase;
+}
+
+.footer-demo__lead nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-demo__lead a[aria-current="page"] {
+  color: #ff4501;
+}
