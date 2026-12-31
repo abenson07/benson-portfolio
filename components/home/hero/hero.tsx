@@ -31,17 +31,16 @@ export function Hero({ preview }: { preview?: HeroPosition }) {
     <div
       ref={rootRef}
       className="hero"
-      data-position={preview ?? "current"}
+      data-position={preview ?? "low"}
       data-figma-node="3536:53115"
     >
       <div className="hero__portrait" data-hero-fade aria-hidden>
         <Image
-          src="/alex-bg2.png"
+          src="/hero/hero-computer.png"
           alt=""
-          width={1320}
-          height={1242}
-          sizes="(max-width: 768px) 100vw, 86vw"
-          priority
+          fill
+          sizes="(max-aspect-ratio: 16/9) 178dvh, 100vw"
+          preload
         />
       </div>
 
