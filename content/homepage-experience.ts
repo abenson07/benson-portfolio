@@ -1,30 +1,39 @@
 /**
  * Homepage "A well of experience" section.
  * The photos are placeholders borrowed from the case study art.
- * Categories without a matching case study or title in the repo are marked.
  */
 export const experienceHeadline = "A well of experience";
 
 export const experienceCategories = [
-  "Product Design",
-  "UX Research",
-  "Product Strategy",
-  "Product Management",
-  "Research Leadership",
-  "Client Solutions",
-  "Fintech",
   "Ad Tech",
-  "Health & Wellness",
-  "Aviation",
-  "Payroll",
-  "Salesware",
-  "Journey Mapping",
-  "Onboarding",
-  "Webflow",
-  "Design Systems", // placeholder
-  "AI Prototyping", // placeholder
-  "Front-End Code",
-  "Mentorship",
+  "Analytics",
+  "Communications",
+  "Consumer",
+  "Cybersecurity",
+  "Dermatology",
+  "Design systems",
+  "Developer tools",
+  "Generative AI Tools",
+  "Growth",
+  "Education",
+  "Experimentation",
+  "Fintech",
+  "Generative AI",
+  "Government platforms",
+  "Job platforms",
+  "Logistics and trucking",
+  "Medical training",
+  "Micro-nutrition",
+  "Non-profit",
+  "Nuclear Plumbing",
+  "Personalization",
+  "Speech and motion tracking",
+  "Wearables",
+  "Website platforms",
+  "Rental assistance",
+  "Financial education",
+  "Payments processing",
+  "AR",
 ];
 
 export const experienceImages = [

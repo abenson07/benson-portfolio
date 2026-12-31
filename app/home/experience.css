@@ -1,7 +1,7 @@
 /* "A well of experience", after the cities scroller on metalab.com/about. */
 /* The extra height is the scroll distance: 9vh for each step down the list. */
 .experience {
-  --item-size: clamp(1.5rem, 3.6vw, 5rem);
+  --item-size: clamp(1.5rem, 2.9vw, 4rem);
   --item-line: 1.05;
   position: relative;
   height: calc(100vh + (var(--items) - 1) * 9vh);
@@ -86,7 +86,7 @@
 /* Narrow screens: the photo sits behind, title above, list below. */
 @media (max-width: 960px) {
   .experience {
-    --item-size: clamp(2.25rem, 11vw, 4rem);
+    --item-size: clamp(1.75rem, 9.3vw, 4rem);
   }
 
   .experience__stage {
