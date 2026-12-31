@@ -59,6 +59,7 @@ export const storyGroups: StoryGroup[] = [
         id: "curious",
         title: "Stay curious",
         description: "Lifelong learner and always expanding my inputs.",
+        image: "/home/stories/stay-curious.jpg",
       },
       {
         id: "agentic",
