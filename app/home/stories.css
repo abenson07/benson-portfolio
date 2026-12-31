@@ -20,18 +20,13 @@
   display: flex;
   align-items: center;
   gap: calc(21 * var(--u));
+  width: max-content;
   height: 100%;
-  padding: 0 0 0 calc(146 * var(--u));
-  overflow: visible;
+  padding: 0 calc(82 * var(--u)) 0 calc(146 * var(--u));
 }
 
 .stories__group {
   flex: none;
-}
-
-/* Flex overflow drops the track's right padding, so the end gap lives here. */
-.stories__group:last-child {
-  margin-right: calc(82 * var(--u));
 }
 
 .stories__header {
@@ -117,16 +112,13 @@
   .stories__track {
     flex-direction: column;
     align-items: flex-start;
+    width: auto;
     gap: 4rem;
     padding: 4rem 1.25rem;
   }
 
   .stories__group {
     max-width: 100%;
-  }
-
-  .stories__group:last-child {
-    margin-right: 0;
   }
 
   .stories__cards {
