@@ -1,6 +1,6 @@
 /**
  * Clip shown inside each letter of the hero wordmark on hover, left to right
- * (B, E, N, S, O, N). These are placeholders made from case study stills —
+ * (B, E, N, S, O, N). These are still-frame placeholders made from case study images —
  * drop real footage into public/hero/letters and point to it here.
  */
 export const HERO_LETTER_VIDEOS = [
