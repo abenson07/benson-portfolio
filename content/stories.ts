@@ -6,7 +6,7 @@ export type StoryGroup = {
   cards: { id: string; title: string; description: string; image?: string }[];
 };
 
-/** Figma 3539:58262 / 3539:58284. Cards without an image are still waiting on art. */
+/** Figma 3539:58262 / 3539:58284. */
 export const storyGroups: StoryGroup[] = [
   {
     id: "experience",
@@ -18,6 +18,7 @@ export const storyGroups: StoryGroup[] = [
         id: "zero-to-expert",
         title: "Zero to expert",
         description: "Asking the right questions and focusing on what matters.",
+        image: "/home/stories/zero-to-expert.jpg",
       },
       {
         id: "connect-dots",
@@ -29,11 +30,13 @@ export const storyGroups: StoryGroup[] = [
         id: "real-problem",
         title: "Solve the real problem",
         description: "Digging deeper to find the real cause.",
+        image: "/home/stories/real-problem.jpg",
       },
       {
         id: "metrics",
         title: "Metrics are just a number",
         description: "Metrics show whether we're hitting the goal. They aren't the goal.",
+        image: "/home/stories/metrics.jpg",
       },
     ],
   },
@@ -47,21 +50,25 @@ export const storyGroups: StoryGroup[] = [
         id: "builder",
         title: "Natural born builder",
         description: "From building a business to creating production software and tools for myself, I go beyond just the PRD.",
+        image: "/home/stories/builder.jpg",
       },
       {
         id: "improving",
         title: "Always improving",
         description: "Changing my tools as the industry evolves.",
+        image: "/home/stories/always-improving-handheld.jpg",
       },
       {
         id: "curious",
         title: "Stay curious",
         description: "Lifelong learner and always expanding my inputs.",
+        image: "/home/stories/stay-curious.jpg",
       },
       {
         id: "agentic",
         title: "My agentic journey",
         description: "I've made agents part of how I work and live, and taught my team to do the same.",
+        image: "/home/stories/agentic-journey.jpg",
       },
     ],
   },
