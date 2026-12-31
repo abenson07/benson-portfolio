@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useRef } from "react";
 
 import { homepageFooter } from "@/content/homepage-footer";
+import type { FooterVariant } from "@/lib/motion/footer-variants";
 import { useFooterReveal } from "@/lib/motion/use-footer-reveal";
 
 import {
@@ -16,14 +17,24 @@ import "@/app/home/footer.css";
 
 const COMING_SOON_LABEL = "coming soon";
 
-export function RevealFooter() {
+/** Wordmark letters as [x, width] in the viewBox, so each can animate alone. */
+const WORDMARK_SLOTS = [
+  [17, 162.6],
+  [179.6, 138.1],
+  [317.8, 167.2],
+  [484.9, 163.3],
+  [648.2, 167.6],
+  [815.8, 167.2],
+] as const;
+
+export function RevealFooter({ variant = "lift" }: { variant?: FooterVariant }) {
   const footerRef = useRef<HTMLElement>(null);
   const statementRef = useRef<HTMLParagraphElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const cursorEnabled = useCustomCursorEnabled();
   const { setLabel: setCursorLabel } = useCustomCursorController("footer");
 
-  useFooterReveal({ footerRef, statementRef, contentRef });
+  useFooterReveal({ variant, footerRef, statementRef, contentRef });
 
   const handleNavHover = useCallback(
     (active: boolean) => {
@@ -93,9 +104,17 @@ export function RevealFooter() {
           viewBox="0 0 1000 250"
           aria-hidden="true"
         >
-          <text x="17" y="302" textLength="966" lengthAdjust="spacingAndGlyphs">
-            {homepageFooter.wordmark}
-          </text>
+          {WORDMARK_SLOTS.map(([x, width], index) => (
+            <text
+              key={x}
+              x={x}
+              y="302"
+              textLength={width}
+              lengthAdjust="spacingAndGlyphs"
+            >
+              {homepageFooter.wordmark[index]}
+            </text>
+          ))}
         </svg>
       </div>
     </footer>
