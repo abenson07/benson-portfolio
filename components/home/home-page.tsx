@@ -3,6 +3,7 @@ import { heroHighlights } from "@/content/hero-highlights";
 import { HeadlineScrollSection } from "./headline-scroll-section";
 import { HeroStage } from "./hero-stage";
 import { HomePageShell } from "./home-page-shell";
+import { PreFooterSection } from "./prefooter-section";
 import { RevealFooter } from "./reveal-footer";
 import { TearTransition } from "./tear-transition";
 import { TestimonialStackSection } from "./testimonial-stack-section";
@@ -33,6 +34,7 @@ export function HomePage() {
         />
       </div>
       <TestimonialStackSection />
+      <PreFooterSection />
       <RevealFooter />
     </HomePageShell>
   );
