@@ -6,6 +6,8 @@ import { useRef } from "react";
 
 import { useHeroContentParallax } from "@/lib/motion/use-hero-content-parallax";
 
+import { HERO_POSITIONS, type HeroPosition } from "./positions";
+import { HeroTagline } from "./hero-tagline";
 import { HeroWordmark } from "./hero-wordmark";
 import { useHeroMotion } from "./use-hero-motion";
 
@@ -17,9 +19,8 @@ const NAV_ITEMS = [
   { label: "Vault", href: "/work" },
 ] as const;
 
-const DISCIPLINES = ["Design", "Strategy", "Research", "Code", "AI"];
-
-export function Hero() {
+/** `preview` is set only on the /hero/* comparison pages. */
+export function Hero({ preview }: { preview?: HeroPosition }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -27,7 +28,12 @@ export function Hero() {
   useHeroContentParallax({ contentRef });
 
   return (
-    <div ref={rootRef} className="hero" data-figma-node="3536:53115">
+    <div
+      ref={rootRef}
+      className="hero"
+      data-position={preview ?? "current"}
+      data-figma-node="3536:53115"
+    >
       <div className="hero__portrait" data-hero-fade aria-hidden>
         <Image
           src="/alex-bg2.png"
@@ -62,19 +68,23 @@ export function Hero() {
         <div ref={contentRef} className="hero__content">
           <div className="hero__lockup">
             <h1 className="hero__sr-only">Alex Benson</h1>
-            <div className="hero__tagline" data-hero-fade>
-              <p className="hero__role" data-hero-face="role">
-                Full Stack Designer
-              </p>
-              <ul className="hero__disciplines" data-hero-face="disciplines">
-                {DISCIPLINES.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            <HeroTagline />
             <HeroWordmark />
           </div>
         </div>
+        {preview ? (
+          <nav className="hero__preview" aria-label="Hero height">
+            {Object.entries(HERO_POSITIONS).map(([key, label]) => (
+              <a
+                key={key}
+                href={`/hero/${key}`}
+                aria-current={key === preview ? "page" : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </div>
     </div>
   );

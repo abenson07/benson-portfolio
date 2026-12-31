@@ -75,6 +75,42 @@
   width: 94.3%;
 }
 
+/*
+ * Comparison positions. The wordmark is 94.3vw wide, so about 30.3vw tall;
+ * --hero-drop-full moves it from centered to slightly past the bottom edge,
+ * as the previous homepage had it. Phones keep it centered.
+ */
+@media (min-width: 769px) {
+  .hero__lockup {
+    --hero-drop-full: max(0px, calc(50dvh - 15.13vw + 2.4vw));
+  }
+
+  .hero[data-position="middle"] .hero__lockup {
+    top: calc(var(--hero-drop-full) / 2);
+  }
+
+  .hero[data-position="low"] .hero__lockup {
+    top: var(--hero-drop-full);
+  }
+}
+
+.hero__preview {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #000000cc;
+  font-size: 0.875rem;
+}
+
+.hero__preview a[aria-current="page"] {
+  text-decoration: underline;
+}
+
 .hero__sr-only {
   position: absolute;
   width: 1px;
@@ -95,28 +131,44 @@
   text-align: center;
 }
 
-.hero__role {
+.hero__flip {
+  display: flex;
+  justify-content: center;
+  white-space: pre;
+}
+
+/* Without the animation (reduced motion), only the disciplines show. */
+.hero__card {
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.hero__face {
+  display: inline-block;
+}
+
+.hero__face--front {
+  display: none;
+}
+
+.is-flipping .hero__card {
+  position: relative;
+  height: 1.2em;
+}
+
+.is-flipping .hero__face {
   position: absolute;
   bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.is-flipping .hero__face--front {
+  display: inline-block;
+}
+
+.is-flipping .hero__face--back {
   visibility: hidden;
-}
-
-.hero__disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  row-gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero__disciplines li + li::before {
-  content: "•";
-  padding-inline: 0.45em;
 }
 
 .hero-wordmark {

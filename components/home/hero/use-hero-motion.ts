@@ -5,6 +5,8 @@ import gsap from "gsap";
 
 import { prefersReducedMotion } from "@/lib/motion/lenis-gsap";
 
+import { flipTagline } from "./flip-tagline";
+
 // Tilt values match the reference site Alex pointed to.
 const MAX_ROTATE_X = 6;
 const MAX_ROTATE_X_TOP = 3;
@@ -14,12 +16,6 @@ const SETTLE = 0.06;
 
 const LOAD_DURATION = 0.9;
 const LOAD_STAGGER = 0.09;
-
-// "Full Stack Designer" holds, then rolls over to the list of disciplines.
-const ROLE_HOLD = 2.2;
-const ROLL_DURATION = 1;
-/** Pivot sits behind the text so the two lines turn like faces of a drum. */
-const ROLL_ORIGIN = "50% 50% -24px";
 
 /** Entrance animation, then every letter pivots toward the mouse. */
 export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
@@ -44,21 +40,10 @@ export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
         delay: 0.35,
         ease: "power2.out",
       });
-
-      const face = (name: string) => `[data-hero-face="${name}"]`;
-      const shared = { transformOrigin: ROLL_ORIGIN, transformPerspective: 600 };
-
-      gsap.set(face("role"), { ...shared, rotationX: 0, autoAlpha: 1 });
-      gsap.set(face("disciplines"), { ...shared, rotationX: -90, autoAlpha: 0 });
-
-      gsap
-        .timeline({
-          delay: ROLE_HOLD,
-          defaults: { duration: ROLL_DURATION, ease: "power3.inOut" },
-        })
-        .to(face("role"), { rotationX: 90, autoAlpha: 0 }, 0)
-        .to(face("disciplines"), { rotationX: 0, autoAlpha: 1 }, 0);
     }, root);
+
+    const flip = root.querySelector<HTMLElement>("[data-hero-flip]");
+    const revertFlip = flip ? flipTagline(flip) : undefined;
 
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
@@ -98,6 +83,7 @@ export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
       root.removeEventListener("pointerleave", onLeave);
       gsap.ticker.remove(tick);
       context.revert();
+      revertFlip?.();
       gsap.set(letters, { clearProps: "transform" });
     };
   }, [rootRef]);

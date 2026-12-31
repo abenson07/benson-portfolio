@@ -1,4 +1,5 @@
 import { Hero } from "./hero/hero";
+import type { HeroPosition } from "./hero/positions";
 import { HomePageShell } from "./home-page-shell";
 import { MissionSection } from "./mission/mission-section";
 import type { MissionVariant } from "./mission/variants";
@@ -16,12 +17,12 @@ const MISSION_VARIANT: MissionVariant = "ghost";
 /** "More Soon" is hidden for now; flip to bring it back. */
 const SHOW_MORE_SOON: boolean = false;
 
-export function HomePage() {
+export function HomePage({ heroPreview }: { heroPreview?: HeroPosition }) {
   return (
     <HomePageShell>
       <section className="home-hero-section" data-figma-node="3536:53115">
         <div className="home-hero-section__masked">
-          <Hero />
+          <Hero preview={heroPreview} />
         </div>
         <TearTransition variant="hero" />
       </section>
