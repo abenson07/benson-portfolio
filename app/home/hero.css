@@ -10,17 +10,13 @@
 
 .hero__portrait {
   position: absolute;
-  top: 0;
-  left: -8.6%;
-  width: max(86%, 95dvh);
-  opacity: 0.5;
+  inset: 0;
   pointer-events: none;
 }
 
 .hero__portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
+  object-fit: cover;
+  object-position: center;
 }
 
 .hero__stage {
@@ -78,7 +74,7 @@
 /*
  * Comparison positions. The wordmark is 94.3vw wide, so about 30.3vw tall;
  * --hero-drop-full moves it from centered to slightly past the bottom edge,
- * as the previous homepage had it. Phones keep it centered.
+ * as the previous homepage had it. Phones are handled below.
  */
 @media (min-width: 769px) {
   .hero__lockup {
@@ -194,6 +190,11 @@
 }
 
 @media (max-width: 768px) {
+  /* Bottom of the screen, clear of the face in the photo. */
+  .hero[data-position="low"] .hero__lockup {
+    top: calc(50dvh - 15.13vw - 56px);
+  }
+
   .hero__header {
     justify-content: flex-end;
     padding-right: 12px;
