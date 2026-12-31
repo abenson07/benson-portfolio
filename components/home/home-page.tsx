@@ -11,7 +11,7 @@ import { TestimonialSpotlightSection } from "./testimonial-spotlight-section";
 import { VaultSection } from "./vault-section";
 
 /** Text animation for the mission statement; see ./mission/variants.ts. */
-const MISSION_VARIANT: MissionVariant = "reveal";
+const MISSION_VARIANT: MissionVariant = "ghost";
 
 export function HomePage() {
   return (
