@@ -34,6 +34,7 @@ function hasSeenIntro() {
 
 export function IntroOverlay({ viewBox, paths }: IntroOverlayProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [x, y, width, height] = viewBox.split(/[\s,]+/).map(Number);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -119,9 +120,21 @@ export function IntroOverlay({ viewBox, paths }: IntroOverlayProps) {
         />
       </div>
       <svg className="intro__signature" viewBox={viewBox}>
-        {paths.map((d) => (
-          <path key={d} d={d} pathLength={1} />
-        ))}
+        <defs>
+          {/* Pen on paper: wobble the edges, then let some grain show through. */}
+          <filter id="intro-pen" filterUnits="userSpaceOnUse" x={x} y={y} width={width} height={height}>
+            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="wobble" />
+            <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.75" result="tooth" />
+            <feComposite in="rough" in2="tooth" operator="in" />
+          </filter>
+        </defs>
+        <g filter="url(#intro-pen)">
+          {paths.map((d) => (
+            <path key={d} d={d} pathLength={1} />
+          ))}
+        </g>
       </svg>
     </div>
   );
