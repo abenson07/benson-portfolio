@@ -16,6 +16,8 @@ const SWAP_OFFSET = 0.9;
 /** Still time after each beat, in timeline units. */
 const BEAT_HOLD = 0.4;
 const GHOST_OPACITY = 0.15;
+/** Keep in step with the max-width breakpoint in mission.css. */
+const DESKTOP_MQ = "(min-width: 961px)";
 /** Statement opacity once the next section has fully covered it. */
 const EXIT_OPACITY = 0;
 
@@ -45,7 +47,8 @@ export function useMissionMotion({
       root.closest(".page-wrapper--scrolling-home") ?? undefined;
     const spacer = root.querySelector<HTMLElement>(".mission__spacer");
 
-    const context = gsap.context(() => {
+    const media = gsap.matchMedia(root);
+    media.add(DESKTOP_MQ, () => {
       const splits = Array.from(
         text.querySelectorAll<HTMLElement>(".mission__beat"),
       ).map(
@@ -118,8 +121,8 @@ export function useMissionMotion({
           )
           .to(text, { opacity: EXIT_OPACITY }, 0);
       }
-    }, root);
+    });
 
-    return () => context.revert();
+    return () => media.revert();
   }, [variant, rootRef, textRef, nextRef]);
 }

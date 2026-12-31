@@ -63,16 +63,13 @@
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .mission__beat {
-    font-size: 14vw;
-    gap: 0.35em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+/* Phones and tablets (matches the stories stacking breakpoint), and reduced
+   motion: the statement sits inline, with no sticky and no handoff. */
+@media (max-width: 960px), (prefers-reduced-motion: reduce) {
   .mission__stage {
     position: static;
+    height: auto;
+    padding-block: 6rem;
   }
 
   .mission__text {
@@ -89,5 +86,16 @@
 
   .mission__next {
     margin-top: 0;
+  }
+
+  .mission__next::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission__beat {
+    font-size: 14vw;
+    gap: 0.35em;
   }
 }
