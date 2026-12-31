@@ -6,7 +6,7 @@ export type StoryGroup = {
   cards: { id: string; title: string; description: string; image?: string }[];
 };
 
-/** Figma 3539:58262 / 3539:58284. Cards without an image are still waiting on art. */
+/** Figma 3539:58262 / 3539:58284. */
 export const storyGroups: StoryGroup[] = [
   {
     id: "experience",
@@ -30,6 +30,7 @@ export const storyGroups: StoryGroup[] = [
         id: "real-problem",
         title: "Solve the real problem",
         description: "Digging deeper to find the real cause.",
+        image: "/home/stories/real-problem.jpg",
       },
       {
         id: "metrics",
