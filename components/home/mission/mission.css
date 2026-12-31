@@ -35,10 +35,6 @@
   color: var(--color-headline);
 }
 
-.mission--four .mission__beat {
-  font-size: min(11vw, 12rem);
-}
-
 .mission__spacer {
   height: var(--mission-scroll);
 }
@@ -50,8 +46,7 @@
 }
 
 @media (max-width: 768px) {
-  .mission__beat,
-  .mission--four .mission__beat {
+  .mission__beat {
     font-size: 14vw;
     gap: 0.35em;
   }
