@@ -64,6 +64,7 @@ export const storyGroups: StoryGroup[] = [
         id: "agentic",
         title: "My agentic journey",
         description: "I've made agents part of how I work and live, and taught my team to do the same.",
+        image: "/home/stories/agentic-journey.jpg",
       },
     ],
   },
