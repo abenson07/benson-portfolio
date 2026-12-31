@@ -65,10 +65,8 @@ export function useMissionMotion({
         },
       });
 
-      if (variant === "reveal" || variant === "ghost") {
-        gsap.set(splits[0].chars, {
-          opacity: variant === "ghost" ? GHOST_OPACITY : 0,
-        });
+      if (variant === "ghost") {
+        gsap.set(splits[0].chars, { opacity: GHOST_OPACITY });
         timeline.to(splits[0].chars, { opacity: 1, stagger: CHAR_STAGGER });
       } else {
         splits.slice(1).forEach((split) => {
@@ -77,7 +75,7 @@ export function useMissionMotion({
 
         splits.slice(1).forEach((split, index) => {
           const exitStart = timeline.duration() + BEAT_HOLD;
-          const stagger = { each: CHAR_STAGGER, from: "end" as const };
+          const stagger = { each: CHAR_STAGGER, from: "start" as const };
 
           timeline
             .to(splits[index].chars, { opacity: 0, stagger }, exitStart)

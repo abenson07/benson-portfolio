@@ -1,4 +1,4 @@
-export type MissionVariant = "swap" | "four" | "reveal" | "ghost";
+export type MissionVariant = "swap" | "ghost";
 
 type VariantConfig = {
   label: string;
@@ -19,23 +19,8 @@ export const MISSION_VARIANTS: Record<MissionVariant, VariantConfig> = {
     beats: [[FULL_STATEMENT[0]], [FULL_STATEMENT[1]]],
     textScroll: 200,
   },
-  four: {
-    label: "Four beats",
-    beats: [
-      ["A jack of all trades"],
-      ["A master of none"],
-      ["Is who you call"],
-      ["To get shit done"],
-    ],
-    textScroll: 320,
-  },
-  reveal: {
-    label: "Letter by letter",
-    beats: [FULL_STATEMENT],
-    textScroll: 160,
-  },
   ghost: {
-    label: "Letter by letter, from a faint start",
+    label: "Letter by letter",
     beats: [FULL_STATEMENT],
     textScroll: 160,
   },
