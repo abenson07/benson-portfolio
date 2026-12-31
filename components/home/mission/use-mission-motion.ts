@@ -105,7 +105,17 @@ export function useMissionMotion({
         });
 
         handoff
-          .fromTo(next, { xPercent: 100 }, { xPercent: 0 }, 0)
+          .fromTo(
+            next,
+            {
+              // Start with the soft edge fully off screen too.
+              x: () =>
+                next.offsetWidth +
+                parseFloat(getComputedStyle(next, "::before").width),
+            },
+            { x: 0 },
+            0,
+          )
           .to(text, { opacity: EXIT_OPACITY }, 0);
       }
     }, root);

@@ -45,6 +45,24 @@
   margin-top: -100vh;
 }
 
+/* Soft leading edge, so the statement dissolves instead of being sliced. */
+.mission__next::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 40vw;
+  background: linear-gradient(
+    to right,
+    rgb(244 239 231 / 0),
+    rgb(244 239 231 / 0.6) 45%,
+    rgb(244 239 231 / 0.92) 75%,
+    #f4efe7
+  );
+  pointer-events: none;
+}
+
 @media (max-width: 768px) {
   .mission__beat {
     font-size: 14vw;
