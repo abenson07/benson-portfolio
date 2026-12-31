@@ -5,7 +5,7 @@ import { HeroStage } from "./hero-stage";
 import { HomePageShell } from "./home-page-shell";
 import { RevealFooter } from "./reveal-footer";
 import { TearTransition } from "./tear-transition";
-import { TestimonialStackSection } from "./testimonial-stack-section";
+import { TestimonialSpotlightSection } from "./testimonial-spotlight-section";
 import { VaultSection } from "./vault-section";
 import { WorkGallerySection } from "./work-gallery-section";
 
@@ -32,7 +32,7 @@ export function HomePage() {
           ctaFigmaNode="3051:40791"
         />
       </div>
-      <TestimonialStackSection />
+      <TestimonialSpotlightSection />
       <RevealFooter />
     </HomePageShell>
   );
