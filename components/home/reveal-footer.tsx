@@ -1,10 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useRef } from "react";
 
 import { homepageFooter } from "@/content/homepage-footer";
-// Shelved timed word-cycle (BEN-641) — restore with useFooterHeadline
-// import { useFooterHeadline } from "@/lib/motion/use-footer-headline";
 import { useFooterReveal } from "@/lib/motion/use-footer-reveal";
 
 import {
@@ -18,14 +17,13 @@ import "@/app/home/footer.css";
 const COMING_SOON_LABEL = "coming soon";
 
 export function RevealFooter() {
-  // const wordRefs = useRef<(HTMLElement | null)[]>([]);
-  // useFooterHeadline({ wordRefs });
   const footerRef = useRef<HTMLElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
+  const statementRef = useRef<HTMLParagraphElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const cursorEnabled = useCustomCursorEnabled();
   const { setLabel: setCursorLabel } = useCustomCursorController("footer");
 
-  useFooterReveal({ footerRef, innerRef });
+  useFooterReveal({ footerRef, statementRef, contentRef });
 
   const handleNavHover = useCallback(
     (active: boolean) => {
@@ -38,73 +36,67 @@ export function RevealFooter() {
     <footer
       ref={footerRef}
       className={`reveal-footer${cursorEnabled ? " reveal-footer--custom-cursor" : ""}`}
-      data-figma-node="3051:41119"
+      data-figma-node="3542:102666"
     >
       <TearTransition variant="footer" />
 
-      <div
-        ref={innerRef}
-        className="reveal-footer__inner"
-        data-figma-node="3051:41121"
+      <p
+        ref={statementRef}
+        className="reveal-footer__statement"
+        data-figma-node="3542:102651"
       >
-        <div className="reveal-footer__row">
-          <div className="reveal-footer__brand">
-            <p className="reveal-footer__intro" data-figma-node="3051:41125">
-              {homepageFooter.intro}
-            </p>
+        {homepageFooter.statement.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </p>
 
-            <h2 className="reveal-footer__headline" data-figma-node="3051:41124">
-              {homepageFooter.headline}
-            </h2>
+      <div ref={contentRef} className="reveal-footer__content">
+        <div className="reveal-footer__top">
+          <Image
+            className="reveal-footer__signature"
+            src="/signature-logo.png"
+            alt="Alex Benson signature"
+            width={475}
+            height={240}
+          />
 
-            {/* Shelved timed word-cycle markup
-            <div className="reveal-footer__headline" data-figma-node="3051:41124">
-              {homepageFooter.headlines.map((word, index) => (
-                <span
-                  key={word}
-                  className="reveal-footer__headline-word"
-                  ref={(el) => {
-                    wordRefs.current[index] = el;
-                  }}
-                >
-                  {word}
-                </span>
-              ))}
-            </div>
-            */}
-
-            <p className="reveal-footer__credit" data-figma-node="3051:41142">
-              {homepageFooter.credit}
-            </p>
-          </div>
-
-          <div className="reveal-footer__aside">
-            <nav className="reveal-footer__nav" data-figma-node="3051:41129">
-              {homepageFooter.navItems.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  className="reveal-footer__nav-item"
-                  aria-label={`${item.prefix} ${item.label} — coming soon`}
-                  onMouseEnter={() => handleNavHover(true)}
-                  onMouseLeave={() => handleNavHover(false)}
-                  onFocus={() => handleNavHover(true)}
-                  onBlur={() => handleNavHover(false)}
-                >
-                  <span className="reveal-footer__nav-prefix">{item.prefix}</span>
-                  <span className="reveal-footer__nav-label">{item.label}</span>
-                </button>
-              ))}
-            </nav>
-
-            <p
-              className="reveal-footer__copyright"
-              data-figma-node="3051:41143"
-            >
-              {homepageFooter.copyright}
-            </p>
-          </div>
+          <nav className="reveal-footer__nav" aria-label="Footer">
+            {homepageFooter.columns.map((column) => (
+              <div key={column.title} className="reveal-footer__column">
+                <p className="reveal-footer__column-title">{column.title}</p>
+                {column.items.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className="reveal-footer__nav-item"
+                    aria-label={`${item} — coming soon`}
+                    onMouseEnter={() => handleNavHover(true)}
+                    onMouseLeave={() => handleNavHover(false)}
+                    onFocus={() => handleNavHover(true)}
+                    onBlur={() => handleNavHover(false)}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
         </div>
+
+        <p className="reveal-footer__legal">
+          <span>{homepageFooter.credit}</span>
+          <span>{homepageFooter.copyright}</span>
+        </p>
+
+        <svg
+          className="reveal-footer__wordmark"
+          viewBox="0 0 1000 250"
+          aria-hidden="true"
+        >
+          <text x="17" y="302" textLength="966" lengthAdjust="spacingAndGlyphs">
+            {homepageFooter.wordmark}
+          </text>
+        </svg>
       </div>
     </footer>
   );
