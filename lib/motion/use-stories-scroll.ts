@@ -33,7 +33,8 @@ export function useStoriesScroll({
       const scroller =
         section.closest(".page-wrapper--scrolling-home") ?? undefined;
       const viewport = () => track.parentElement?.clientHeight ?? window.innerHeight;
-      const travel = () => Math.max(0, track.scrollWidth - track.clientWidth);
+      const travel = () =>
+        Math.max(0, track.offsetWidth - (track.parentElement?.clientWidth ?? 0));
       const setHeight = () => {
         section.style.height = `${viewport() * (1 + leadIn) + travel()}px`;
       };
@@ -41,7 +42,7 @@ export function useStoriesScroll({
       setHeight();
       ScrollTrigger.addEventListener("refreshInit", setHeight);
 
-      gsap.to(track.children, {
+      gsap.to(track, {
         x: () => -travel(),
         ease: "none",
         scrollTrigger: {
