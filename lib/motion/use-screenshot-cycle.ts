@@ -2,31 +2,47 @@
 
 import { useCallback, useRef, useState } from "react";
 
-/** Steps one card through `sources`, one screenshot per `advance` call. */
+/** The next index after `shown[slot]` that no card is currently showing. */
+function nextFree(shown: readonly number[], slot: number, total: number) {
+  for (let step = 1; step < total; step += 1) {
+    const index = (shown[slot] + step) % total;
+    if (!shown.includes(index)) return index;
+  }
+  return shown[slot];
+}
+
+/**
+ * Steps several cards through one list of screenshots, never letting two cards
+ * show the same one. Needs more sources than cards.
+ */
 export function useScreenshotCycle(
   sources: readonly string[],
-  initialIndex: number,
+  initial: readonly number[],
 ) {
-  const [current, setCurrent] = useState(initialIndex);
+  const [shown, setShown] = useState<readonly number[]>(initial);
+  const [previous, setPrevious] = useState<readonly number[]>(initial);
   const loadedRef = useRef(new Set<string>());
 
-  const advance = useCallback(() => {
-    setCurrent((value) => {
-      const next = (value + 1) % sources.length;
+  const advance = useCallback(
+    (slot: number) => {
+      const next = nextFree(shown, slot, sources.length);
       // Stay put until the next frame is ready, so nothing fades to blank.
-      return loadedRef.current.has(sources[next]) ? next : value;
-    });
-  }, [sources]);
+      if (!loadedRef.current.has(`${slot}:${sources[next]}`)) return;
+      setPrevious(shown);
+      setShown(shown.map((value, i) => (i === slot ? next : value)));
+    },
+    [shown, sources],
+  );
 
-  const markLoaded = useCallback((src: string) => {
-    loadedRef.current.add(src);
+  const markLoaded = useCallback((slot: number, src: string) => {
+    loadedRef.current.add(`${slot}:${src}`);
   }, []);
 
-  /** The shown frame, the one fading out, and the one to have ready next. */
-  const isNeeded = (index: number) =>
-    [-1, 0, 1].some(
-      (step) => (current + step + sources.length) % sources.length === index,
-    );
+  /** A card's shown frame, the one fading out, and the one to have ready next. */
+  const isNeeded = (slot: number, index: number) =>
+    index === shown[slot] ||
+    index === previous[slot] ||
+    index === nextFree(shown, slot, sources.length);
 
-  return { current, advance, markLoaded, isNeeded };
+  return { shown, advance, markLoaded, isNeeded };
 }
