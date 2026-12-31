@@ -62,9 +62,11 @@ function Quote({ quote, emphasis }: { quote: string; emphasis: string }) {
 
 export function TestimonialSpotlightSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const { index, step, pointerHandlers } = useTestimonialSpotlight({
     sectionRef,
+    stageRef,
     cursorRef,
     count: slides.length,
   });
@@ -80,71 +82,76 @@ export function TestimonialSpotlightSection() {
       aria-label="Testimonials"
       data-figma-node="3541:102524"
       data-footer-reset
-      {...pointerHandlers}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setSuppressed(true);
-      }}
-      onPointerLeave={() => {
-        setSuppressed(false);
-        pointerHandlers.onPointerLeave();
-      }}
     >
-      <div className="testimonial-spotlight__panel" />
+      <div
+        ref={stageRef}
+        className="testimonial-spotlight__stage"
+        {...pointerHandlers}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setSuppressed(true);
+        }}
+        onPointerLeave={() => {
+          setSuppressed(false);
+          pointerHandlers.onPointerLeave();
+        }}
+      >
+        <div className="testimonial-spotlight__panel" />
 
-      {slides.map((slide, slideIndex) => {
-        const [, role, year] = slide.title.match(/^(.*?)\s*(\d{4})?$/) ?? [];
-        const large = LARGE_PHOTOS[slide.id];
+        {slides.map((slide, slideIndex) => {
+          const [, role, year] = slide.title.match(/^(.*?)\s*(\d{4})?$/) ?? [];
+          const large = LARGE_PHOTOS[slide.id];
 
-        return (
-          <div
-            key={slide.id}
-            className="testimonial-spotlight__slide"
-            aria-hidden={slideIndex !== index}
-          >
-            <div className="testimonial-spotlight__text">
-              <Quote quote={slide.quote} emphasis={slide.emphasis} />
-              <div className="testimonial-spotlight__meta">
-                <p className="testimonial-spotlight__name">{slide.name}</p>
-                <p className="testimonial-spotlight__role">{role}</p>
-                {year ? (
-                  <p className="testimonial-spotlight__year">{year}</p>
-                ) : null}
+          return (
+            <div
+              key={slide.id}
+              className="testimonial-spotlight__slide"
+              aria-hidden={slideIndex !== index}
+            >
+              <div className="testimonial-spotlight__text">
+                <Quote quote={slide.quote} emphasis={slide.emphasis} />
+                <div className="testimonial-spotlight__meta">
+                  <p className="testimonial-spotlight__name">{slide.name}</p>
+                  <p className="testimonial-spotlight__role">{role}</p>
+                  {year ? (
+                    <p className="testimonial-spotlight__year">{year}</p>
+                  ) : null}
+                </div>
+              </div>
+
+              <div
+                className={`testimonial-spotlight__person${large ? "" : " testimonial-spotlight__person--small"}`}
+              >
+                <Image
+                  src={large ?? cutout(slide.photoSrc)}
+                  alt={slide.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 55vw"
+                />
               </div>
             </div>
+          );
+        })}
 
-            <div
-              className={`testimonial-spotlight__person${large ? "" : " testimonial-spotlight__person--small"}`}
-            >
-              <Image
-                src={large ?? cutout(slide.photoSrc)}
-                alt={slide.name}
-                fill
-                sizes="(max-width: 768px) 100vw, 55vw"
-              />
-            </div>
-          </div>
-        );
-      })}
+        <button
+          type="button"
+          className="testimonial-spotlight__hit testimonial-spotlight__hit--prev"
+          aria-label="Previous testimonial"
+          onClick={() => step(-1)}
+        />
+        <button
+          type="button"
+          className="testimonial-spotlight__hit testimonial-spotlight__hit--next"
+          aria-label="Next testimonial"
+          onClick={() => step(1)}
+        />
 
-      <button
-        type="button"
-        className="testimonial-spotlight__hit testimonial-spotlight__hit--prev"
-        aria-label="Previous testimonial"
-        onClick={() => step(-1)}
-      />
-      <button
-        type="button"
-        className="testimonial-spotlight__hit testimonial-spotlight__hit--next"
-        aria-label="Next testimonial"
-        onClick={() => step(1)}
-      />
-
-      <div
-        ref={cursorRef}
-        className="testimonial-spotlight__cursor"
-        aria-hidden="true"
-      >
-        ‹ {index + 1} / {slides.length} ›
+        <div
+          ref={cursorRef}
+          className="testimonial-spotlight__cursor"
+          aria-hidden="true"
+        >
+          ‹ {index + 1} / {slides.length} ›
+        </div>
       </div>
     </section>
   );

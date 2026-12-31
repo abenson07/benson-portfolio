@@ -10,6 +10,7 @@ import {
   type RefObject,
 } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { prefersReducedMotion } from "@/lib/motion/lenis-gsap";
 
@@ -23,15 +24,21 @@ const PERSON_IN = 0.9;
 /** The person follows this long after the text starts. */
 const PERSON_DELAY = 0.45;
 const SWIPE_PX = 50;
+/** Quotes that one full scroll through the pinned section moves past. */
+const SCROLL_STEPS = 2;
+/** The timer won't fire until scrolling has been quiet for this long. */
+const SCROLL_QUIET_MS = 2500;
 
 type Args = {
   sectionRef: RefObject<HTMLElement | null>;
+  stageRef: RefObject<HTMLDivElement | null>;
   cursorRef: RefObject<HTMLDivElement | null>;
   count: number;
 };
 
 export function useTestimonialSpotlight({
   sectionRef,
+  stageRef,
   cursorRef,
   count,
 }: Args) {
@@ -41,6 +48,7 @@ export function useTestimonialSpotlight({
   const [tabVisible, setTabVisible] = useState(true);
   const swipeStart = useRef<number | null>(null);
   const swiped = useRef(false);
+  const lastScroll = useRef(0);
 
   const step = useCallback(
     (direction: 1 | -1) => {
@@ -55,8 +63,8 @@ export function useTestimonialSpotlight({
   );
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    const stage = stageRef.current;
+    if (!stage) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -65,7 +73,7 @@ export function useTestimonialSpotlight({
       },
       { threshold: 0.4 },
     );
-    observer.observe(section);
+    observer.observe(stage);
 
     const onVisibility = () => setTabVisible(!document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
@@ -74,16 +82,60 @@ export function useTestimonialSpotlight({
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [sectionRef]);
+  }, [stageRef]);
+
+  // Scrolling moves relative to whoever is showing, so it never jumps back to
+  // a quote the timer has already passed.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const zoneAt = (progress: number) =>
+      Math.min(SCROLL_STEPS, Math.floor(progress * (SCROLL_STEPS + 1)));
+    let zone: number | null = null;
+
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      scroller: section.closest(".page-wrapper--scrolling-home") ?? undefined,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => {
+        lastScroll.current = Date.now();
+        const next = zoneAt(self.progress);
+        const moved = next - (zone ?? next);
+        zone = next;
+        if (moved) {
+          setIndex((current) => (current + moved + count) % count);
+        }
+      },
+      // Where the page already is on load or resize is not a scroll.
+      onRefresh: (self) => {
+        zone = zoneAt(self.progress);
+      },
+    });
+    zone = zoneAt(trigger.progress);
+
+    return () => {
+      trigger.kill();
+    };
+  }, [sectionRef, count]);
 
   // Timer. Restarts after every change, including manual ones.
   useEffect(() => {
     if (!inView || !tabVisible || prefersReducedMotion()) return;
 
-    const timeout = window.setTimeout(
-      () => setIndex((current) => (current + 1) % count),
-      HOLD_MS,
-    );
+    let timeout: number;
+    const advance = () => {
+      const quietFor = Date.now() - lastScroll.current;
+      if (quietFor < SCROLL_QUIET_MS) {
+        timeout = window.setTimeout(advance, SCROLL_QUIET_MS - quietFor);
+        return;
+      }
+      setIndex((current) => (current + 1) % count);
+    };
+    timeout = window.setTimeout(advance, HOLD_MS);
     return () => window.clearTimeout(timeout);
   }, [index, inView, tabVisible, count]);
 
