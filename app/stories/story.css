@@ -1,0 +1,335 @@
+/* Figma 3543:23458 and 3543:722; sizes are in units of the 1728 frame. */
+.story {
+  --u: calc(100vw / 1728);
+  background: #1e1e1e;
+  color: #f4efe7;
+}
+
+.story-hero {
+  position: relative;
+  padding-bottom: calc(40 * var(--u));
+}
+
+.story-hero__home {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 24px;
+  width: 72px;
+}
+
+.story-hero__home img {
+  width: 100%;
+  height: auto;
+}
+
+.story-hero__media {
+  position: relative;
+  height: calc(810 * var(--u));
+  min-height: 320px;
+  background: #2a2a2a;
+}
+
+.story-hero__media img {
+  object-fit: cover;
+}
+
+.story-hero__heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: calc(-146 * var(--u)) 0 0;
+  text-align: center;
+  font-weight: inherit;
+}
+
+.story-hero__kicker {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-rock-salt), cursive;
+  font-size: max(18px, calc(53 * var(--u)));
+  line-height: 1.2;
+  color: #ff4501;
+  rotate: -2.05deg;
+}
+
+.story-hero__title {
+  /* Long titles shrink so they stay on one line. */
+  font-family: var(--font-pp-neue-corp-tight), "Arial Black", sans-serif;
+  font-size: min(calc(375 * var(--u)), calc(1600 * var(--u) / (var(--chars) * 0.36)));
+  line-height: 0.8;
+  margin-top: calc(-18 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.story-block {
+  position: relative;
+  /* "clip", not "hidden": hidden would stop the sticky text from sticking. */
+  overflow: clip;
+  padding: calc(90 * var(--u)) calc(160 * var(--u));
+}
+
+.story-block--dark {
+  background: #1e1e1e;
+  color: #f4efe7;
+}
+
+.story-block--light {
+  background: #f4efe7;
+  color: #010101;
+}
+
+.story-copy__title {
+  margin: 0 0 calc(32 * var(--u));
+  font-family: var(--font-pp-neue-corp-condensed), "Arial Black", sans-serif;
+  font-size: max(32px, calc(58.75 * var(--u)));
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.story-copy__body,
+.story-columns__column {
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: 1.6;
+}
+
+.story-copy__body {
+  margin: 0;
+}
+
+.story-block--framed {
+  display: flex;
+  align-items: center;
+  padding-left: calc(235 * var(--u));
+  gap: calc(100 * var(--u));
+}
+
+.story-framed__photo {
+  position: relative;
+  flex: none;
+  width: calc(591 * var(--u));
+  height: calc(859 * var(--u));
+  border: calc(17 * var(--u)) solid #fff;
+  background: #d9d9d9;
+  rotate: 0.81deg;
+}
+
+.story-framed__photo img {
+  object-fit: cover;
+}
+
+/* Text beside a tall image: it holds in view while the image scrolls past. */
+.story-aside .story-copy {
+  position: sticky;
+  top: 20vh;
+}
+
+.story-block--framed .story-aside {
+  align-self: stretch;
+  width: calc(520 * var(--u));
+  padding-top: calc(100 * var(--u));
+}
+
+.story-block--columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, calc(514 * var(--u))));
+  justify-content: center;
+  column-gap: calc(75 * var(--u));
+  line-height: 1.5;
+}
+
+.story-columns__column p {
+  margin: 0 0 1.5em;
+  line-height: 1.5;
+}
+
+.story-block--spread {
+  min-height: calc(1220 * var(--u));
+  padding: 0;
+}
+
+.story-spread__headline {
+  position: absolute;
+  top: calc(-10 * var(--u));
+  left: calc(-16 * var(--u));
+  margin: 0;
+  font-family: var(--font-rock-salt), cursive;
+  font-size: calc(108 * var(--u));
+  font-weight: 400;
+  line-height: 1.5;
+  color: #1e1e1e;
+  white-space: nowrap;
+}
+
+.story-spread__headline span {
+  display: block;
+}
+
+.story-block--dark .story-spread__headline {
+  color: #f4efe7;
+}
+
+.story-spread__image {
+  position: relative;
+  display: block;
+  width: calc(900 * var(--u));
+  height: auto;
+  margin-top: calc(270 * var(--u));
+}
+
+.story-block--spread .story-aside {
+  position: absolute;
+  top: calc(400 * var(--u));
+  bottom: calc(40 * var(--u));
+  left: calc(930 * var(--u));
+  width: calc(520 * var(--u));
+}
+
+.story-block--centered {
+  text-align: center;
+}
+
+.story-block--centered .story-copy {
+  max-width: max(34ch, calc(972 * var(--u)));
+  margin: 0 auto;
+}
+
+.story-block--collage {
+  padding: calc(60 * var(--u)) 0 calc(180 * var(--u));
+}
+
+.story-collage {
+  position: relative;
+  aspect-ratio: 1728 / 981;
+}
+
+.story-collage__tile {
+  position: absolute;
+  overflow: hidden;
+  background: #d9d9d9;
+}
+
+.story-collage__tile img {
+  object-fit: cover;
+}
+
+.story-collage__headline,
+.story-collage__note {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-rock-salt), cursive;
+  font-weight: 400;
+}
+
+.story-collage__headline {
+  top: 48.5%;
+  left: 52.7%;
+  width: 47.6%;
+  font-size: calc(68.6 * var(--u));
+  line-height: 1.5;
+  color: #1e1e1e;
+}
+
+.story-block--dark .story-collage__headline {
+  color: #f4efe7;
+}
+
+.story-collage__note {
+  font-size: max(12px, calc(24 * var(--u)));
+  color: #ff4501;
+  rotate: -2.05deg;
+}
+
+.story-collage__note--kicker {
+  top: 23.4%;
+  left: 54.6%;
+}
+
+.story-collage__note--stat {
+  top: 95%;
+  left: 35%;
+}
+
+@media (max-width: 960px) {
+  .story-hero__title {
+    font-size: min(34vw, calc(94vw / (var(--chars) * 0.36)));
+  }
+
+  .story-block,
+  .story-block--framed,
+  .story-block--spread {
+    min-height: 0;
+    padding: 4rem 1.25rem;
+  }
+
+  .story-block--framed {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .story-framed__photo {
+    width: min(80vw, 420px);
+    height: auto;
+    aspect-ratio: 591 / 859;
+    border-width: 10px;
+  }
+
+  .story-block--framed .story-aside,
+  .story-block--spread .story-aside {
+    position: static;
+    width: auto;
+    max-width: 34rem;
+    padding-top: 0;
+  }
+
+  .story-aside .story-copy {
+    position: static;
+  }
+
+  .story-block--columns {
+    grid-template-columns: minmax(0, 34rem);
+  }
+
+  .story-spread__headline {
+    position: static;
+    font-size: 11vw;
+  }
+
+  .story-spread__image {
+    width: 100%;
+    max-width: 480px;
+    margin: 1rem auto 2rem;
+  }
+
+  .story-block--collage {
+    padding: 3rem 0;
+  }
+
+  .story-collage__headline {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    padding: 100% 1.25rem 0;
+    font-size: 8vw;
+  }
+
+  .story-collage {
+    aspect-ratio: auto;
+    padding-bottom: 2rem;
+  }
+
+  /* Tiles become a band above the headline; the notes sit under it. */
+  .story-collage__tile {
+    height: 40vw !important;
+  }
+
+  .story-collage__note {
+    position: static;
+    padding: 0.5rem 1.25rem;
+  }
+}
