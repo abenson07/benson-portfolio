@@ -65,6 +65,16 @@
   color: #141414;
 }
 
+.prefooter__eyebrow {
+  display: block;
+  margin-bottom: 0.25em;
+  font-family: var(--font-rock-salt), "Comic Sans MS", cursive;
+  font-size: 0.45em;
+  line-height: 1.4;
+  text-transform: none;
+  color: #ff4501;
+}
+
 .prefooter__label--archive {
   position: absolute;
   z-index: 1;

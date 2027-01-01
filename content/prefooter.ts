@@ -15,7 +15,7 @@ export const prefooter = {
     ],
   },
   contact: [
-    { label: "Discuss opportunities", href: "/contact" },
+    { eyebrow: "Currently open to", label: "Opportunities", href: "/contact" },
     { label: "Mentorship", href: "/mentorship" },
   ],
 } as const;
