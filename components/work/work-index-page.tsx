@@ -1,18 +1,19 @@
 "use client";
 
 import { VaultSection } from "@/components/home/vault-section";
-import { WorkGallerySection } from "@/components/home/work-gallery-section";
 
-import { WorkIndexIntro } from "./work-index-intro";
+import { FeaturedHeader } from "./featured/featured-header";
+import { FeaturedStack } from "./featured/featured-stack";
 import { WorkIndexShell } from "./work-index-shell";
 
 export function WorkIndexPage() {
   return (
     <WorkIndexShell>
+      <FeaturedHeader />
       <div className="work-index">
-        <WorkIndexIntro />
+        <h1 className="sr-only">Featured work</h1>
+        <FeaturedStack />
         <div className="work-gallery-vault">
-          <WorkGallerySection />
           <VaultSection
             id="vault"
             support="You thought that was all?"
