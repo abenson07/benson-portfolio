@@ -755,3 +755,24 @@ html.custom-cursor-active * {
     opacity: 0;
   }
 }
+
+/*
+ * "Benson Noise" from Figma (mono, size 0.5, #191614): a still grain over the
+ * whole site. The 256px tile is shown at 128px, so one grain is half a pixel.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: url("/noise.png") repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+@media print {
+  body::after {
+    display: none;
+  }
+}
