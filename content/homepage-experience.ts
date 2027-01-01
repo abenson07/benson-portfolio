@@ -1,6 +1,7 @@
 /**
  * Homepage "A well of experience" section.
- * The photos are placeholders borrowed from the case study art.
+ * The photos are placeholders borrowed from the stories and case study art.
+ * The categories are reshuffled on every page load.
  */
 export const experienceHeadline = "A well of experience";
 
@@ -37,7 +38,7 @@ export const experienceCategories = [
 ];
 
 export const experienceImages = [
-  "/alex-bg2.png",
+  "/home/stories/stay-curious.jpg",
   "/case-studies/nutrilyze-2.png",
   "/case-studies/flight-pro-9.png",
   "/case-studies/nutrilyze-6.png",
