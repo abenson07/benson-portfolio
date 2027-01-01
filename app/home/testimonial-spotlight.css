@@ -1,4 +1,4 @@
-/* Figma 3541:102524 — 1728px frame, dark panel 873px, photo starts at 793px. */
+/* Figma 3541:74851 (photo right) and 3541:102481 (photo left), 1728x1117. */
 /* The extra height is the scroll distance: 60vh for each of the two steps. */
 .testimonial-spotlight {
   position: relative;
@@ -14,15 +14,8 @@
   min-height: 34rem;
   overflow: hidden;
   background: #f4efe7;
-  color: #f4efe7;
+  color: #000;
   touch-action: pan-y;
-}
-
-.testimonial-spotlight__panel {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 50.5%;
-  background: #1e1e1e;
 }
 
 /* Grain ("Benson Noise" in Figma). */
@@ -88,6 +81,7 @@
 }
 
 .testimonial-spotlight__name {
+  color: #301b15;
   font-family: var(--font-pp-neue-corp-condensed), "Helvetica Neue", sans-serif;
   font-size: min(3.1vw, 54px);
   line-height: 1;
@@ -107,24 +101,59 @@
   opacity: 0.4;
 }
 
-/* Deliberately crosses the panel edge. */
+/* White-bordered backdrop that the person breaks out of. */
+.testimonial-spotlight__frame {
+  position: absolute;
+  border: clamp(10px, 1.45vw, 25px) solid #fff;
+}
+
+.testimonial-spotlight__frame img {
+  object-fit: cover;
+}
+
+.testimonial-spotlight__slide--photo-right .testimonial-spotlight__frame {
+  top: 6.6%;
+  right: 0;
+  bottom: 0;
+  width: 48.8%;
+}
+
+.testimonial-spotlight__slide--photo-left .testimonial-spotlight__frame {
+  top: 2%;
+  left: 0.9%;
+  bottom: 0;
+  width: 57%;
+}
+
+.testimonial-spotlight__slide--photo-left .testimonial-spotlight__text {
+  left: 55.7%;
+}
+
 .testimonial-spotlight__person {
   position: absolute;
   bottom: 0;
+  height: 100%;
+}
+
+.testimonial-spotlight__slide--photo-right .testimonial-spotlight__person {
   left: 45.9%;
   right: 0;
-  height: 100%;
+}
+
+.testimonial-spotlight__slide--photo-left .testimonial-spotlight__person {
+  left: 0;
+  width: 66%;
 }
 
 /* 440px cutouts: held a little smaller so they don't go soft. */
 .testimonial-spotlight__person--small {
-  left: 40%;
   height: 88%;
 }
 
 .testimonial-spotlight__person img {
   object-fit: contain;
-  object-position: 30% 100%;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.25));
 }
 
 .testimonial-spotlight__hit {
@@ -175,12 +204,15 @@
 }
 
 @media (max-width: 768px) {
-  .testimonial-spotlight__panel {
-    inset: 46% 0 0 0;
+  .testimonial-spotlight__slide .testimonial-spotlight__frame {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 54%;
     width: auto;
   }
 
-  .testimonial-spotlight__text {
+  .testimonial-spotlight__slide .testimonial-spotlight__text {
     top: 46%;
     left: var(--body-inline-padding);
     right: var(--body-inline-padding);
@@ -193,6 +225,7 @@
   }
 
   .testimonial-spotlight__name {
+  color: #301b15;
     font-size: 1.75rem;
   }
 
@@ -202,14 +235,16 @@
     line-height: 18px;
   }
 
-  .testimonial-spotlight__person,
-  .testimonial-spotlight__person--small {
+  .testimonial-spotlight__slide .testimonial-spotlight__person {
     left: 0;
+    right: 0;
+    width: auto;
     bottom: 54%;
-    height: 44%;
+    height: 45%;
   }
 
+  /* The shadow would spill past the photo area onto the quote. */
   .testimonial-spotlight__person img {
-    object-position: 50% 100%;
+    filter: none;
   }
 }
