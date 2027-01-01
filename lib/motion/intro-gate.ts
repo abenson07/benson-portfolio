@@ -2,6 +2,6 @@
 
 export const INTRO_REVEAL_EVENT = "intro:reveal";
 
-export function isIntroPending() {
-  return document.querySelector("[data-intro-root]:not([data-done])") !== null;
+export function isIntroPending(hero: HTMLElement) {
+  return hero.dataset.intro === "pending" || hero.dataset.intro === "playing";
 }

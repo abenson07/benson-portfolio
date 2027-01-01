@@ -1,12 +1,7 @@
 import { HomePage } from "./home-page";
-import { Intro } from "./intro/intro";
+import { readSignature } from "./intro/read-signature";
 
 /** Always renders the scrolling homepage — mobile snap route removed. */
 export function ResponsiveHomePage() {
-  return (
-    <>
-      <Intro />
-      <HomePage />
-    </>
-  );
+  return <HomePage signature={readSignature()} />;
 }

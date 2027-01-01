@@ -1,20 +1,46 @@
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  overflow: hidden;
+/*
+ * Page intro. It happens inside the hero: the hero's own photo starts small on
+ * black and scales up, with everything else held back until it's done.
+ */
+
+.hero:is([data-intro="pending"], [data-intro="playing"]),
+.home-hero-section__masked:has(.hero:is([data-intro="pending"], [data-intro="playing"])) {
   background: #000;
-  touch-action: none;
-  /* Failsafe: never leave the page covered if scripts don't load. */
+}
+
+.hero:is([data-intro="pending"], [data-intro="playing"]) .hero__stage,
+.hero[data-intro="pending"] .hero__portrait {
+  visibility: hidden;
+}
+
+/* Failsafe: never leave the hero empty if scripts don't load. */
+.hero[data-intro="pending"] :is(.hero__stage, .hero__portrait) {
   animation: intro-failsafe 0s 12s forwards;
 }
 
-/* Shown by the script once the images are ready. */
-.intro__frame {
-  position: absolute;
-  inset: 0;
-  visibility: hidden;
+/* The torn edge is off during the intro; its seam shows as a line on black. */
+.home-hero-section__masked:has(.hero:is([data-intro="pending"], [data-intro="playing"])) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hero[data-intro="playing"] .hero__portrait {
   will-change: transform;
+}
+
+/* Scale from the middle of the screen; the hero is a bit taller than it. */
+.hero__portrait {
+  transform-origin: 50% 50dvh;
+}
+
+.home-hero-section > .tear-transition {
+  transition: opacity 0.4s ease;
+}
+
+.home-hero-section:has(.hero:is([data-intro="pending"], [data-intro="playing"]))
+  > .tear-transition {
+  opacity: 0;
+  transition: none;
 }
 
 .intro__shot {
@@ -22,17 +48,29 @@
   inset: 0;
 }
 
-.intro__shot img {
+.hero__portrait .intro__shot img {
+  position: absolute;
+  height: 100%;
   object-fit: cover;
+}
+
+.hero:not([data-intro="pending"], [data-intro="playing"]) .intro__shot {
+  display: none;
 }
 
 .intro__signature {
   position: absolute;
-  top: 50%;
+  z-index: 1;
+  top: 50dvh;
   left: 50%;
   translate: -50% -50%;
   width: min(68vw, 760px);
   aspect-ratio: 1425 / 720;
+  pointer-events: none;
+}
+
+.hero:not([data-intro="pending"], [data-intro="playing"]) .intro__signature {
+  transition: opacity 0.15s;
 }
 
 .intro__source {
@@ -50,12 +88,18 @@
 
 @keyframes intro-failsafe {
   to {
-    visibility: hidden;
+    visibility: visible;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro {
+  .hero .hero__stage,
+  .hero .hero__portrait {
+    visibility: visible !important;
+  }
+
+  .intro__shot,
+  .intro__signature {
     display: none;
   }
 }

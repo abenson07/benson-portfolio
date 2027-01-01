@@ -65,7 +65,7 @@ export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
     };
 
     const onReveal = () => enter(true);
-    if (isIntroPending()) {
+    if (isIntroPending(root)) {
       window.addEventListener(INTRO_REVEAL_EVENT, onReveal, { once: true });
     } else {
       enter(false);
