@@ -150,7 +150,9 @@
 
 .stories__body {
   width: calc(517 * var(--u));
-  margin: calc(56 * var(--u)) 0 0 calc(-4 * var(--u));
+  margin: 40px 0 0 calc(-4 * var(--u));
+  /* Scales with the frame but snaps to the 8px grid. */
+  margin-top: round(calc(42 * var(--u)), 8px);
   font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
   font-size: max(12px, calc(16 * var(--u)));
   line-height: 1.1;
