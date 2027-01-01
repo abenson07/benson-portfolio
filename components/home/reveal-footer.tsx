@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useRef } from "react";
 
 import { homepageFooter } from "@/content/homepage-footer";
@@ -75,7 +76,16 @@ export function RevealFooter({ variant = "lift" }: { variant?: FooterVariant }) 
             {homepageFooter.columns.map((column) => (
               <div key={column.title} className="reveal-footer__column">
                 <p className="reveal-footer__column-title">{column.title}</p>
-                {column.items.map((item) => (
+                {column.items.map((item) =>
+                  item === "The Vault" ? (
+                    <Link
+                      key={item}
+                      href="/vault"
+                      className="reveal-footer__nav-item"
+                    >
+                      {item}
+                    </Link>
+                  ) : (
                   <button
                     key={item}
                     type="button"
@@ -88,7 +98,8 @@ export function RevealFooter({ variant = "lift" }: { variant?: FooterVariant }) 
                   >
                     {item}
                   </button>
-                ))}
+                  ),
+                )}
               </div>
             ))}
           </nav>

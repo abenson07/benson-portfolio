@@ -16,7 +16,7 @@ import "@/app/home/hero.css";
 const NAV_ITEMS = [
   { label: "Work", href: "/work" },
   { label: "Skills", href: "/skills" },
-  { label: "Vault", href: "/work" },
+  { label: "Vault", href: "/vault" },
 ] as const;
 
 /** `preview` is set only on the /hero/* comparison pages. */

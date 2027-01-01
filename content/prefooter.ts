@@ -1,7 +1,7 @@
 export const prefooter = {
   archive: {
-    label: "Explore the archive",
-    href: "/work",
+    label: "Explore the vault",
+    href: "/vault",
     /** Each card steps to the next one when the mouse enters it. */
     screenshots: [
       "/work/analyze.png",

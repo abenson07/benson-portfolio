@@ -1,7 +1,7 @@
 export const homepageFooter = {
   statement: ["The right blend of skills", "for what comes next"],
   wordmark: "BENSON",
-  // Placeholder items — none link anywhere yet ("coming soon" on hover).
+  // Placeholders ("coming soon" on hover), except The Vault which links to /vault.
   columns: [
     { title: "Follow", items: ["LinkedIn", "Instagram", "Dribbble"] },
     { title: "Find", items: ["My Work", "The Vault", "Past Experience"] },

@@ -17,6 +17,7 @@ export function WorkIndexPage() {
             id="vault"
             support="You thought that was all?"
             heading="THE VAULT"
+            headingHref="/vault"
             cta="Enter if you dare..."
             showArrow={false}
             figmaNode="3041:52265"
