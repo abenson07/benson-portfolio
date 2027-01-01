@@ -4,6 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 
+import { HeroPortrait } from "@/components/home/intro/hero-portrait";
+import type { Signature } from "@/components/home/intro/read-signature";
+
 import { useHeroContentParallax } from "@/lib/motion/use-hero-content-parallax";
 
 import { HERO_POSITIONS, type HeroPosition } from "./positions";
@@ -20,7 +23,14 @@ const NAV_ITEMS = [
 ] as const;
 
 /** `preview` is set only on the /hero/* comparison pages. */
-export function Hero({ preview }: { preview?: HeroPosition }) {
+export function Hero({
+  preview,
+  signature,
+}: {
+  preview?: HeroPosition;
+  /** Passed on the homepage only; it turns on the page intro. */
+  signature?: Signature;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -33,16 +43,9 @@ export function Hero({ preview }: { preview?: HeroPosition }) {
       className="hero"
       data-position={preview ?? "low"}
       data-figma-node="3536:53115"
+      data-intro={signature ? "pending" : undefined}
     >
-      <div className="hero__portrait" data-hero-fade aria-hidden>
-        <Image
-          src="/hero/hero-computer.png"
-          alt=""
-          fill
-          sizes="(max-aspect-ratio: 16/9) 178dvh, 100vw"
-          preload
-        />
-      </div>
+      <HeroPortrait signature={signature} />
 
       <div className="hero__stage">
         <header className="hero__header" data-hero-fade>

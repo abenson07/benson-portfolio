@@ -2,6 +2,7 @@ import { ExperienceSection } from "./experience-section";
 import { Hero } from "./hero/hero";
 import type { HeroPosition } from "./hero/positions";
 import { HomePageShell } from "./home-page-shell";
+import type { Signature } from "./intro/read-signature";
 import { MissionSection } from "./mission/mission-section";
 import type { MissionVariant } from "./mission/variants";
 import { PillarsSection } from "./pillars/pillars-section";
@@ -18,12 +19,18 @@ const MISSION_VARIANT: MissionVariant = "ghost";
 /** "More Soon" is hidden for now; flip to bring it back. */
 const SHOW_MORE_SOON: boolean = false;
 
-export function HomePage({ heroPreview }: { heroPreview?: HeroPosition }) {
+export function HomePage({
+  heroPreview,
+  signature,
+}: {
+  heroPreview?: HeroPosition;
+  signature?: Signature;
+}) {
   return (
     <HomePageShell>
       <section className="home-hero-section" data-figma-node="3536:53115">
         <div className="home-hero-section__masked">
-          <Hero preview={heroPreview} />
+          <Hero preview={heroPreview} signature={signature} />
         </div>
         <TearTransition variant="hero" />
       </section>
