@@ -87,7 +87,12 @@ export function PreFooterSection() {
 
         {prefooter.contact.map((item) => (
           <Link key={item.href} href={item.href} className="prefooter__card">
-            <span className="prefooter__label">{item.label}</span>
+            <span className="prefooter__label">
+              {"eyebrow" in item ? (
+                <span className="prefooter__eyebrow">{item.eyebrow} </span>
+              ) : null}
+              {item.label}
+            </span>
           </Link>
         ))}
       </div>
