@@ -42,7 +42,9 @@ function BlockBody({ block }: { block: StoryBlock }) {
               <Image src={block.image} alt="" fill sizes="(max-width: 960px) 80vw, 34vw" />
             ) : null}
           </div>
-          <Copy title={block.title} body={block.body} />
+          <div className="story-aside">
+            <Copy title={block.title} body={block.body} />
+          </div>
         </>
       );
     case "columns":
@@ -69,7 +71,9 @@ function BlockBody({ block }: { block: StoryBlock }) {
             height={1372}
             sizes="(max-width: 960px) 90vw, 52vw"
           />
-          <Copy title={block.title} body={block.body} />
+          <div className="story-aside">
+            <Copy title={block.title} body={block.body} />
+          </div>
         </>
       );
     case "centered":

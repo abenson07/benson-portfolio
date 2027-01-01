@@ -66,7 +66,8 @@
 
 .story-block {
   position: relative;
-  overflow: hidden;
+  /* "clip", not "hidden": hidden would stop the sticky text from sticking. */
+  overflow: clip;
   padding: calc(90 * var(--u)) calc(160 * var(--u));
 }
 
@@ -120,8 +121,16 @@
   object-fit: cover;
 }
 
-.story-block--framed .story-copy {
+/* Text beside a tall image: it holds in view while the image scrolls past. */
+.story-aside .story-copy {
+  position: sticky;
+  top: 20vh;
+}
+
+.story-block--framed .story-aside {
+  align-self: stretch;
   width: calc(520 * var(--u));
+  padding-top: calc(100 * var(--u));
 }
 
 .story-block--columns {
@@ -171,9 +180,10 @@
   margin-top: calc(270 * var(--u));
 }
 
-.story-block--spread .story-copy {
+.story-block--spread .story-aside {
   position: absolute;
-  top: calc(628 * var(--u));
+  top: calc(400 * var(--u));
+  bottom: calc(40 * var(--u));
   left: calc(930 * var(--u));
   width: calc(520 * var(--u));
 }
@@ -268,11 +278,16 @@
     border-width: 10px;
   }
 
-  .story-block--framed .story-copy,
-  .story-block--spread .story-copy {
+  .story-block--framed .story-aside,
+  .story-block--spread .story-aside {
     position: static;
     width: auto;
     max-width: 34rem;
+    padding-top: 0;
+  }
+
+  .story-aside .story-copy {
+    position: static;
   }
 
   .story-block--columns {
