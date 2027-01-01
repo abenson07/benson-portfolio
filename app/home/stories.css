@@ -192,7 +192,7 @@
 
   .stories__body {
     width: auto;
-    margin-top: 1.5rem;
+    margin-top: 16px;
     max-width: 34rem;
   }
 }
