@@ -1,6 +1,6 @@
 /**
- * Draws the signature on a canvas like a pen would: uneven width, a slight
- * wobble and stray grain. Each frame only paints the new bit of line, which
+ * Draws the signature on a canvas like a pen would: slightly uneven width and
+ * a soft, barely rough edge. Each frame only paints the new bit of line, which
  * keeps it smooth (an SVG filter re-rasterizes the whole screen every frame).
  */
 
@@ -29,9 +29,9 @@ function samplePaths(paths: SVGPathElement[]) {
       const point = path.getPointAtLength(at);
       const n = samples.length;
       samples.push({
-        x: point.x + Math.sin(n * 0.55) * 0.7 + Math.sin(n * 1.7 + 2) * 0.6,
-        y: point.y + Math.cos(n * 0.47) * 0.7 + Math.sin(n * 1.3) * 0.6,
-        width: WIDTH * (1 + Math.sin(n * 0.09) * 0.14 + Math.sin(n * 0.8) * 0.07),
+        x: point.x + Math.sin(n * 0.55) * 0.35 + Math.sin(n * 1.7 + 2) * 0.2,
+        y: point.y + Math.cos(n * 0.47) * 0.35 + Math.sin(n * 1.3) * 0.2,
+        width: WIDTH * (1 + Math.sin(n * 0.09) * 0.09 + Math.sin(n * 0.8) * 0.02),
         join: i > 0,
       });
     }
@@ -77,19 +77,19 @@ export function createPen(
       const from = sample.join ? samples[drawn - 1] : sample;
       const size = sample.width * weight;
       context.globalAlpha = 1;
-      context.lineWidth = size * 0.82;
+      context.lineWidth = size * 0.9;
       context.beginPath();
       context.moveTo(from.x, from.y);
       context.lineTo(sample.x, sample.y);
       context.stroke();
-      // Ink catching on the paper either side of the line.
-      for (let i = 0; i < 4; i++) {
-        context.globalAlpha = 0.35 + grain() * 0.65;
+      // A faint bit of tooth along the edge of the line.
+      for (let i = 0; i < 2; i++) {
+        context.globalAlpha = 0.15 + grain() * 0.25;
         context.beginPath();
         context.arc(
-          sample.x + (grain() - 0.5) * size * 1.35,
-          sample.y + (grain() - 0.5) * size * 1.35,
-          0.6 + grain() * 1.3,
+          sample.x + (grain() - 0.5) * size,
+          sample.y + (grain() - 0.5) * size,
+          0.5 + grain() * 0.6,
           0,
           Math.PI * 2,
         );
