@@ -2,56 +2,76 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
 
-import { INTRO_REVEAL_EVENT, INTRO_SEEN_KEY } from "@/lib/motion/intro-gate";
+import { INTRO_REVEAL_EVENT } from "@/lib/motion/intro-gate";
 import { prefersReducedMotion } from "@/lib/motion/lenis-gsap";
+
+import { createPen } from "./pen-signature";
 
 import "@/app/home/intro.css";
 
-// Seconds. The page finishes sliding in just under 4s after the start.
-const DRAW = 1.9;
-const PHOTO_FADE = 0.6;
-const HOLD = 0.3;
-const SIGNATURE_FADE = 0.35;
-const REVEAL = 0.4;
-const SKIP_REVEAL = 0.25;
+/**
+ * Flipped through as the frame grows; the hero photo is always the last.
+ * `focus` keeps the person in shot when the screen crops the photo.
+ */
+const SHOTS = [
+  { src: "/home/stories/agentic-journey.jpg", focus: "68% 45%" },
+  { src: "/home/stories/connect-the-dots.jpg", focus: "85% 50%" },
+  { src: "/home/stories/real-problem.jpg", focus: "62% 25%" },
+  // Framed exactly like the hero, so the hand-over is seamless.
+  { src: "/hero/hero-computer.png", focus: "50% 50%" },
+];
 
+// Milliseconds.
+const GROW = 2400;
+const HOLD = 1000;
+const DRAW = 2200;
+const SIGNATURE_FADE = 300;
+const REVEAL = 400;
+const SKIP_REVEAL = 250;
+/** Longest wait for the images before starting anyway. */
+const ASSET_WAIT = 2000;
+
+const START_SCALE = 0.16;
 const SKIP_EVENTS = ["pointerdown", "wheel", "touchstart", "keydown"] as const;
+
+// Lives as long as the document: replays on reload, not on in-app navigation.
+let played = false;
+
+function loadedOnHomepage() {
+  const [entry] = performance.getEntriesByType("navigation");
+  return !entry || new URL(entry.name).pathname === window.location.pathname;
+}
 
 type IntroOverlayProps = {
   viewBox: string;
   paths: string[];
 };
 
-function hasSeenIntro() {
-  try {
-    return sessionStorage.getItem(INTRO_SEEN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-
 export function IntroOverlay({ viewBox, paths }: IntroOverlayProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [x, y, width, height] = viewBox.split(/[\s,]+/).map(Number);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    if (hasSeenIntro() || prefersReducedMotion()) {
+    if (played || !loadedOnHomepage() || prefersReducedMotion()) {
       root.dataset.done = "true";
       root.style.display = "none";
       return;
     }
 
-    const strokes = Array.from(root.querySelectorAll("path"));
-    const photo = root.querySelector(".intro__photo");
-    const signature = root.querySelector(".intro__signature");
-    const lengths = strokes.map((stroke) => stroke.getTotalLength());
-    const total = lengths.reduce((sum, length) => sum + length, 0);
+    const frame = root.querySelector<HTMLElement>(".intro__frame")!;
+    const shots = Array.from(root.querySelectorAll<HTMLElement>(".intro__shot"));
+    const signature = root.querySelector<HTMLCanvasElement>(".intro__signature")!;
+    const pen = createPen(
+      signature,
+      Array.from(root.querySelectorAll("path")),
+      viewBox.split(/[\s,]+/).map(Number),
+    );
+    const animations: Animation[] = [];
     let revealed = false;
+    let cancelled = false;
 
     const stopListening = () => {
       SKIP_EVENTS.forEach((name) => window.removeEventListener(name, skip, true));
@@ -60,81 +80,98 @@ export function IntroOverlay({ viewBox, paths }: IntroOverlayProps) {
     const reveal = (duration: number) => {
       if (revealed) return;
       revealed = true;
+      played = true;
       stopListening();
+      pen.stop();
       root.dataset.done = "true";
-      try {
-        sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-      } catch {
-        // Storage blocked: the intro simply plays again next time.
-      }
       window.dispatchEvent(new Event(INTRO_REVEAL_EVENT));
-      gsap.to(root, {
-        autoAlpha: 0,
+      const out = root.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration,
-        ease: "power2.inOut",
-        onComplete: () => {
-          root.style.display = "none";
-        },
+        easing: "ease-in-out",
+        fill: "forwards",
       });
+      animations.push(out);
+      out.onfinish = () => {
+        root.style.display = "none";
+      };
     };
 
-    const timeline = gsap.timeline();
-    let at = 0;
-    strokes.forEach((stroke, index) => {
-      const duration = (lengths[index] / total) * DRAW;
-      // Hidden until its turn, or the round cap leaves a dot at the start.
-      gsap.set(stroke, { strokeDasharray: "1 2", strokeDashoffset: 1, autoAlpha: 0 });
-      timeline.set(stroke, { autoAlpha: 1 }, at);
-      timeline.to(stroke, { strokeDashoffset: 0, duration, ease: "sine.inOut" }, at);
-      at += duration;
-    });
-    timeline.to(photo, { opacity: 1, duration: PHOTO_FADE, ease: "power1.inOut" }, at);
-    at += PHOTO_FADE + HOLD;
-    timeline.to(signature, { opacity: 0, duration: SIGNATURE_FADE }, at);
-    timeline.call(() => reveal(REVEAL), undefined, at + SIGNATURE_FADE);
-
     function skip() {
-      timeline.kill();
       reveal(SKIP_REVEAL);
     }
 
+    // Transform and opacity only, so the browser keeps them smooth while the
+    // rest of the page is still loading.
+    const play = () => {
+      if (cancelled || revealed) return;
+      const grow = frame.animate(
+        [{ transform: `scale(${START_SCALE})` }, { transform: "scale(1)" }],
+        { duration: GROW, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "both" },
+      );
+      animations.push(grow);
+      shots.forEach((shot, index) => {
+        if (index === 0) return;
+        animations.push(
+          shot.animate([{ opacity: 0 }, { opacity: 1 }], {
+            delay: (GROW * 0.9 * index) / (shots.length - 1),
+            duration: 1,
+            fill: "both",
+          }),
+        );
+      });
+      frame.style.visibility = "visible";
+      pen.draw(DRAW / 1000);
+
+      const out = signature.animate([{ opacity: 1 }, { opacity: 0 }], {
+        delay: GROW + HOLD - SIGNATURE_FADE,
+        duration: SIGNATURE_FADE,
+        fill: "forwards",
+      });
+      animations.push(out);
+      out.onfinish = () => reveal(REVEAL);
+    };
+
     SKIP_EVENTS.forEach((name) => window.addEventListener(name, skip, true));
 
+    const decoded = Promise.all(
+      Array.from(root.querySelectorAll("img"), (img) => img.decode().catch(() => {})),
+    );
+    const timeout = new Promise((resolve) => window.setTimeout(resolve, ASSET_WAIT));
+    void Promise.race([decoded, timeout]).then(play);
+
     return () => {
+      cancelled = true;
       stopListening();
-      timeline.kill();
-      gsap.killTweensOf(root);
+      pen.stop();
+      animations.forEach((animation) => {
+        animation.onfinish = null;
+        animation.cancel();
+      });
     };
-  }, []);
+  }, [viewBox]);
 
   return (
     <div ref={rootRef} className="intro" data-intro-root aria-hidden>
-      <div className="intro__photo">
-        {/* Same file and framing as the hero, so the hand-over is seamless. */}
-        <Image
-          src="/hero/hero-computer.png"
-          alt=""
-          fill
-          sizes="(max-aspect-ratio: 16/9) 178dvh, 100vw"
-          preload
-        />
+      <div className="intro__frame">
+        {SHOTS.map(({ src, focus }) => (
+          <div key={src} className="intro__shot">
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="(max-aspect-ratio: 16/9) 178dvh, 100vw"
+              loading="eager"
+              style={{ objectPosition: focus }}
+            />
+          </div>
+        ))}
       </div>
-      <svg className="intro__signature" viewBox={viewBox}>
-        <defs>
-          {/* Pen on paper: wobble the edges, then let some grain show through. */}
-          <filter id="intro-pen" filterUnits="userSpaceOnUse" x={x} y={y} width={width} height={height}>
-            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="wobble" />
-            <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="grain" />
-            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.75" result="tooth" />
-            <feComposite in="rough" in2="tooth" operator="in" />
-          </filter>
-        </defs>
-        <g filter="url(#intro-pen)">
-          {paths.map((d) => (
-            <path key={d} d={d} pathLength={1} />
-          ))}
-        </g>
+      <canvas className="intro__signature" />
+      {/* Never shown; the pen reads its points from these. */}
+      <svg className="intro__source" viewBox={viewBox}>
+        {paths.map((d) => (
+          <path key={d} d={d} />
+        ))}
       </svg>
     </div>
   );

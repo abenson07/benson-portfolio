@@ -2,50 +2,49 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
-  background: #1e1e1e;
+  overflow: hidden;
+  background: #000;
   touch-action: none;
   /* Failsafe: never leave the page covered if scripts don't load. */
-  animation: intro-failsafe 0s 8s forwards;
+  animation: intro-failsafe 0s 12s forwards;
 }
 
-html[data-intro="skip"] .intro {
-  display: none;
-}
-
-.intro__photo {
+/* Shown by the script once the images are ready. */
+.intro__frame {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
 }
 
-.intro__photo img {
+.intro__shot {
+  position: absolute;
+  inset: 0;
+}
+
+.intro__shot img {
   object-fit: cover;
-  object-position: center;
 }
 
 .intro__signature {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
   width: min(68vw, 760px);
-  max-height: 60dvh;
-  overflow: visible;
-  fill: none;
-  stroke: #f4efe7;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  aspect-ratio: 1425 / 720;
 }
 
-/* Hidden until the timeline draws it. */
-.intro__signature path {
+.intro__source {
+  position: absolute;
+  width: 0;
+  height: 0;
   visibility: hidden;
 }
 
 @media (max-width: 768px) {
   .intro__signature {
     width: 90vw;
-    stroke-width: 11;
   }
 }
 
