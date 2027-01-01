@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
+import { SkillsPageView } from "@/components/skills/skills-page";
+import { skillsIntro } from "@/content/skills";
+
 export const metadata: Metadata = {
-  title: "Skills",
+  title: `${skillsIntro.kicker} ${skillsIntro.title}`,
 };
 
 export default function SkillsPage() {
-  return null;
+  return <SkillsPageView />;
 }
