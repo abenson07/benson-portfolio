@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { HomePageShell } from "@/components/home/home-page-shell";
 import { RevealFooter } from "@/components/home/reveal-footer";
@@ -11,7 +11,14 @@ import { StoryBlockView } from "./story-block";
 
 import "@/app/stories/story.css";
 
-export function StoryPageView({ story }: { story: StoryPage }) {
+export function StoryPageView({
+  story,
+  children,
+}: {
+  story: StoryPage;
+  /** Anything to show after the blocks, above the footer. */
+  children?: ReactNode;
+}) {
   return (
     <HomePageShell>
       <article className="story">
@@ -38,6 +45,7 @@ export function StoryPageView({ story }: { story: StoryPage }) {
         {story.blocks.map((block, index) => (
           <StoryBlockView key={index} block={block} />
         ))}
+        {children}
       </article>
       <RevealFooter />
     </HomePageShell>
