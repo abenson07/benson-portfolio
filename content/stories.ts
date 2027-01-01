@@ -50,7 +50,7 @@ export const storyGroups: StoryGroup[] = [
         id: "builder",
         title: "Natural born builder",
         description: "From building a business to creating production software and tools for myself, I go beyond just the PRD.",
-        image: "/home/stories/builder.jpg",
+        image: "/home/stories/builder-lit-face.jpg",
       },
       {
         id: "improving",
