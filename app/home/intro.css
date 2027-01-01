@@ -4,7 +4,10 @@
  */
 
 .hero:is([data-intro="pending"], [data-intro="playing"]),
-.home-hero-section__masked:has(.hero:is([data-intro="pending"], [data-intro="playing"])) {
+.home-hero-section__masked:has(.hero:is([data-intro="pending"], [data-intro="playing"])),
+.page-wrapper:has(.hero:is([data-intro="pending"], [data-intro="playing"])),
+html:has(.hero:is([data-intro="pending"], [data-intro="playing"])),
+body:has(.hero:is([data-intro="pending"], [data-intro="playing"])) {
   background: #000;
 }
 
@@ -16,12 +19,6 @@
 /* Failsafe: never leave the hero empty if scripts don't load. */
 .hero[data-intro="pending"] :is(.hero__stage, .hero__portrait) {
   animation: intro-failsafe 0s 12s forwards;
-}
-
-/* The torn edge is off during the intro; its seam shows as a line on black. */
-.home-hero-section__masked:has(.hero:is([data-intro="pending"], [data-intro="playing"])) {
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
 .hero[data-intro="playing"] .hero__portrait {

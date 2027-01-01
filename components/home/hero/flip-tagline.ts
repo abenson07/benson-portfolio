@@ -1,9 +1,9 @@
 import gsap from "gsap";
 
-// The role holds, then the letters turn over in a sweep from left to right.
+// The role holds, then the letters turn over, from the center out to both ends.
 const ROLE_HOLD = 2.2;
 const HALF_TURN = 0.28;
-const SWEEP = 0.9;
+const SWEEP = 0.6;
 // Hover turns it back a bit quicker than the first reveal.
 const HOVER_SPEED = 1.6;
 
@@ -50,7 +50,8 @@ export function flipTagline(flip: HTMLElement): () => void {
       // Timing follows position, so both lines turn together where they overlap.
       const startFor = (char: HTMLElement) => {
         const box = char.getBoundingClientRect();
-        return ((box.left + box.width / 2 - left) / width) * SWEEP;
+        const fromCenter = box.left + box.width / 2 - (left + width / 2);
+        return (Math.abs(fromCenter) / (width / 2)) * SWEEP;
       };
       const tl = gsap.timeline({ delay: ROLE_HOLD, paused: hovered });
       timeline = tl;

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 
 import "@/app/home/tear.css";
 
@@ -12,6 +13,16 @@ const TEAR_SRC = {
 } as const;
 
 export function TearTransition({ variant }: TearTransitionProps) {
+  // The hero is cut with this image as a CSS mask, and shows nothing until it
+  // loads. Masks are fetched in CORS mode, so the preload has to match.
+  if (variant === "hero") {
+    preload("/home/tear-footer.png", {
+      as: "image",
+      crossOrigin: "anonymous",
+      fetchPriority: "high",
+    });
+  }
+
   return (
     <div
       className={`tear-transition tear-transition--${variant}`}

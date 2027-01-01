@@ -20,8 +20,9 @@
   mask-image:
     linear-gradient(#000 0 0),
     url("/home/tear-footer.png");
-  -webkit-mask-size: 100% calc(100% - var(--tear-band-height)), 100% var(--tear-band-height);
-  mask-size: 100% calc(100% - var(--tear-band-height)), 100% var(--tear-band-height);
+  /* The 1px overlap stops a hairline showing where the two layers meet. */
+  -webkit-mask-size: 100% calc(100% - var(--tear-band-height) + 1px), 100% var(--tear-band-height);
+  mask-size: 100% calc(100% - var(--tear-band-height) + 1px), 100% var(--tear-band-height);
   -webkit-mask-position: top, bottom;
   mask-position: top, bottom;
   -webkit-mask-repeat: no-repeat;
