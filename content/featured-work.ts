@@ -4,6 +4,8 @@ export type FeaturedWorkItem = {
   title: string;
   tagline: string;
   imageSrc: string;
+  /** CSS object-position, for photos whose subject is off center. */
+  imagePosition?: string;
 };
 
 /** Cards stack in this order on /work. */
@@ -19,5 +21,12 @@ export const featuredWork: FeaturedWorkItem[] = [
     title: "Spend Better",
     tagline: "A bank for those who live paycheck to paycheck.",
     imageSrc: "/work/featured/flexcard.png",
+  },
+  {
+    slug: "analyze",
+    title: "Shock and Awe",
+    tagline: "Web analytics is complicated, but it doesn't have to be.",
+    imageSrc: "/case-studies/Analyze 01_background.png",
+    imagePosition: "30% center",
   },
 ];

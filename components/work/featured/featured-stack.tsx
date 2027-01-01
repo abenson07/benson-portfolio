@@ -51,6 +51,7 @@ export function FeaturedStack() {
                   src={item.imageSrc}
                   alt=""
                   fill
+                  style={{ objectPosition: item.imagePosition }}
                   sizes="(max-width: 768px) 44vw, 26vw"
                   priority={index === 0}
                   unoptimized

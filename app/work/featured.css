@@ -97,6 +97,11 @@
   margin: 0;
 }
 
+/* A long tagline wraps before it can run under the image. */
+.featured-card__tagline {
+  max-width: calc(50% - var(--image-width) / 2 - 12px);
+}
+
 .featured-card__links {
   display: flex;
   flex-direction: column;
