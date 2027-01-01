@@ -74,9 +74,21 @@
 }
 
 /* Hovering or focusing one card dims the rest. */
-.stories__track:has(.stories__card:is(:hover, :focus-visible))
-  .stories__card:not(:hover, :focus-visible) {
+.stories__track:has(.stories__card:is(:hover, :focus-visible, :focus-within))
+  .stories__card:not(:hover, :focus-visible, :focus-within) {
   opacity: 0.45;
+}
+
+.stories__card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.stories__card-link:focus-visible {
+  outline: 2px solid #ff4501;
+  outline-offset: -4px;
+  border-radius: inherit;
 }
 
 .stories__card-image {
@@ -135,7 +147,7 @@
   height: calc(14 * var(--u));
 }
 
-.stories__card:is(:hover, :focus-visible) .stories__card-reveal {
+.stories__card:is(:hover, :focus-visible, :focus-within) .stories__card-reveal {
   grid-template-rows: 1fr;
   opacity: 1;
 }
@@ -159,6 +171,24 @@
   /* Equal heights keep both groups' headings and cards on the same line. */
   min-height: 4.4em;
   color: #1e1e1e;
+}
+
+/* Story pages, Figma 3543:23483. */
+.stories--dark {
+  background: #1e1e1e;
+  color: #ded8d2;
+}
+
+.stories--dark .stories__card {
+  color: #000;
+}
+
+.stories--dark .stories__card--image {
+  color: #f4efe7;
+}
+
+.stories--dark .stories__body {
+  color: #d5d5d5;
 }
 
 @media (max-width: 960px), (prefers-reduced-motion: reduce) {
