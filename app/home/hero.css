@@ -24,40 +24,6 @@
   height: 100dvh;
 }
 
-.hero__header {
-  position: absolute;
-  z-index: 2;
-  top: 23px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-}
-
-.hero__logo {
-  position: absolute;
-  top: 1px;
-  left: 20px;
-  width: clamp(72px, 6.8vw, 117px);
-}
-
-.hero__logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hero__nav {
-  display: flex;
-  gap: 16px;
-  padding: 8px;
-  font-family: var(--font-pp-neue-corp-condensed), "Helvetica Neue", sans-serif;
-  font-size: clamp(1.5rem, 2.315vw, 2.5rem);
-  font-weight: 800;
-  line-height: 0.8;
-  text-transform: uppercase;
-}
-
 .hero__content {
   position: absolute;
   inset: 0;
@@ -198,15 +164,6 @@
   /* Bottom of the screen, clear of the face in the photo. */
   .hero[data-position="low"] .hero__lockup {
     top: calc(50dvh - 15.13vw - 56px);
-  }
-
-  .hero__header {
-    justify-content: flex-end;
-    padding-right: 12px;
-  }
-
-  .hero__logo {
-    left: 16px;
   }
 }
 

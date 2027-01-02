@@ -1,4 +1,4 @@
-import { TopNav } from "@/components/home/top-nav";
+import { SiteNav } from "@/components/site-nav";
 
 type ExperiencesHeaderProps = {
   hero: {
@@ -10,7 +10,7 @@ type ExperiencesHeaderProps = {
 export function ExperiencesHeader({ hero }: ExperiencesHeaderProps) {
   return (
     <header className="experiences-header">
-      <TopNav />
+      <SiteNav placement="inflow" tone="ink" />
       <div className="experiences-header__hero">
         <p className="experiences-header__lead">{hero.lead}</p>
         <h1 className="experiences-header__emphasis">{hero.emphasis}</h1>

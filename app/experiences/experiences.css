@@ -35,8 +35,10 @@
     clamp(2rem, 5vh, 4rem);
 }
 
-.experiences-header .top-nav {
-  padding: 0;
+/* The nav spans the page edge to edge, as everywhere else. */
+.experiences-header .site-nav {
+  margin: calc(clamp(1.25rem, 3vw, 2.5rem) * -1)
+    calc(var(--exp-page-padding) * -1) 0;
 }
 
 .experiences-header__hero {

@@ -1,15 +1,15 @@
 "use client";
 
 import { VaultSection } from "@/components/home/vault-section";
+import { SiteNav } from "@/components/site-nav";
 
-import { FeaturedHeader } from "./featured/featured-header";
 import { FeaturedStack } from "./featured/featured-stack";
 import { WorkIndexShell } from "./work-index-shell";
 
 export function WorkIndexPage() {
   return (
     <WorkIndexShell>
-      <FeaturedHeader />
+      <SiteNav placement="fixed" tone="blend" />
       <div className="work-index">
         <h1 className="sr-only">Featured work</h1>
         <FeaturedStack />

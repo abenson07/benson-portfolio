@@ -1,8 +1,8 @@
 "use client";
 
+import { SiteNav } from "@/components/site-nav";
 import type { WorkPageContent } from "@/content/work-page-template";
 
-import { CaseStudyHeader } from "./case-study-header";
 import { CaseStudyMedia } from "./case-study-media";
 import { CaseStudyMobileModalBody } from "./case-study-mobile-modal-body";
 import { CaseStudyScrollMotion } from "./case-study-scroll-motion";
@@ -30,7 +30,7 @@ export function CaseStudyPageClient({
         isMobileModal ? " case-study-page--modal-mobile" : ""
       }`}
     >
-      {isModal ? null : <CaseStudyHeader />}
+      {isModal ? null : <SiteNav placement="inflow" tone="ink" />}
 
       <CaseStudyScrollMotion>
         <div className="case-study-scroll">

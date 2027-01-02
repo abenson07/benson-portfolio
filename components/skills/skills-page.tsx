@@ -1,8 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 
 import { HomePageShell } from "@/components/home/home-page-shell";
 import { RevealFooter } from "@/components/home/reveal-footer";
+import { SiteNav } from "@/components/site-nav";
 import { StoryBlockView } from "@/components/stories/story-block";
 import { skillsBlocks, skillsIntro } from "@/content/skills";
 
@@ -16,9 +15,7 @@ export function SkillsPageView() {
     <HomePageShell>
       <article className="story">
         <div className="skills-top">
-          <Link href="/" className="story-hero__home">
-            <Image src="/signature-logo.png" alt="Home" width={475} height={240} />
-          </Link>
+          <SiteNav />
           <header className="skills-top__header">
             <h1 className="skills-top__heading">
               <span className="skills-top__kicker">{skillsIntro.kicker}</span>{" "}

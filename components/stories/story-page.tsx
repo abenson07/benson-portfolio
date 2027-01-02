@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { HomePageShell } from "@/components/home/home-page-shell";
 import { RevealFooter } from "@/components/home/reveal-footer";
 import { StoriesSection } from "@/components/home/stories-section";
+import { SiteNav } from "@/components/site-nav";
 import type { StoryPage } from "@/content/story-pages";
 
 import { StoryBlockView } from "./story-block";
@@ -26,9 +26,7 @@ export function StoryPageView({
           className="story-hero"
           style={{ "--chars": story.title.length } as CSSProperties}
         >
-          <Link href="/" className="story-hero__home">
-            <Image src="/signature-logo.png" alt="Home" width={475} height={240} />
-          </Link>
+          <SiteNav />
           <div className="story-hero__media">
             {story.heroImage ? (
               <Image src={story.heroImage} alt="" fill priority sizes="100vw" />
