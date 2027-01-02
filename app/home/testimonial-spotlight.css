@@ -1,0 +1,215 @@
+/* Figma 3541:102524 — 1728px frame, dark panel 873px, photo starts at 793px. */
+/* The extra height is the scroll distance: 60vh for each of the two steps. */
+.testimonial-spotlight {
+  position: relative;
+  height: 220vh;
+  height: 220svh;
+}
+
+.testimonial-spotlight__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: #f4efe7;
+  color: #f4efe7;
+  touch-action: pan-y;
+}
+
+.testimonial-spotlight__panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50.5%;
+  background: #1e1e1e;
+}
+
+/* Grain ("Benson Noise" in Figma). */
+.testimonial-spotlight__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.testimonial-spotlight__slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.testimonial-spotlight__text {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 6.6%;
+  width: 39.3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.testimonial-spotlight__quote {
+  margin: 0;
+  font-family: var(--font-pp-neue-corp-tight), "Arial Black", "Helvetica Neue",
+    sans-serif;
+  font-size: min(6.35vw, 9.8vh);
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.testimonial-spotlight__quote p {
+  margin: 0;
+}
+
+.testimonial-spotlight__quote p + p {
+  margin-top: 0.8em;
+}
+
+.testimonial-spotlight__word {
+  display: inline-block;
+}
+
+.testimonial-spotlight__word--emphasis {
+  color: #ff4501;
+}
+
+.testimonial-spotlight__meta p {
+  margin: 0;
+}
+
+.testimonial-spotlight__name {
+  font-family: var(--font-pp-neue-corp-condensed), "Helvetica Neue", sans-serif;
+  font-size: min(3.1vw, 54px);
+  line-height: 1;
+}
+
+.testimonial-spotlight__role,
+.testimonial-spotlight__year {
+  font-family: var(--font-spotlight-mono), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.testimonial-spotlight__year {
+  opacity: 0.4;
+}
+
+/* Deliberately crosses the panel edge. */
+.testimonial-spotlight__person {
+  position: absolute;
+  bottom: 0;
+  left: 45.9%;
+  right: 0;
+  height: 100%;
+}
+
+/* 440px cutouts: held a little smaller so they don't go soft. */
+.testimonial-spotlight__person--small {
+  left: 40%;
+  height: 88%;
+}
+
+.testimonial-spotlight__person img {
+  object-fit: contain;
+  object-position: 30% 100%;
+}
+
+.testimonial-spotlight__hit {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.testimonial-spotlight__hit--prev {
+  left: 0;
+}
+
+.testimonial-spotlight__hit--next {
+  right: 0;
+}
+
+.testimonial-spotlight__hit:focus-visible {
+  outline: 2px solid #ff4501;
+  outline-offset: -4px;
+}
+
+.testimonial-spotlight__cursor {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #ff4501;
+  color: #1e1e1e;
+  font-family: var(--font-pp-neue-corp-compact), "Helvetica Neue", sans-serif;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .testimonial-spotlight__hit {
+    cursor: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-spotlight__panel {
+    inset: 46% 0 0 0;
+    width: auto;
+  }
+
+  .testimonial-spotlight__text {
+    top: 46%;
+    left: var(--body-inline-padding);
+    right: var(--body-inline-padding);
+    width: auto;
+    gap: 1.25rem;
+  }
+
+  .testimonial-spotlight__quote {
+    font-size: min(9.5vw, 4.6vh);
+  }
+
+  .testimonial-spotlight__name {
+    font-size: 1.75rem;
+  }
+
+  .testimonial-spotlight__role,
+  .testimonial-spotlight__year {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .testimonial-spotlight__person,
+  .testimonial-spotlight__person--small {
+    left: 0;
+    bottom: 54%;
+    height: 44%;
+  }
+
+  .testimonial-spotlight__person img {
+    object-position: 50% 100%;
+  }
+}

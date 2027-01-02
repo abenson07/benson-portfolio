@@ -1,0 +1,101 @@
+.mission {
+  position: relative;
+  /* clip, not hidden: sticky children (here and in `next`) keep working. */
+  overflow: clip;
+  background: #f4efe7;
+}
+
+.mission__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 0 5vw;
+}
+
+.mission__text {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.mission__beat {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.17em;
+  margin: 0;
+  font-family: var(--font-pp-neue-corp-condensed), "Arial Black", sans-serif;
+  font-size: min(6.4vw, 8rem);
+  line-height: 0.8;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-headline);
+}
+
+.mission__spacer {
+  height: var(--mission-scroll);
+}
+
+.mission__next {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+}
+
+/* Soft leading edge, so the statement dissolves instead of being sliced. */
+.mission__next::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 40vw;
+  background: linear-gradient(
+    to right,
+    rgb(244 239 231 / 0),
+    rgb(244 239 231 / 0.6) 45%,
+    rgb(244 239 231 / 0.92) 75%,
+    #f4efe7
+  );
+  pointer-events: none;
+}
+
+/* Phones and tablets (matches the stories stacking breakpoint), and reduced
+   motion: the statement sits inline, with no sticky and no handoff. */
+@media (max-width: 960px), (prefers-reduced-motion: reduce) {
+  .mission__stage {
+    position: static;
+    height: auto;
+    padding-block: 6rem;
+  }
+
+  .mission__text {
+    gap: 2rem;
+  }
+
+  .mission__beat {
+    grid-area: auto;
+  }
+
+  .mission__spacer {
+    display: none;
+  }
+
+  .mission__next {
+    margin-top: 0;
+  }
+
+  .mission__next::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission__beat {
+    font-size: 14vw;
+    gap: 0.35em;
+  }
+}

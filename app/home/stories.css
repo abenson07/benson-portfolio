@@ -1,0 +1,235 @@
+/* Figma 3539:58262 — sizes are in units of the 1728×1117 frame. */
+.stories {
+  --u: min(100vw / 1728, 100vh / 1117);
+  position: relative;
+  z-index: 2;
+  height: calc((3 + var(--stories-lead, 0)) * 100vh);
+  background: #f4efe7;
+  color: #000;
+}
+
+.stories__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.stories__track {
+  display: flex;
+  align-items: center;
+  gap: calc(21 * var(--u));
+  width: max-content;
+  height: 100%;
+  padding: 0 calc(82 * var(--u)) 0 calc(146 * var(--u));
+}
+
+.stories__group {
+  flex: none;
+}
+
+.stories__header {
+  margin-bottom: calc(23 * var(--u));
+}
+
+.stories__kicker {
+  width: max-content;
+  margin: 0 0 calc(4 * var(--u)) calc(-10 * var(--u));
+  font-family: var(--font-rock-salt), cursive;
+  font-size: calc(24 * var(--u));
+  line-height: 1.4;
+  color: #ff4501;
+  rotate: -2.05deg;
+}
+
+.stories__title {
+  margin: 0;
+  font-family: var(--font-pp-neue-corp-tight), "Arial Black", sans-serif;
+  font-size: calc(104 * var(--u));
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.stories__cards {
+  display: flex;
+  gap: calc(21 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stories__card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+  width: calc(357 * var(--u));
+  height: calc(431 * var(--u));
+  padding: calc(24 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(8 * var(--u));
+  overflow: hidden;
+  background: #e8e3da;
+  transition: opacity 0.35s ease;
+}
+
+/* Hovering or focusing one card dims the rest. */
+.stories__track:has(.stories__card:is(:hover, :focus-visible, :focus-within))
+  .stories__card:not(:hover, :focus-visible, :focus-within) {
+  opacity: 0.45;
+}
+
+.stories__card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.stories__card-link:focus-visible {
+  outline: 2px solid #ff4501;
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
+.stories__card-image {
+  object-fit: cover;
+}
+
+.stories__card--image {
+  color: #f4efe7;
+}
+
+/* Keeps the text readable over photos. */
+.stories__card--image::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+}
+
+.stories__card-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.stories__card-title {
+  width: calc(254 * var(--u));
+  margin: 0;
+  font-family: var(--font-pp-neue-corp-condensed), "Arial Black", sans-serif;
+  font-size: calc(42.75 * var(--u));
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+/* Grows from nothing, which pushes the title up as the text fades in. */
+.stories__card-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.stories__card-description {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: 1.25;
+}
+
+.stories__card-description::before {
+  content: "";
+  display: block;
+  height: calc(14 * var(--u));
+}
+
+.stories__card:is(:hover, :focus-visible, :focus-within) .stories__card-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* No hover on touch screens, so the text is always there. */
+@media (hover: none) {
+  .stories__card-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+.stories__body {
+  width: calc(517 * var(--u));
+  margin: 40px 0 0 calc(-4 * var(--u));
+  /* Scales with the frame but snaps to the 8px grid. */
+  margin-top: round(calc(42 * var(--u)), 8px);
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: 1.1;
+  /* Equal heights keep both groups' headings and cards on the same line. */
+  min-height: 4.4em;
+  color: #1e1e1e;
+}
+
+/* Story pages, Figma 3543:23483. */
+.stories--dark {
+  background: #1e1e1e;
+  color: #ded8d2;
+}
+
+.stories--dark .stories__card {
+  color: #000;
+}
+
+.stories--dark .stories__card--image {
+  color: #f4efe7;
+}
+
+.stories--dark .stories__body {
+  color: #d5d5d5;
+}
+
+@media (max-width: 960px), (prefers-reduced-motion: reduce) {
+  .stories {
+    --u: min(100vw / 420, 1px);
+    height: auto;
+  }
+
+  .stories__sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stories__track {
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    gap: 4rem;
+    padding: 4rem 1.25rem;
+  }
+
+  .stories__group {
+    max-width: 100%;
+  }
+
+  .stories__cards {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stories__body {
+    width: auto;
+    margin-top: 16px;
+    max-width: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories__card,
+  .stories__card-reveal {
+    transition: none;
+  }
+}

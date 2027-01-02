@@ -1,0 +1,174 @@
+/* Homepage hero (Figma 3536:53115, drawn at 1728 × 1117). */
+
+.hero {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1e1e1e;
+  color: #f4efe7;
+}
+
+.hero__portrait {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__portrait img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__stage {
+  position: relative;
+  height: 100dvh;
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__lockup {
+  position: relative;
+  width: 94.3%;
+}
+
+/*
+ * Comparison positions. The wordmark is 94.3vw wide, so about 30.3vw tall;
+ * --hero-drop-full moves it from centered to slightly past the bottom edge,
+ * as the previous homepage had it. Phones are handled below.
+ */
+@media (min-width: 769px) {
+  .hero__lockup {
+    --hero-drop-full: max(0px, calc(50dvh - 15.13vw + 2.4vw));
+  }
+
+  .hero[data-position="middle"] .hero__lockup {
+    top: calc(var(--hero-drop-full) / 2);
+  }
+
+  .hero[data-position="low"] .hero__lockup {
+    top: var(--hero-drop-full);
+  }
+}
+
+.hero__preview {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #000000cc;
+  font-size: 0.875rem;
+}
+
+.hero__preview a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.hero__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero__tagline {
+  position: absolute;
+  bottom: calc(100% + clamp(20px, 2.4vw, 42px));
+  left: 0;
+  right: 0;
+  font-family: var(--font-pp-migra), "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: clamp(1rem, 1.5vw, 1.625rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.hero__flip {
+  display: grid;
+  /* Only the words themselves are the hover target. */
+  width: max-content;
+  margin-inline: auto;
+  padding-block: 8px;
+  margin-block: -8px;
+  justify-items: center;
+  white-space: pre;
+}
+
+.hero__line {
+  grid-area: 1 / 1;
+  line-height: 1.2;
+}
+
+.hero__char {
+  display: inline-block;
+}
+
+/* Without the animation (reduced motion), only the disciplines show. */
+.hero__line--role {
+  display: none;
+}
+
+.is-flipping .hero__line--role {
+  display: block;
+}
+
+.is-flipping .hero__line--disciplines .hero__char {
+  visibility: hidden;
+}
+
+.hero-wordmark {
+  position: relative;
+  aspect-ratio: 1349 / 433;
+  perspective: 1600px;
+}
+
+.hero-wordmark__letter {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.hero-wordmark__mask {
+  position: absolute;
+  inset: 0;
+  background: #f4efe7;
+  -webkit-mask: var(--letter-mask) center / 100% 100% no-repeat;
+  mask: var(--letter-mask) center / 100% 100% no-repeat;
+}
+
+.hero-wordmark__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) {
+  .hero-wordmark__letter:hover .hero-wordmark__video {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Bottom of the screen, clear of the face in the photo. */
+  .hero[data-position="low"] .hero__lockup {
+    top: calc(50dvh - 15.13vw - 56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wordmark__video {
+    transition: none;
+  }
+}

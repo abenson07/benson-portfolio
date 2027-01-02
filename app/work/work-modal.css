@@ -95,6 +95,25 @@
   background: rgba(26, 27, 26, 0.14);
 }
 
+.work-modal--dark .work-modal__bg {
+  background: #1e1e1e;
+}
+
+.work-modal--dark .work-modal__close {
+  background: rgba(244, 239, 231, 0.14);
+  color: #f4efe7;
+}
+
+.work-modal--dark .work-modal__close:hover {
+  background: rgba(244, 239, 231, 0.24);
+}
+
+/* The story's photo and cards run to the sheet's rounded corners. */
+.work-modal--dark .work-modal__content {
+  overflow: clip;
+  border-radius: 50px 50px 0 0;
+}
+
 /* `modal-content` */
 .work-modal__content {
   position: relative;

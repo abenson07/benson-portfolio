@@ -1,0 +1,241 @@
+.featured {
+  --u: min(calc(100vw / 1728), calc(100dvh / 1117));
+  --image-width: calc(442 * var(--u));
+  --lift-distance: calc(168 * var(--u));
+  /* Above the vault, which waits underneath until the stack scrolls away. */
+  position: relative;
+  z-index: 2;
+  background: #181d20;
+  color: #e7e2dc;
+}
+
+.featured-card {
+  --reveal: 0;
+  --lift: 0;
+  --title-size: 20vw;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #181d20;
+}
+
+/* Darker top edge so a card reads as sliding over the one before it. */
+.featured-card ~ .featured-card {
+  background: linear-gradient(to bottom, #0a0d0f, #181d20 75%);
+}
+
+.featured__runway {
+  height: 90vh;
+  height: 90dvh;
+}
+
+.featured-card__stage {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+    0,
+    calc((1 - var(--lift)) * var(--lift-distance) - var(--offset, 0px)),
+    0
+  );
+}
+
+.featured-card__text {
+  /* Cap height is about 0.7em, which puts the title's middle on center. */
+  position: absolute;
+  top: calc(50% - var(--title-size) * 0.35);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  width: max-content;
+  translate: -50% 0;
+  opacity: 0;
+}
+
+.featured[data-ready] .featured-card__text {
+  opacity: 1;
+  animation: featured-text-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes featured-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.featured-card__title {
+  margin: 0;
+  font-family: var(--font-pp-neue-corp-condensed), "Arial Narrow", sans-serif;
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 0.75;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.featured-card__title span {
+  display: inline-block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+.featured-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  font-family: var(--font-pp-migra), "Iowan Old Style", serif;
+  font-size: max(15px, calc(24 * var(--u)));
+  line-height: 1.2;
+}
+
+.featured-card__meta p {
+  margin: 0;
+}
+
+/* A long tagline wraps before it can run under the image. */
+.featured-card__tagline {
+  max-width: calc(50% - var(--image-width) / 2 - 12px);
+}
+
+.featured-card__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5em;
+  text-align: right;
+}
+
+.featured-card__links a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.featured-card__links a:hover,
+.featured-card__links a:focus-visible {
+  text-decoration: underline;
+}
+
+.featured-card__marks,
+.featured-card__summary {
+  display: none;
+}
+
+.featured-card__image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--image-width);
+  aspect-ratio: 442 / 641;
+  translate: -50% -50%;
+  clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
+  pointer-events: none;
+}
+
+.featured-card__image img {
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .featured {
+    /* Square photo, sized down on short screens so the title still fits. */
+    --image-width: min(100vw - 32px, 100dvh - 300px, 560px);
+  }
+
+  /* Photo, title, then one row of tags, framed by a mark in each corner. */
+  .featured-card__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 40px;
+    transform: translate3d(0, calc(var(--offset, 0px) * -1), 0);
+  }
+
+  .featured-card__marks {
+    display: block;
+    position: absolute;
+    top: calc(50% + 20px);
+    right: 8px;
+    left: 8px;
+    height: calc(var(--image-width) + var(--title-size) * 0.75 + 140px);
+    translate: 0 -50%;
+    opacity: 0.5;
+    background:
+      linear-gradient(currentColor 0 0) left 0 top 6px / 13px 1px no-repeat,
+      linear-gradient(currentColor 0 0) left 6px top 0 / 1px 13px no-repeat,
+      linear-gradient(currentColor 0 0) left 0 bottom 6px / 13px 1px no-repeat,
+      linear-gradient(currentColor 0 0) left 6px bottom 0 / 1px 13px no-repeat,
+      linear-gradient(currentColor 0 0) right 0 top 6px / 13px 1px no-repeat,
+      linear-gradient(currentColor 0 0) right 6px top 0 / 1px 13px no-repeat,
+      linear-gradient(currentColor 0 0) right 0 bottom 6px / 13px 1px no-repeat,
+      linear-gradient(currentColor 0 0) right 6px bottom 0 / 1px 13px no-repeat;
+  }
+
+  .featured-card__image {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: -1;
+    flex: none;
+    aspect-ratio: 1;
+    translate: none;
+  }
+
+  .featured-card__text {
+    position: static;
+    gap: 14px;
+    width: max-content;
+    min-width: min(82vw, 520px);
+    translate: none;
+  }
+
+  .featured-card__meta {
+    display: none;
+  }
+
+  .featured-card__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--font-pp-neue-corp-compact), "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .featured-card__tags {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    opacity: 0.55;
+  }
+
+  .featured-card__summary a {
+    /* A taller hit area for thumbs without moving the row. */
+    margin: -12px 0;
+    padding: 12px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured__runway {
+    height: 0;
+  }
+
+  .featured[data-ready] .featured-card__text {
+    animation: none;
+  }
+}

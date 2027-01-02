@@ -30,6 +30,9 @@ import "@/app/work/work-modal.css";
 type WorkModalShellProps = {
   slug: string;
   children: ReactNode;
+  /** The sheet's surface: cream for case studies, dark for short stories. */
+  tone?: "light" | "dark";
+  closeLabel?: string;
 };
 
 const INNER_ENTER_DURATION = 0.8;
@@ -80,7 +83,12 @@ function lerp(start: number, end: number, progress: number) {
   return start + (end - start) * progress;
 }
 
-export function WorkModalShell({ slug, children }: WorkModalShellProps) {
+export function WorkModalShell({
+  slug,
+  children,
+  tone = "light",
+  closeLabel = "Close project",
+}: WorkModalShellProps) {
   const router = useRouter();
   const { setOpen } = useWorkOverlay();
   const modalRootRef = useRef<HTMLDivElement>(null);
@@ -396,7 +404,7 @@ export function WorkModalShell({ slug, children }: WorkModalShellProps) {
 
   useEffect(() => {
     const handlePopState = () => {
-      if (!window.location.pathname.startsWith("/work/")) {
+      if (!/^\/(work|stories)\//.test(window.location.pathname)) {
         resetWorkModalHistory();
       }
     };
@@ -408,7 +416,7 @@ export function WorkModalShell({ slug, children }: WorkModalShellProps) {
   return (
     <div
       ref={modalRootRef}
-      className="work-modal work-modal--preparing"
+      className={`work-modal work-modal--preparing${tone === "dark" ? " work-modal--dark" : ""}`}
       data-work-modal
       data-work-modal-slug={slug}
       role="dialog"
@@ -430,7 +438,7 @@ export function WorkModalShell({ slug, children }: WorkModalShellProps) {
               ref={closeRef}
               type="button"
               className="work-modal__close"
-              aria-label="Close project"
+              aria-label={closeLabel}
               onClick={closeModal}
             >
               <svg

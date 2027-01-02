@@ -4,6 +4,7 @@ import "./case-study.css";
 import "./work-card.css";
 import "./work.css";
 import "./work-index.css";
+import "./featured.css";
 
 export const metadata: Metadata = {
   title: "Work",

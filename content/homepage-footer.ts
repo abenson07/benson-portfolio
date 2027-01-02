@@ -1,13 +1,11 @@
 export const homepageFooter = {
-  intro: "What can I help you",
-  headline: "BUILD",
-  // Shelved timed word-cycle (BEN-641) — restore with useFooterHeadline
-  // headlines: ["BUILD", "DESIGN", "PROMPT", "IMAGINE", "CREATE"] as const,
-  navItems: [
-    { prefix: "My", label: "WORK", href: "/work" },
-    { prefix: "The", label: "VAULT", href: "/work" },
-    { prefix: "Past", label: "EXPERIENCE", href: "/experiences" },
-    { prefix: "My", label: "MANIFESTO", href: "/skills" },
+  statement: ["The right blend of skills", "for what comes next"],
+  wordmark: "BENSON",
+  // Placeholders ("coming soon" on hover), except The Vault which links to /vault.
+  columns: [
+    { title: "Follow", items: ["LinkedIn", "Instagram", "Dribbble"] },
+    { title: "Find", items: ["My Work", "The Vault", "Past Experience"] },
+    { title: "About", items: ["My Manifesto", "Mentorship", "Contact"] },
   ],
   credit: "Designed and built by me, Alex Benson",
   copyright:

@@ -1,0 +1,165 @@
+/* Same 1728 frame units as the story pages (story.css). */
+.skills-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(96px + 2vh) calc(40 * var(--u)) calc(40 * var(--u));
+}
+
+.skills-top__header {
+  text-align: center;
+}
+
+.skills-top__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-weight: inherit;
+}
+
+.skills-top__kicker {
+  font-family: var(--font-rock-salt), cursive;
+  font-size: max(18px, calc(44 * var(--u)));
+  line-height: 1.4;
+  color: #ff4501;
+  rotate: -2.05deg;
+}
+
+.skills-top__title {
+  font-family: var(--font-pp-neue-corp-tight), "Arial Black", sans-serif;
+  font-size: min(calc(250 * var(--u)), 26vh);
+  line-height: 0.85;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.skills-top__lede {
+  max-width: 62ch;
+  margin: 24px auto 32px;
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: 1.6;
+}
+
+.role-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-top .role-cards {
+  flex: 1;
+}
+
+.role-card {
+  display: flex;
+  container-type: inline-size;
+  min-height: 300px;
+  background: #ff4501;
+  color: #010101;
+  transition: translate 0.25s ease;
+}
+
+.role-card--strategist {
+  background: #f4efe7;
+}
+
+.role-card--builder {
+  background: #8b8272;
+}
+
+.role-card:hover,
+.role-card:focus-within {
+  translate: 0 -8px;
+}
+
+.role-card__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.role-card__link:focus-visible {
+  outline: 3px solid #f4efe7;
+  outline-offset: 4px;
+}
+
+.role-card__title {
+  margin: 0;
+  font-family: var(--font-pp-neue-corp-tight), "Arial Black", sans-serif;
+  font-size: 23cqi;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.role-card__promise,
+.role-card__cta {
+  margin: 0;
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: 1.5;
+}
+
+.role-card__cta {
+  text-transform: uppercase;
+}
+
+.role-more {
+  padding: calc(90 * var(--u)) calc(40 * var(--u));
+}
+
+.role-more__back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #f4efe7;
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(13px, calc(18 * var(--u)));
+  text-transform: uppercase;
+}
+
+.role-more .role-card {
+  min-height: max(260px, calc(420 * var(--u)));
+}
+
+@media (max-width: 960px) {
+  .skills-top {
+    padding: 96px 1.25rem 2rem;
+  }
+
+  .skills-top__title {
+    font-size: 24vw;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .role-cards {
+    grid-auto-flow: row;
+  }
+
+  .role-card,
+  .role-more .role-card {
+    min-height: 220px;
+  }
+
+  .role-more {
+    padding: 3rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-card {
+    transition: none;
+  }
+}

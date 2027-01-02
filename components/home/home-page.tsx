@@ -1,38 +1,61 @@
-import { heroHighlights } from "@/content/hero-highlights";
-
-import { HeadlineScrollSection } from "./headline-scroll-section";
-import { HeroStage } from "./hero-stage";
+import { ExperienceSection } from "./experience-section";
+import { Hero } from "./hero/hero";
+import type { HeroPosition } from "./hero/positions";
 import { HomePageShell } from "./home-page-shell";
+import type { Signature } from "./intro/read-signature";
+import { MissionSection } from "./mission/mission-section";
+import type { MissionVariant } from "./mission/variants";
+import { PillarsSection } from "./pillars/pillars-section";
+import { PreFooterSection } from "./prefooter-section";
 import { RevealFooter } from "./reveal-footer";
+import { StoriesSection } from "./stories-section";
 import { TearTransition } from "./tear-transition";
-import { TestimonialStackSection } from "./testimonial-stack-section";
+import { TestimonialMarqueeSection } from "./testimonial-marquee-section";
 import { VaultSection } from "./vault-section";
-import { WorkGallerySection } from "./work-gallery-section";
 
-export function HomePage() {
+/** Text animation for the mission statement; see ./mission/variants.ts. */
+const MISSION_VARIANT: MissionVariant = "ghost";
+
+/** "More Soon" is hidden for now; flip to bring it back. */
+const SHOW_MORE_SOON: boolean = false;
+
+export function HomePage({
+  heroPreview,
+  signature,
+}: {
+  heroPreview?: HeroPosition;
+  signature?: Signature;
+}) {
   return (
     <HomePageShell>
-      <section className="home-hero-section" data-figma-node="3051:41159">
+      <section className="home-hero-section" data-figma-node="3536:53115">
         <div className="home-hero-section__masked">
-          <HeroStage highlights={heroHighlights} />
+          <Hero preview={heroPreview} signature={signature} />
         </div>
         <TearTransition variant="hero" />
       </section>
-      <HeadlineScrollSection />
+      <MissionSection
+        variant={MISSION_VARIANT}
+        next={<StoriesSection leadIn={1} />}
+      />
       <div className="home-gallery-vault">
-        <WorkGallerySection />
-        <VaultSection
-          support="15 years of experience doesn't fit on one page"
-          heading="MORE SOON"
-          headingHref="/work"
-          cta="Watch This Space"
-          figmaNode="3051:39501"
-          supportFigmaNode="3051:40790"
-          headingFigmaNode="3051:40789"
-          ctaFigmaNode="3051:40791"
-        />
+        <PillarsSection />
+        {SHOW_MORE_SOON ? (
+          <VaultSection
+            support="15 years of experience doesn't fit on one page"
+            heading="MORE SOON"
+            headingHref="/work"
+            cta="Watch This Space"
+            figmaNode="3051:39501"
+            supportFigmaNode="3051:40790"
+            headingFigmaNode="3051:40789"
+            ctaFigmaNode="3051:40791"
+          />
+        ) : null}
       </div>
-      <TestimonialStackSection />
+      <TestimonialMarqueeSection />
+      <ExperienceSection />
+      <PreFooterSection />
       <RevealFooter />
     </HomePageShell>
   );

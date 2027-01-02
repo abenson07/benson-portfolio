@@ -1,0 +1,111 @@
+/* The site header, as drawn on the homepage hero (Figma 3536:53115). */
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+  padding-top: 23px;
+  color: #f4efe7;
+  font-family: var(--font-pp-neue-corp-condensed), "Helvetica Neue", sans-serif;
+  font-size: clamp(1.5rem, 2.315vw, 2.5rem);
+  font-weight: 800;
+  line-height: 0.8;
+  text-align: left;
+  text-transform: uppercase;
+  /* Only the links catch the mouse, not the empty strip between them. */
+  pointer-events: none;
+}
+
+.site-nav--overlay,
+.site-nav--fixed {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.site-nav--fixed {
+  position: fixed;
+}
+
+.site-nav--inflow {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 16px;
+}
+
+.site-nav--blend {
+  mix-blend-mode: exclusion;
+}
+
+.site-nav--ink {
+  color: #1e1e1e;
+}
+
+/* The signature is a white image. */
+.site-nav--ink .site-nav__logo img {
+  filter: brightness(0);
+}
+
+.site-nav a {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.site-nav__logo {
+  position: absolute;
+  top: 24px;
+  left: 20px;
+  width: clamp(72px, 6.8vw, 117px);
+}
+
+.site-nav__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-nav__links {
+  display: flex;
+  gap: 16px;
+  padding: 8px;
+}
+
+.site-nav__contact {
+  position: absolute;
+  top: 23px;
+  right: 20px;
+  padding: 8px 0;
+}
+
+.site-nav a[aria-current="page"]:not(.site-nav__logo) {
+  background: linear-gradient(
+    175deg,
+    transparent 46%,
+    currentColor 46% 54%,
+    transparent 54%
+  );
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    justify-content: flex-end;
+    padding-right: 12px;
+    font-size: 1.25rem;
+  }
+
+  .site-nav__logo {
+    left: 16px;
+    width: 64px;
+  }
+
+  .site-nav__links {
+    gap: 12px;
+  }
+
+  .site-nav__contact {
+    position: static;
+    padding: 8px 4px;
+  }
+}

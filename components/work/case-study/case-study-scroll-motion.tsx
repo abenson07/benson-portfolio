@@ -253,7 +253,10 @@ export function CaseStudyScrollMotion({ children }: CaseStudyScrollMotionProps) 
       cancelled = true;
       window.removeEventListener("resize", onResize);
       quoteCleanup();
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      // Only this case study's: the page under the sheet keeps its own.
+      ScrollTrigger.getAll()
+        .filter((trigger) => trigger.scroller === scroller)
+        .forEach((trigger) => trigger.kill());
     };
   }, []);
 

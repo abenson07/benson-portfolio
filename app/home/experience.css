@@ -1,0 +1,148 @@
+/* "A well of experience", after the cities scroller on metalab.com/about. */
+/* The extra height is the scroll distance: 9vh for each step down the list. */
+.experience {
+  --item-size: clamp(1.5rem, 2.9vw, 4rem);
+  --item-line: 1.05;
+  position: relative;
+  height: calc(100vh + (var(--items) - 1) * 9vh);
+  height: calc(100svh + (var(--items) - 1) * 9svh);
+  background: #1e1e1e;
+  color: #f4efe7;
+  /* The testimonial name's type. */
+  font-family: var(--font-pp-neue-corp-condensed), "Helvetica Neue", sans-serif;
+  text-transform: uppercase;
+}
+
+.experience__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 29% 1fr 29%;
+  /* One screen tall, so the long list overflows instead of stretching the row. */
+  grid-template-rows: 100%;
+}
+
+.experience__images {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+}
+
+/* Each photo fades in over the last, so the frame never dips to black. */
+.experience__image {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+
+.experience__image--shown {
+  opacity: 1;
+}
+
+.experience__line {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + var(--item-size) * 0.55);
+  left: 29%;
+  right: 29%;
+  height: 1px;
+  background: currentColor;
+}
+
+.experience__list {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  margin: 0;
+  /* Puts the first item's centre on the middle of the stage. */
+  padding: calc(50vh - var(--item-size) * var(--item-line) / 2)
+    var(--body-inline-padding) 0 1.5rem;
+  padding-top: calc(50svh - var(--item-size) * var(--item-line) / 2);
+  list-style: none;
+  white-space: nowrap;
+  font-size: var(--item-size);
+  line-height: var(--item-line);
+  will-change: transform;
+}
+
+.experience__title {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  justify-self: start;
+  margin: 0;
+  padding: 0 1.5rem 0 var(--body-inline-padding);
+  font-size: clamp(2.5rem, 6vw, 8rem);
+  font-weight: 400;
+  line-height: 0.95;
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* Narrow screens: the photo sits behind, title above, list below. */
+@media (max-width: 960px) {
+  .experience {
+    --item-size: clamp(1.75rem, 9.3vw, 4rem);
+  }
+
+  .experience__stage {
+    display: block;
+  }
+
+  .experience__images {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+  }
+
+  .experience__list {
+    position: relative;
+    text-align: center;
+    padding-inline: var(--body-inline-padding);
+    /* Items fade out before they reach the title. */
+    z-index: 1;
+  }
+
+  .experience__line {
+    display: none;
+  }
+
+  .experience__title {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto 0;
+    justify-self: stretch;
+    padding: 5.5rem var(--body-inline-padding) 3rem;
+    text-align: center;
+    background: linear-gradient(#1e1e1e 70%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience {
+    height: auto;
+  }
+
+  .experience__stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .experience__list {
+    padding-block: 6rem;
+    will-change: auto;
+  }
+
+  .experience__line {
+    display: none;
+  }
+
+  .experience__image {
+    transition: none;
+  }
+}
