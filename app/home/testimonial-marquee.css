@@ -1,0 +1,141 @@
+/* After the team quotes on metalab.com/about. */
+.testimonial-marquee {
+  /* Time for one full lap; raise it to slow the strip down. */
+  --lap-time: 150s;
+  overflow: hidden;
+  padding: 12vh 0;
+  background: #1e1e1e;
+  color: #f4efe7;
+}
+
+.testimonial-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: testimonial-marquee var(--lap-time) linear infinite;
+}
+
+@keyframes testimonial-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-marquee__lap {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Margins, not flex gap, so both laps measure exactly the same. */
+.testimonial-marquee__item {
+  margin-right: var(--gap);
+}
+
+.testimonial-marquee__item--low {
+  padding-top: calc(clamp(260px, 18vw, 340px) + 5vw);
+}
+
+.testimonial-marquee__item figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.15vw;
+  margin: 0;
+}
+
+.testimonial-marquee__photo {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.testimonial-marquee__item--landscape .testimonial-marquee__photo {
+  width: clamp(360px, 25vw, 480px);
+  aspect-ratio: 10 / 7;
+}
+
+.testimonial-marquee__item--portrait .testimonial-marquee__photo {
+  width: clamp(250px, 16vw, 310px);
+  aspect-ratio: 3 / 4;
+}
+
+.testimonial-marquee__photo img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.testimonial-marquee__item--portrait .testimonial-marquee__photo img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.testimonial-marquee figcaption {
+  width: clamp(220px, 14vw, 280px);
+  font-size: clamp(14px, 0.95vw, 18px);
+  line-height: 1.45;
+}
+
+.testimonial-marquee blockquote {
+  margin: 0 0 1.1em;
+  text-indent: -0.45em;
+}
+
+.testimonial-marquee__name,
+.testimonial-marquee__role {
+  margin: 0;
+  color: rgba(244, 239, 231, 0.7);
+}
+
+.testimonial-marquee__role strong {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .testimonial-marquee {
+    --lap-time: 110s;
+    padding: 8vh 0;
+  }
+
+  .testimonial-marquee__item {
+    margin-right: calc(var(--gap) + 4vw);
+  }
+
+  /* One item across at a time, so the quote goes under its photo. */
+  .testimonial-marquee__item figure {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .testimonial-marquee__item--low {
+    padding-top: 14vh;
+  }
+
+  .testimonial-marquee__item--landscape .testimonial-marquee__photo {
+    width: 72vw;
+  }
+
+  .testimonial-marquee__item--portrait .testimonial-marquee__photo {
+    width: 56vw;
+  }
+
+  .testimonial-marquee figcaption {
+    width: 56vw;
+    min-width: 220px;
+  }
+}
+
+/* No motion: the same strip, scrolled by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee {
+    overflow-x: auto;
+  }
+
+  .testimonial-marquee__track {
+    animation: none;
+  }
+
+  .testimonial-marquee__lap[aria-hidden="true"] {
+    display: none;
+  }
+}
