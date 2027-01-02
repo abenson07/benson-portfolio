@@ -6,6 +6,7 @@ import { ppNeueCorpCompact } from "@/lib/fonts/pp-neue-corp-compact";
 import { ppNeueCorpCondensed } from "@/lib/fonts/pp-neue-corp-condensed";
 import { ppNeueCorpTight } from "@/lib/fonts/pp-neue-corp-tight";
 import { rockSalt } from "@/lib/fonts/rock-salt";
+import { PageTransition } from "@/components/page-transition/page-transition";
 import { CustomCursorProvider } from "@/components/home/custom-cursor";
 import { WorkOverlayProvider } from "@/components/work/work-overlay-context";
 import { site } from "@/lib/site";
@@ -70,6 +71,7 @@ export default function RootLayout({
           <CustomCursorProvider>
             {children}
             {modal}
+            <PageTransition />
           </CustomCursorProvider>
         </WorkOverlayProvider>
         <Analytics />
