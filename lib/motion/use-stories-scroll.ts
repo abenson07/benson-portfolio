@@ -31,7 +31,8 @@ export function useStoriesScroll({
     const media = gsap.matchMedia();
     media.add(PINNED_MQ, () => {
       const scroller =
-        section.closest(".page-wrapper--scrolling-home") ?? undefined;
+        section.closest(".page-wrapper--scrolling-home, .work-modal__panel") ??
+        undefined;
       const viewport = () => track.parentElement?.clientHeight ?? window.innerHeight;
       const travel = () =>
         Math.max(0, track.offsetWidth - (track.parentElement?.clientWidth ?? 0));

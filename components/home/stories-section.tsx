@@ -74,6 +74,7 @@ export function StoriesSection({
                     {card.slug ? (
                       <Link
                         href={`/stories/${card.slug}`}
+                        scroll={false}
                         className="stories__card-link"
                         aria-label={card.title}
                       />

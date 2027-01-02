@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useCallback,
   useLayoutEffect,
@@ -240,11 +241,15 @@ export function PillarsSection() {
                 <div className="pillars__content">
                   <h3 className="pillars__title">{slide.title}</h3>
                   <p className="pillars__blurb">{slide.blurb}</p>
-                  {/* A plain link so this opens the full page, not the overlay. */}
-                  <a className="pillars__button pillars__button--learn" href={slide.href}>
+                  {/* A client-side link, so the case study comes up as a bottom sheet. */}
+                  <Link
+                    className="pillars__button pillars__button--learn"
+                    href={slide.href}
+                    scroll={false}
+                  >
                     <span>Learn More</span>
                     <span aria-hidden>&gt;</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))}

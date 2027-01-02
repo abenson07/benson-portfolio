@@ -241,9 +241,77 @@
   left: 35%;
 }
 
+/* Short stories: name first, photo under it, then the words in two columns. */
+.story-top {
+  padding-top: calc(70 * var(--u));
+}
+
+.story-page .story-top {
+  padding-top: max(110px, calc(130 * var(--u)));
+}
+
+.story-top__heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* The photo slides up under the bottom of the name. */
+  margin: 0 0 calc(-70 * var(--u));
+  text-align: center;
+  font-weight: inherit;
+}
+
+.story-text {
+  display: grid;
+  row-gap: calc(100 * var(--u));
+  max-width: max(34rem, calc(1103 * var(--u)));
+  margin: 0 auto;
+  padding: calc(130 * var(--u)) 1.25rem;
+  font-family: "PP Neue Montreal Mono", var(--font-geist-mono, ui-monospace), monospace;
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: 1.6;
+}
+
+.story-text p {
+  margin: 0 0 1.5em;
+}
+
+.story-text__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(75 * var(--u));
+}
+
+.story-text__section > p:not(.story-text__flow) {
+  max-width: calc(50% - 37 * var(--u));
+}
+
+.story-text__flow {
+  columns: 2;
+  column-gap: calc(75 * var(--u));
+}
+
 @media (max-width: 960px) {
+  .story-text {
+    row-gap: 3rem;
+    padding: 4rem 1.25rem 1rem;
+  }
+
+  .story-text__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-text__flow {
+    columns: 1;
+  }
+
+  .story-text__section > p:not(.story-text__flow) {
+    max-width: none;
+  }
+
   .story-hero__title {
-    font-size: min(34vw, calc(94vw / (var(--chars) * 0.36)));
+    font-size: min(30vw, calc(82vw / (var(--chars) * 0.36)));
   }
 
   .story-block,

@@ -22,7 +22,8 @@ export function CaseStudyPageClient({
   variant = "page",
 }: CaseStudyPageClientProps) {
   const isModal = variant === "modal";
-  const isMobileModal = useCaseStudyMobileModal(isModal);
+  // Same reading order on phones in the sheet and on a reloaded page.
+  const isMobileModal = useCaseStudyMobileModal(true);
 
   return (
     <div
