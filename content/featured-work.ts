@@ -4,6 +4,8 @@ export type FeaturedWorkItem = {
   title: string;
   tagline: string;
   imageSrc: string;
+  /** Shown under the title on phones. */
+  tags: string[];
   /** CSS object-position, for photos whose subject is off center. */
   imagePosition?: string;
 };
@@ -15,12 +17,15 @@ export const featuredWork: FeaturedWorkItem[] = [
     title: "Eclipse RX",
     tagline: "Enjoy the sun. Protect your skin.",
     imageSrc: "/work/featured/eclipse-rx.png",
+    imagePosition: "center 15%",
+    tags: ["Product Design"],
   },
   {
     slug: "flexcard",
     title: "Spend Better",
     tagline: "A bank for those who live paycheck to paycheck.",
     imageSrc: "/work/featured/flexcard.png",
+    tags: ["Design", "Strategy"],
   },
   {
     slug: "analyze",
@@ -28,5 +33,6 @@ export const featuredWork: FeaturedWorkItem[] = [
     tagline: "Web analytics is complicated, but it doesn't have to be.",
     imageSrc: "/case-studies/Analyze 01_background.png",
     imagePosition: "30% center",
+    tags: ["Strategy", "Design", "Research"],
   },
 ];

@@ -7,7 +7,8 @@ const FRAME_HEIGHT = 1117;
 const TITLE_MAX_SIZE = 574;
 const TITLE_MAX_WIDTH = 1476;
 const NARROW_QUERY = "(max-width: 768px)";
-const NARROW_TITLE_WIDTH = 0.9;
+const NARROW_TITLE_WIDTH = 0.82;
+const NARROW_TITLE_MAX_WIDTH = 520;
 
 /** Share of the runway used by the reveal; the rest holds the finished card. */
 const REVEAL_PORTION = 0.8;
@@ -90,7 +91,7 @@ export function useFeaturedStack() {
         const ratio =
           title.offsetWidth / parseFloat(getComputedStyle(title).fontSize);
         const size = narrow
-          ? (width * NARROW_TITLE_WIDTH) / ratio
+          ? Math.min(width * NARROW_TITLE_WIDTH, NARROW_TITLE_MAX_WIDTH) / ratio
           : Math.min(
               TITLE_MAX_SIZE * unit,
               (TITLE_MAX_WIDTH * unit) / ratio,

@@ -28,6 +28,26 @@ function FeaturedLinks({ item }: { item: FeaturedWorkItem }) {
   );
 }
 
+/** The phone layout's single row: what the project was, and one way in. */
+function FeaturedSummary({ item }: { item: FeaturedWorkItem }) {
+  return (
+    <div className="featured-card__summary">
+      <ul className="featured-card__tags">
+        {item.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
+      {isCaseStudyReady(item.slug) ? (
+        <Link href={`/work/${item.slug}`} scroll={false}>
+          View project
+        </Link>
+      ) : (
+        <span>Coming soon</span>
+      )}
+    </div>
+  );
+}
+
 export function FeaturedStack() {
   const rootRef = useFeaturedStack();
 
@@ -37,6 +57,7 @@ export function FeaturedStack() {
         <Fragment key={item.slug}>
           <article className="featured-card" data-featured-card>
             <div className="featured-card__stage">
+              <div className="featured-card__marks" aria-hidden />
               <div className="featured-card__text">
                 <h2 className="featured-card__title">
                   <span data-featured-title>{item.title}</span>
@@ -45,6 +66,7 @@ export function FeaturedStack() {
                   <p className="featured-card__tagline">{item.tagline}</p>
                   <FeaturedLinks item={item} />
                 </div>
+                <FeaturedSummary item={item} />
               </div>
               <div className="featured-card__image">
                 <Image
@@ -52,7 +74,7 @@ export function FeaturedStack() {
                   alt=""
                   fill
                   style={{ objectPosition: item.imagePosition }}
-                  sizes="(max-width: 768px) 44vw, 26vw"
+                  sizes="(max-width: 768px) 92vw, 26vw"
                   priority={index === 0}
                   unoptimized
                 />
