@@ -10,7 +10,7 @@ import { PreFooterSection } from "./prefooter-section";
 import { RevealFooter } from "./reveal-footer";
 import { StoriesSection } from "./stories-section";
 import { TearTransition } from "./tear-transition";
-import { TestimonialSpotlightSection } from "./testimonial-spotlight-section";
+import { TestimonialMarqueeSection } from "./testimonial-marquee-section";
 import { VaultSection } from "./vault-section";
 
 /** Text animation for the mission statement; see ./mission/variants.ts. */
@@ -53,7 +53,7 @@ export function HomePage({
           />
         ) : null}
       </div>
-      <TestimonialSpotlightSection />
+      <TestimonialMarqueeSection />
       <ExperienceSection />
       <PreFooterSection />
       <RevealFooter />
