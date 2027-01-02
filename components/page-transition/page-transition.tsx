@@ -39,9 +39,13 @@ function destinationOf(event: MouseEvent): URL | null {
   const url = new URL(link.href);
   if (url.origin !== window.location.origin) return null;
   if (url.pathname === window.location.pathname) return null;
-  // Files in /public, and case studies, which open as a modal with its own motion.
+  // Files in /public, and anything that opens as a sheet with its own motion:
+  // case studies anywhere, short stories from the homepage.
   if (/\.[a-z0-9]+$/i.test(url.pathname)) return null;
   if (/^\/work\/(?!template(\/|$))[^/]+/.test(url.pathname)) return null;
+  if (window.location.pathname === "/" && url.pathname.startsWith("/stories/")) {
+    return null;
+  }
   return url;
 }
 
